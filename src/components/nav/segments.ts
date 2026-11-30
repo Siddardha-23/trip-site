@@ -25,14 +25,14 @@ export const SEGMENTS: Segment[] = [
     icon: "M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14",
   },
   {
-    href: "/group",
-    label: "Group",
-    icon: "M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM22 19v-1a4 4 0 0 0-3-3.87M16 5.13A4 4 0 0 1 16 13",
-  },
-  {
     href: "/money",
     label: "Money",
     icon: "M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6",
+  },
+  {
+    href: "/group",
+    label: "Group",
+    icon: "M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM22 19v-1a4 4 0 0 0-3-3.87M16 5.13A4 4 0 0 1 16 13",
   },
   {
     href: "/logistics",
@@ -50,3 +50,20 @@ export const SEGMENTS: Segment[] = [
     icon: "M20.8 5.6a5 5 0 0 0-7-.3l-.8.8-.8-.8a5 5 0 0 0-7 7l.8.8L12 21l6.9-7.9.8-.8a5 5 0 0 0 1.1-6.7Z",
   },
 ];
+
+/**
+ * Mobile bottom bar shows the four most-used destinations plus a More tab
+ * (Instagram-style), so the bar never crowds on a phone. The desktop sidebar
+ * still lists every segment. The "More" sheet holds the overflow below.
+ */
+export const PRIMARY_COUNT = 4;
+
+/** First four segments: the bottom-bar primaries. */
+export const PRIMARY_SEGMENTS: Segment[] = SEGMENTS.slice(0, PRIMARY_COUNT);
+
+/** The rest: Group, Logistics, Gallery, Moments — shown under the More sheet. */
+export const MORE_SEGMENTS: Segment[] = SEGMENTS.slice(PRIMARY_COUNT);
+
+/** Icon for the More tab (three dots). */
+export const MORE_ICON =
+  "M6 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z";

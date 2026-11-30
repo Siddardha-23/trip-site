@@ -300,3 +300,96 @@ body {
     backface-visibility: hidden;
   }
 }
+
+/* ── Navigation + route-map motion ─────────────────────────────────────────
+   All decorative motion is gated behind prefers-reduced-motion so the app is
+   fully usable (static) for anyone who opts out. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Mobile "More" sheet slides up from the bottom edge. */
+  @keyframes sheet-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-sheet-up {
+    animation: sheet-up 0.22s ease-out both;
+  }
+
+  /* The route line draws itself from Phoenix to San Francisco. The path sets
+     --route-len (its total length) inline; the dash animation reveals it. */
+  @keyframes route-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .route-line-animate {
+    stroke-dasharray: var(--route-len);
+    stroke-dashoffset: var(--route-len);
+    animation: route-draw 2.2s ease-in-out 0.2s both;
+  }
+
+  /* Each stop dot pops in once the line reaches it (staggered via delay). */
+  @keyframes stop-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0);
+    }
+    70% {
+      transform: scale(1.25);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  .route-stop-animate {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: stop-pop 0.4s ease-out both;
+  }
+
+  /* The little car travels along the drawn route once. */
+  @keyframes car-travel {
+    to {
+      offset-distance: 100%;
+    }
+  }
+  .route-car-animate {
+    offset-path: var(--route-path);
+    offset-distance: 0%;
+    offset-rotate: auto;
+    animation: car-travel 2.2s ease-in-out 0.2s both;
+  }
+
+  /* Cards and tiles rise in as the dashboard loads. */
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .rise-in {
+    animation: rise-in 0.5s ease-out both;
+  }
+}
+
+/* Reduced-motion fallbacks: show the final state with no animation. */
+@media (prefers-reduced-motion: reduce) {
+  .route-line-animate {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+  .route-stop-animate {
+    opacity: 1;
+  }
+}

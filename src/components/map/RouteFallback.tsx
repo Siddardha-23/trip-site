@@ -27,7 +27,7 @@ export function RouteFallback() {
           </code>{" "}
           (referrer-restricted, with a quota cap) to draw the route on Google
           Maps with an animated car marker and opt-in live location. Until then,
-          here is every driving leg from Tempe to San Francisco.
+          here is every driving leg from Phoenix to San Francisco.
         </p>
       </Card>
 

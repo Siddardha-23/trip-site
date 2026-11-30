@@ -28,7 +28,6 @@ function formatDate(iso: string): string {
 
 /** Plain-language place label for an overnight base. */
 const PLACE_LABEL: Record<string, string> = {
-  "Williams, AZ": "Williams / Grand Canyon",
   "San Diego": "San Diego",
   "Los Angeles": "Los Angeles",
   "Monterey / Carmel, CA": "Monterey / Carmel",
@@ -43,7 +42,7 @@ function buildArc(): ArcStop[] {
   const stops: ArcStop[] = [];
 
   // Start marker: the first leg's origin is the trip start town.
-  const firstFrom = nights[0]?.legs[0]?.from ?? "Tempe";
+  const firstFrom = nights[0]?.legs[0]?.from ?? "Phoenix";
   stops.push({
     key: "start",
     role: "Start",

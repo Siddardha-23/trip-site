@@ -6,7 +6,7 @@ export default function MapPage() {
     <div className="flex flex-col gap-6">
       <SectionHeader
         title="Map"
-        subtitle="The route from Tempe to San Francisco, with every stop."
+        subtitle="The route from Phoenix to San Francisco, with every stop."
       />
       <MapSection />
     </div>

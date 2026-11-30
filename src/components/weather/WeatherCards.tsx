@@ -6,9 +6,9 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import type { WeatherCard } from "@/lib/types";
 
 /**
- * Weather / road-check reminder cards from the seed: the 24-48h Grand Canyon
- * forecast recheck, the long driving-day warning, and the New Year's Eve note.
- * These are informational reminders, not a live forecast feed.
+ * Weather / road-check reminder cards from the seed: the Day 1 I-8 desert-drive
+ * check and the New Year's Eve note. These are informational reminders, not a
+ * live forecast feed.
  */
 export function WeatherCards({ seed }: { seed: WeatherCard[] }) {
   const { items } = useEntityList("weatherCards", seed);

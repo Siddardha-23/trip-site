@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Arizona to San Francisco",
-  description: "A shared road-trip plan: Dec 26-Jan 1 · 6 nights · up to 6 people.",
+  title: "Phoenix to San Francisco",
+  description: "A shared road-trip plan: Dec 27-Jan 1 · 5 nights · 7 friends.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

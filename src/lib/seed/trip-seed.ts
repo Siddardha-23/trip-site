@@ -16,6 +16,45 @@ import type {
 
 export const places: Place[] = [
   {
+    id: "phoenix",
+    name: "Phoenix",
+    city: "Phoenix, AZ",
+    lat: 33.4484,
+    lng: -112.074,
+    category: "start",
+    description: "Trip start and pickup point. Exact pickup can change mileage slightly.",
+  },
+  {
+    id: "yuma",
+    name: "Yuma",
+    city: "Yuma, AZ",
+    lat: 32.7253,
+    lng: -114.6244,
+    category: "town",
+    description:
+      "Historic Colorado River crossing roughly halfway along I-8; a natural lunch and leg-stretch stop with the Territorial Prison above the river.",
+  },
+  {
+    id: "yuma-prison",
+    name: "Yuma Territorial Prison State Historic Park",
+    city: "Yuma, AZ",
+    lat: 32.7295,
+    lng: -114.6158,
+    category: "sightseeing",
+    description:
+      "Old Wild-West prison on a bluff over the Colorado River, now an Arizona state historic park.",
+  },
+  {
+    id: "imperial-dunes",
+    name: "Imperial Sand Dunes",
+    city: "Imperial County, CA",
+    lat: 32.9732,
+    lng: -115.1731,
+    category: "viewpoint",
+    description:
+      "The largest sand-dune system in California, running along I-8 just inside the state line. Roadside viewing from the pull-offs is free; the off-road fee area needs a BLM permit.",
+  },
+  {
     id: "tempe",
     name: "Tempe",
     city: "Tempe, AZ",
@@ -292,322 +331,121 @@ export const places: Place[] = [
 
 export const trip: Trip = {
   id: "az-to-sf-2025",
-  title: "Arizona to San Francisco",
-  subtitle: "Dec 26-Jan 1 · 6 nights · 7 friends",
-  startDate: "2026-12-26",
+  title: "Phoenix to San Francisco",
+  subtitle: "Dec 27-Jan 1 · 5 nights · 7 friends",
+  startDate: "2026-12-27",
   endDate: "2026-12-31", // last hotel night (second SF night / New Year's Eve)
   checkoutDate: "2027-01-01",
-  nights: 6,
+  nights: 5,
   travelerCount: 7,
   roomSetup: "2 rooms · 2 queen beds each · split 4 + 3",
-  totalIntercityMiles: 1377, // Sum of all intercity legs: 270 + 504 + 128 + 335 + 140 (the extra SF night adds no intercity miles)
-  totalDrivingHours: 26.5, // Sum of per-leg low-bound hours across all days
-  pace: "Fast; early starts, December 27 is a full 504-mi driving day, Big Sur driven in daylight",
+  totalIntercityMiles: 1095, // Sum of all intercity legs: 357 + 128 + 335 + 140 + 135 (the extra SF night adds no intercity miles)
+  totalDrivingHours: 19, // Sum of per-leg low-bound hours across all days
+  pace: "Relaxed first day down I-8 to the coast, then a steady coastal run north with Big Sur driven in daylight",
   bookingStatus: "Nothing booked. This is a planning draft.",
-  overnightSummary: "Williams 1 · San Diego 1 · Los Angeles 1 · Monterey 1 · San Francisco 2",
+  overnightSummary: "San Diego 1 · Los Angeles 1 · Monterey 1 · San Francisco 2",
   days: [
     {
       id: "day-1",
       dayNumber: 1,
-      date: "2026-12-26",
-      weekday: "Saturday",
-      title: "Red Rock to the Rim: Tempe → Sedona → Grand Canyon → Williams",
-      overnight: "Williams, AZ",
+      date: "2026-12-27",
+      weekday: "Sunday",
+      title: "Desert to the Pacific: Phoenix → Yuma → Imperial Dunes → San Diego",
+      overnight: "San Diego",
       summary:
-        "Tempe → Sedona → Oak Creek Canyon → Flagstaff → Williams → Grand Canyon South Rim → back to Williams · About 5 hr driving · ~270 mi loop. A 5:30am start buys a red-rock sunrise, a Route 66 lunch and a canyon sunset in one day.",
+        "Phoenix → Yuma → Imperial Sand Dunes → San Diego via I-8 · About 5.5-6.5 hr · ~357 mi. A relaxed first day: a straight desert run with a Colorado-River lunch stop in Yuma and a dune pull-off, landing on the coast in time for a Gaslamp Quarter night out.",
       legs: [
         {
           id: "leg-1a",
-          from: "Tempe",
-          to: "Sedona",
-          miles: 115,
-          driveTime: "about 2 hr",
-          driveTimeHoursLow: 2,
-          driveTimeHoursHigh: 2,
-          departTime: "5:30am",
+          from: "Phoenix",
+          to: "Yuma",
+          miles: 185,
+          driveTime: "about 2 hr 45 min",
+          driveTimeHoursLow: 2.75,
+          driveTimeHoursHigh: 3,
+          departTime: "9:00am",
           notes:
-            "Leave Tempe at 5:30am to reach Sedona around 7:15am for a red-rock sunrise.",
+            "West on I-10 to AZ-85 at Gila Bend, then I-8 to Yuma. Roughly 185 mi and about 2 hr 45 min in normal conditions. A relaxed mid-morning start is fine; this is no longer an early-start day.",
         },
         {
           id: "leg-1b",
-          from: "Sedona",
-          to: "Oak Creek Vista Overlook",
-          miles: 15,
-          driveTime: "about 30-45 min",
+          from: "Yuma",
+          to: "Imperial Sand Dunes",
+          miles: 22,
+          driveTime: "about 25-30 min",
           driveTimeHoursLow: 0.5,
-          driveTimeHoursHigh: 0.75,
-          departTime: "9:00am",
+          driveTimeHoursHigh: 0.5,
           notes:
-            "Short climb up Oak Creek Canyon on SR-89A; aim for the Oak Creek Vista Overlook around 9:30am.",
+            "Continue west on I-8 across the California line to the dunes pull-offs around Gordons Well. A quick roadside photo stop; the off-road fee area is a detour you can skip.",
         },
         {
           id: "leg-1c",
-          from: "Oak Creek Vista Overlook",
-          to: "Williams",
-          miles: 45,
-          driveTime: "about 1 hr",
-          driveTimeHoursLow: 1,
-          driveTimeHoursHigh: 1,
-          notes:
-            "Continue to Flagstaff, fuel up there, then west on I-40 to Williams for a Route 66 lunch (11:30am-12:30pm).",
-        },
-        {
-          id: "leg-1d",
-          from: "Williams",
-          to: "Grand Canyon South Rim",
-          miles: 48,
-          driveTime: "about 1 hr",
-          driveTimeHoursLow: 1,
-          driveTimeHoursHigh: 1,
-          departTime: "12:30pm",
-          notes:
-            "North on SR-64 to reach the South Rim around 1:30pm, leaving the afternoon for the rim and sunset (~5pm).",
-        },
-        {
-          id: "leg-1e",
-          from: "Grand Canyon South Rim",
-          to: "Williams",
-          miles: 47,
-          driveTime: "about 1 hr",
-          driveTimeHoursLow: 1,
-          driveTimeHoursHigh: 1,
-          notes:
-            "After sunset, drive back to the Williams base for the night.",
-        },
-      ],
-      stops: [
-        {
-          id: "stop-1-tempe",
-          placeId: "tempe",
-          name: "Leave Tempe",
-          kind: "departure",
-          time: "5:30am",
-          description:
-            "Preferred early-morning window. Exact pickup point can change the mileage slightly.",
-        },
-        {
-          id: "stop-1-sedona",
-          placeId: "sedona",
-          name: "Sedona sunrise and breakfast",
-          kind: "meal",
-          time: "7:15-9:00am",
-          description:
-            "Reach Sedona around 7:15am. Catch the red rock in early light at Bell Rock & Courthouse Butte or the Airport Mesa Overlook, then a relaxed breakfast.",
-        },
-        {
-          id: "stop-1-oak-creek-vista",
-          placeId: "oak-creek-vista",
-          name: "Oak Creek Vista Overlook",
-          kind: "sightseeing",
-          time: "9:30am",
-          description:
-            "A short pull-off at the top of Oak Creek Canyon with a sweeping view back down the switchbacks.",
-        },
-        {
-          id: "stop-1-williams-lunch",
-          placeId: "williams",
-          name: "Route 66 lunch in Williams",
-          kind: "meal",
-          time: "11:30am-12:30pm",
-          description:
-            "Fuel in Flagstaff en route, then a Route 66 main-street lunch in Williams, the gateway town and tonight's base.",
-        },
-        {
-          id: "stop-1-south-rim",
-          placeId: "south-rim",
-          name: "Grand Canyon South Rim",
-          kind: "sightseeing",
-          time: "1:30pm",
-          description:
-            "Start at Mather Point, then walk an easy section of the Rim Trail past Yavapai Point. Add Hermit Road overlooks if daylight and road conditions allow.",
-        },
-        {
-          id: "stop-1-mather",
-          placeId: "mather-point",
-          name: "Mather Point",
-          kind: "sightseeing",
-        },
-        {
-          id: "stop-1-rim-trail",
-          placeId: "rim-trail",
-          name: "Rim Trail",
-          kind: "activity",
-        },
-        {
-          id: "stop-1-sunset",
-          placeId: "south-rim",
-          name: "Canyon sunset",
-          kind: "sightseeing",
-          time: "~5:00pm",
-          description:
-            "Stay for sunset over the canyon before the drive back to Williams.",
-        },
-        {
-          id: "stop-1-hermit",
-          placeId: "hermit-road",
-          name: "Hermit Road overlooks",
-          kind: "flex",
-          description: "If daylight and road conditions allow.",
-        },
-        {
-          id: "stop-1-williams-night",
-          placeId: "williams",
-          name: "Back to Williams for the night",
-          kind: "checkin",
-          time: "Evening",
-          description:
-            "Return to the Williams base after sunset. Two budget motel rooms, about three people each.",
-        },
-      ],
-      notes: [
-        "Night: Williams, AZ. Williams is the Route 66 gateway town west of Flagstaff; basing here keeps the loop tight and the lodging cheap.",
-        "Lodging: 2 budget motel rooms, about 3 people each, 2 queen beds per room, roughly $22-30 per person. Clean and safe over fancy — the group is mostly just sleeping.",
-        "Park entry $35 per private vehicle, valid 7 days.",
-        "Winter gear: pack layers, water and snacks, and over-the-shoe traction for icy rim paths.",
-        "Fuel in Flagstaff before the canyon leg; recheck the forecast and roads 24-48 hours before driving.",
-      ],
-      heroImage: {
-        url: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Grand_Canyon_South_Rim_at_Sunset.jpg/1280px-Grand_Canyon_South_Rim_at_Sunset.jpg",
-        source:
-          "Mgimelfarb / Wikimedia Commons / CC0 · https://commons.wikimedia.org/wiki/File:Grand_Canyon_South_Rim_at_Sunset.jpg",
-      },
-      theme: {
-        key: "red-rock-to-rim",
-        name: "Red Rock to the Rim",
-        mood: "sunrise amber shifting to canyon rust",
-      },
-      experiences: {
-        feeling:
-          "This is the day the trip stops being a plan and becomes a feeling: red rock at sunrise, a Route 66 lunch at midday, then standing at the edge of something a mile deep and older than you can hold in your head as the sun goes down. Let the group go quiet here; some places earn the silence.",
-        viewpoints: [
-          {
-            title: "Bell Rock & Courthouse Butte, Sedona",
-            detail:
-              "Twin red-rock landmarks just south of the village, glowing in first light — an easy early stop before breakfast when the rock is amber and the crowds are thin.",
-            source: "https://en.wikipedia.org/wiki/Bell_Rock_(Arizona)",
-          },
-          {
-            title: "Airport Mesa Overlook, Sedona",
-            detail:
-              "A short pull-off on the mesa with a 360° sweep of the red-rock buttes — best in early light before the breakfast stop.",
-            source: "https://en.wikipedia.org/wiki/Sedona,_Arizona",
-          },
-          {
-            title: "Oak Creek Vista Overlook",
-            detail:
-              "At the top of the Oak Creek Canyon switchbacks on SR-89A, a Forest Service overlook frames the whole green canyon you just climbed out of.",
-            source: "https://en.wikipedia.org/wiki/Oak_Creek_Canyon",
-          },
-          {
-            title: "Mather Point first look",
-            detail:
-              "The classic first view of the canyon just steps from the Visitor Center. Walk a little past the railing crowd along the Rim Trail to find a quieter ledge to take it in.",
-            source:
-              "https://www.nps.gov/grca/planyourvisit/grand-canyon-village.htm",
-          },
-          {
-            title: "Yavapai Point & Geology Museum",
-            detail:
-              "A short walk west of Mather along the rim; the picture windows frame the canyon and the free museum explains the layers you are looking at, two billion years of rock stacked in plain sight.",
-            source: "https://www.nps.gov/grca/planyourvisit/yavapai-point.htm",
-          },
-          {
-            title: "Trail of Time, South Rim",
-            detail:
-              "A rim walk where every meter marks a million years of the canyon's history; walking it slowly turns the view into a story instead of a photo.",
-            source: "https://www.nps.gov/grca/planyourvisit/trail-of-time.htm",
-          },
-        ],
-        hiddenGems: [
-          {
-            title: "Chapel of the Holy Cross, Sedona",
-            detail:
-              "A modernist chapel built straight into the red rock south of town — a quiet, moving stop that most drive-through visitors skip. Free to enter.",
-            source: "https://en.wikipedia.org/wiki/Chapel_of_the_Holy_Cross_(Sedona,_Arizona)",
-          },
-          {
-            title: "Historic Route 66, Williams",
-            detail:
-              "Williams was the last Route 66 town bypassed by the interstate; its neon-lit main street still trades on that history and makes a fun, cheap base for the night.",
-            source: "https://en.wikipedia.org/wiki/Williams,_Arizona",
-          },
-        ],
-        foodCulture: [
-          {
-            title: "Sedona breakfast with a view",
-            detail:
-              "Keep the Sedona stop to a relaxed sit-down breakfast rather than a rushed drive-through; the uptown cafes with patio red-rock views are the point of stopping here at all.",
-          },
-          {
-            title: "Route 66 lunch in Williams",
-            detail:
-              "The old-highway diners and saloons along Williams' main street are the midday anchor of the loop — classic, cheap, and full of neon-sign nostalgia.",
-            source: "https://en.wikipedia.org/wiki/Williams,_Arizona",
-          },
-        ],
-      },
-    },
-    {
-      id: "day-2",
-      dayNumber: 2,
-      date: "2026-12-27",
-      weekday: "Sunday",
-      title: "Grand Canyon to San Diego",
-      overnight: "San Diego",
-      summary:
-        "Grand Canyon South Rim → San Diego · About 8.5-10 hr · 504 mi. The longest drive of the trip; a full driving day that ends on the coast with a downtown / Gaslamp Quarter night out.",
-      legs: [
-        {
-          id: "leg-2",
-          from: "Grand Canyon South Rim",
+          from: "Imperial Sand Dunes",
           to: "San Diego",
-          miles: 504,
-          driveTime: "about 8.5-10 hr",
-          driveTimeHoursLow: 8.5,
-          driveTimeHoursHigh: 10,
-          departTime: "5:30am",
+          miles: 150,
+          driveTime: "about 2.25-2.75 hr",
+          driveTimeHoursLow: 2.25,
+          driveTimeHoursHigh: 2.75,
           notes:
-            "Route calculation is 504 miles and 8.5 hours before heavier traffic, with a high-traffic estimate of 9 hours 19 minutes. Fuel and meal stops are extra.",
+            "I-8 climbs out of the Imperial Valley over the mountains and down to San Diego. The In-Ko-Pah / mountain grade is scenic; watch for wind and fog near the summit in winter.",
         },
       ],
       stops: [
         {
-          id: "stop-2-prep",
-          name: "Breakfast and departure prep",
+          id: "stop-1-phoenix",
+          placeId: "phoenix",
+          name: "Leave Phoenix",
           kind: "departure",
-          time: "5:00am",
+          time: "9:00am",
           description:
-            "Pack the car before the early start. Canyon viewing is already built into the previous afternoon.",
+            "Mid-morning start down I-8. Exact pickup point can change the mileage slightly. Fuel before Gila Bend; services thin out across the desert.",
         },
         {
-          id: "stop-2-depart",
-          placeId: "south-rim",
-          name: "Start the long drive",
-          kind: "departure",
-          time: "5:30am",
+          id: "stop-1-yuma",
+          placeId: "yuma",
+          name: "Yuma lunch and leg-stretch",
+          kind: "meal",
+          time: "11:45am-1:15pm",
           description:
-            "504 miles, 8.5 hr before heavier traffic (high-traffic estimate 9 hr 19 min). Fuel and meal stops are extra.",
+            "Reach Yuma around midday for lunch by the Colorado River. If the group wants a stop with substance, the Territorial Prison sits right above the river.",
         },
         {
-          id: "stop-2-san-diego",
+          id: "stop-1-yuma-prison",
+          placeId: "yuma-prison",
+          name: "Yuma Territorial Prison (optional)",
+          kind: "flex",
+          description:
+            "An old Wild-West prison on the bluff, now a state historic park. Arizona State Parks day-use fee is about $7 per vehicle (verify before relying on it); winter hours are usually 9:00am-4:30pm daily.",
+        },
+        {
+          id: "stop-1-dunes",
+          placeId: "imperial-dunes",
+          name: "Imperial Sand Dunes pull-off",
+          kind: "sightseeing",
+          time: "Afternoon",
+          description:
+            "Just inside California, I-8 runs along the largest dune field in the state. Pull off at a roadside viewpoint for photos — no permit needed to stop and look; the BLM permit only applies to off-road driving in the fee area.",
+        },
+        {
+          id: "stop-1-san-diego",
           placeId: "san-diego",
           name: "San Diego",
           kind: "checkin",
-          time: "Evening arrival",
+          time: "Late afternoon / evening",
           description:
-            "Check in after the long drive, then head downtown. If the group has energy, the Gaslamp Quarter is the natural night out; otherwise a short waterfront or Balboa Park walk.",
+            "Check in after the drive over the mountains, then head downtown. If the group has energy, the Gaslamp Quarter is the natural night out; otherwise a short waterfront or Balboa Park walk.",
         },
         {
-          id: "stop-2-gaslamp",
+          id: "stop-1-gaslamp",
           placeId: "gaslamp-quarter",
           name: "Gaslamp Quarter (evening)",
           kind: "activity",
           time: "Evening",
           description:
-            "Downtown's walkable, lively heart — Victorian-era blocks of restaurants and bars, a good reward after a full driving day.",
+            "Downtown's walkable, lively heart — Victorian-era blocks of restaurants and bars, a good reward for the first day on the road.",
         },
         {
-          id: "stop-2-balboa",
+          id: "stop-1-balboa",
           placeId: "balboa-park",
           name: "Balboa Park (optional)",
           kind: "flex",
@@ -615,7 +453,10 @@ export const trip: Trip = {
         },
       ],
       notes: [
-        "Winter access: South Rim is open year-round, but snow and ice can temporarily close roads. Hermit Road normally opens to private vehicles under 22 feet from December through February, weather permitting. Stay on rim viewpoints rather than adding a below-rim hike to this short visit.",
+        "Night: San Diego. The first day is an easy ~357-mi run down I-8, so there is no 5:30am start — a mid-morning departure still lands on the coast with the evening free.",
+        "Fuel in Phoenix and again in Yuma; the desert stretches between towns are long and services are sparse.",
+        "The Imperial Sand Dunes roadside pull-offs are free to stop at. The BLM off-road permit ($55/week off-site, $70 on-site, $185 season as of Oct 2025) is only needed to drive vehicles in the fee area — not for a photo stop.",
+        "Winter driving: the I-8 mountain grade west of the Imperial Valley can see wind, fog or rare ice near the summit. Recheck the forecast 24-48 hours before driving.",
       ],
       heroImage: {
         url: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Sunset_Cliffs_San_Diego_2013.jpg/1280px-Sunset_Cliffs_San_Diego_2013.jpg",
@@ -624,38 +465,44 @@ export const trip: Trip = {
       },
       theme: {
         key: "canyon-to-coast",
-        name: "Canyon to the Coast",
+        name: "Desert to the Coast",
         mood: "desert tan shifting to Pacific blue",
       },
       experiences: {
         feeling:
-          "A long day behind the wheel earns a soft landing: the Pacific, salt air, and a city that moves at half the speed of the road you just drove. Don't over-plan the evening — let San Diego decompress the group.",
+          "The trip opens with the wide-open southwestern desert and ends it on the Pacific the same day. No rush, no dawn alarm: let the long straight road and the dunes set a loose, easy tone, and let San Diego's salt air be the reward at the end of it.",
         viewpoints: [
+          {
+            title: "Imperial Sand Dunes along I-8",
+            detail:
+              "The largest dune system in California rolls right up to the highway near the state line — 300-foot crests of windblown sand. The roadside pull-offs give you the view without the off-road fee.",
+            source: "https://www.blm.gov/visit/imperial-sand-dunes",
+          },
+          {
+            title: "In-Ko-Pah mountain grade",
+            detail:
+              "West of the Imperial Valley, I-8 climbs through a boulder-strewn mountain pass before dropping toward San Diego — a dramatic change of scenery after hours of flat desert.",
+            source: "https://en.wikipedia.org/wiki/Interstate_8",
+          },
           {
             title: "Sunset Cliffs Natural Park",
             detail:
               "Dramatic sandstone bluffs over the ocean in Point Loma, timed perfectly for arrival-day sunset. No ticket, no gate, just the horizon.",
             source: "https://www.sandiego.gov/park-and-recreation/parks/regional/shoreline/sunset",
           },
-          {
-            title: "Cabrillo National Monument, Point Loma",
-            detail:
-              "The tip of the peninsula with sweeping views back across the bay and city skyline; an NPS site, so your canyon mindset carries over.",
-            source: "https://www.nps.gov/cabr/index.htm",
-          },
         ],
         hiddenGems: [
           {
-            title: "Gaslamp Quarter at night",
+            title: "Yuma Territorial Prison",
             detail:
-              "Sixteen walkable downtown blocks of restored Victorian buildings, now the city's nightlife core — the easiest place to land for a celebratory evening after the longest drive of the trip.",
-            source: "https://en.wikipedia.org/wiki/Gaslamp_Quarter,_San_Diego",
+              "A Wild-West prison on a bluff over the Colorado River, now a state historic park with its original strap-iron cells and a dark punishment cell — a genuinely interesting break on an otherwise flat drive.",
+            source: "https://azstateparks.com/yuma-territorial",
           },
           {
-            title: "Balboa Park after dark",
+            title: "Gaslamp Quarter at night",
             detail:
-              "The Spanish-Revival architecture along El Prado is lit at night and the grounds stay open and free — a quiet, grand walk when the museums have closed.",
-            source: "https://en.wikipedia.org/wiki/Balboa_Park_(San_Diego)",
+              "Sixteen walkable downtown blocks of restored Victorian buildings, now the city's nightlife core — the easiest place to land for a first evening on the coast.",
+            source: "https://en.wikipedia.org/wiki/Gaslamp_Quarter,_San_Diego",
           },
           {
             title: "Old Town San Diego",
@@ -666,9 +513,15 @@ export const trip: Trip = {
         ],
         foodCulture: [
           {
+            title: "A Colorado-River lunch in Yuma",
+            detail:
+              "Yuma is the midway anchor of the drive and winter lettuce capital of the country; a casual lunch here breaks the desert run roughly in half.",
+            source: "https://en.wikipedia.org/wiki/Yuma,_Arizona",
+          },
+          {
             title: "A real San Diego taco",
             detail:
-              "The city's border-shaped food culture lives in its taco shops and Baja-style seafood; a casual taqueria dinner fits the tired-but-happy arrival mood better than anything formal.",
+              "The city's border-shaped food culture lives in its taco shops and Baja-style seafood; a casual taqueria dinner fits the easy arrival mood better than anything formal.",
             source: "https://en.wikipedia.org/wiki/San_Diego",
           },
         ],
@@ -676,7 +529,7 @@ export const trip: Trip = {
     },
     {
       id: "day-3",
-      dayNumber: 3,
+      dayNumber: 2,
       date: "2026-12-28",
       weekday: "Monday",
       title: "Early drive to Los Angeles",
@@ -807,7 +660,7 @@ export const trip: Trip = {
     },
     {
       id: "day-4",
-      dayNumber: 4,
+      dayNumber: 3,
       date: "2026-12-29",
       weekday: "Tuesday",
       title: "The Pacific Turn: Los Angeles to Monterey & Carmel",
@@ -923,7 +776,7 @@ export const trip: Trip = {
     },
     {
       id: "day-5",
-      dayNumber: 5,
+      dayNumber: 4,
       date: "2026-12-30",
       weekday: "Wednesday",
       title: "Big Sur to the City: Monterey → Highway 1 → San Francisco",
@@ -1073,7 +926,7 @@ export const trip: Trip = {
     },
     {
       id: "day-sf-full",
-      dayNumber: 6,
+      dayNumber: 5,
       date: "2026-12-31",
       weekday: "Thursday",
       title: "San Francisco & Midnight: a full city day, then New Year's Eve",
@@ -1273,7 +1126,7 @@ export const trip: Trip = {
     },
     {
       id: "day-checkout",
-      dayNumber: 7,
+      dayNumber: 6,
       date: "2027-01-01",
       weekday: "Friday",
       title: "Departure and the missing return leg",
@@ -1361,22 +1214,22 @@ export const people: Person[] = [
 // Costs: what is priced and what is not (transcribed exactly).
 export const budgetItems: BudgetItem[] = [
   {
-    id: "budget-park-entry",
-    label: "Grand Canyon park entry",
-    category: "park",
+    id: "budget-yuma-prison",
+    label: "Yuma Territorial Prison (optional)",
+    category: "activity",
     priced: true,
-    amount: 35,
+    amount: 7,
     notes:
-      "$35 for one private, non-commercial vehicle and its passengers, valid for seven days. NPS currently says entry has no reservation or timed-entry requirement.",
+      "Arizona State Parks day-use fee around $7 per vehicle (verify before relying on it). Optional stop on the Day 1 I-8 drive; skip it and the drive costs nothing extra.",
   },
   {
-    id: "budget-nonresident-fee",
-    label: "Possible non-US-resident NPS fee",
-    category: "park",
-    priced: false,
-    amount: null,
+    id: "budget-dunes-permit",
+    label: "Imperial Sand Dunes (roadside stop is free)",
+    category: "activity",
+    priced: true,
+    amount: 0,
     notes:
-      "NPS lists an additional $100 per non-US resident aged 16 or older, unless admitted with an Annual or America the Beautiful Pass. Residency has not been assumed.",
+      "Stopping at the I-8 roadside pull-offs is free. The BLM off-road permit ($55/week off-site, $70 on-site, $185 season as of Oct 2025) is only needed to drive vehicles in the fee area — not for a photo stop.",
   },
   {
     id: "budget-balboa",
@@ -1458,9 +1311,9 @@ export const rentals: RentalAgreement[] = [
   {
     id: "rental-one-way",
     company: "",
-    pickupLocation: "Tempe, AZ",
+    pickupLocation: "Phoenix, AZ",
     dropoffLocation: "San Francisco, CA",
-    pickupDate: "2026-12-26",
+    pickupDate: "2026-12-27",
     dropoffDate: "2027-01-01",
     baseRate: null,
     oneWayDropFee: null,
@@ -1472,26 +1325,15 @@ export const rentals: RentalAgreement[] = [
 // Seasonal checks and warnings.
 export const weatherCards: WeatherCard[] = [
   {
-    id: "weather-grand-canyon",
-    location: "Grand Canyon South Rim",
-    date: "2026-12-26",
-    guidance:
-      "Recheck the forecast and roads 24-48 hours before driving.",
-    warnings: [
-      "NPS recommends layers, food, water, a scraper, a flashlight and over-the-shoe traction for icy paths.",
-      "South Rim is open year-round, but snow and ice can temporarily close roads.",
-      "Hermit Road normally opens to private vehicles under 22 feet Dec-Feb, weather permitting.",
-    ],
-  },
-  {
-    id: "weather-driving-day",
-    location: "Day 2 driving day (South Rim -> San Diego)",
+    id: "weather-i8-drive",
+    location: "Day 1 I-8 drive (Phoenix -> San Diego)",
     date: "2026-12-27",
     guidance:
-      "Protect the long driving day: keep the 5:30am start, rotate only between listed, rested drivers.",
+      "Recheck the forecast 24-48 hours before driving, especially the mountain grade west of the Imperial Valley.",
     warnings: [
-      "Avoid adding Route 66 or Joshua Tree detours.",
-      "If nobody wants a drive this long, this is the first leg to replace with a flight or split with an extra night.",
+      "Fuel in Phoenix and again in Yuma; desert stretches between towns are long and services are sparse.",
+      "The I-8 In-Ko-Pah mountain grade near San Diego can see wind, fog or rare ice in winter.",
+      "The Imperial Sand Dunes roadside pull-offs are free; the BLM permit only applies to off-road driving in the fee area.",
     ],
   },
   {
@@ -1506,44 +1348,44 @@ export const weatherCards: WeatherCard[] = [
   },
 ];
 
-// Packing / preparation checklist, seeded with the NPS winter-gear items the
-// document recommends for the Grand Canyon: "layers, food, water, a scraper,
-// a flashlight and over-the-shoe traction for icy paths."
+// Packing / preparation checklist: general winter road-trip gear for a long
+// desert drive and cool, damp coastal nights (San Diego -> San Francisco in
+// late December). Add or edit items once the group confirms the plan.
 export const checklistItems: ChecklistItem[] = [
   {
     id: "check-layers",
-    label: "Layers (warm clothing)",
-    category: "NPS winter gear",
+    label: "Layers (warm clothing for cool coastal nights)",
+    category: "Winter road-trip gear",
     checked: false,
   },
   {
     id: "check-food",
-    label: "Food",
-    category: "NPS winter gear",
+    label: "Snacks and food for the desert stretches",
+    category: "Winter road-trip gear",
     checked: false,
   },
   {
     id: "check-water",
     label: "Water",
-    category: "NPS winter gear",
+    category: "Winter road-trip gear",
     checked: false,
   },
   {
-    id: "check-scraper",
-    label: "Ice scraper",
-    category: "NPS winter gear",
+    id: "check-charger",
+    label: "Phone chargers and a car charger",
+    category: "Winter road-trip gear",
     checked: false,
   },
   {
     id: "check-flashlight",
     label: "Flashlight",
-    category: "NPS winter gear",
+    category: "Winter road-trip gear",
     checked: false,
   },
   {
-    id: "check-traction",
-    label: "Over-the-shoe traction for icy paths",
-    category: "NPS winter gear",
+    id: "check-rain",
+    label: "Rain jacket (coastal / Big Sur weather)",
+    category: "Winter road-trip gear",
     checked: false,
   },
 ];
@@ -1552,8 +1394,8 @@ export const checklistItems: ChecklistItem[] = [
 export const openDecisions: OpenDecision[] = [
   {
     id: "decision-drive-whole-route",
-    question: "Confirm whether all four travelers want to drive the whole route.",
-    detail: "Tempe and 5:30am intercity starts are already built in.",
+    question: "Confirm which of the seven travelers will share the driving.",
+    detail: "The trip starts in Phoenix on Dec 27 and runs the coast up to San Francisco.",
     resolved: false,
   },
   {
@@ -1575,46 +1417,28 @@ export const openDecisions: OpenDecision[] = [
 // anchor stops; real uploads replace this once Supabase Storage is configured.
 export const photos: Photo[] = [
   {
-    id: "photo-sedona",
-    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Cathedral_Rock_-_Sedona_AZ-1.jpg/1280px-Cathedral_Rock_-_Sedona_AZ-1.jpg",
-    caption: "Cathedral Rock at sunset, Sedona",
+    id: "photo-imperial-dunes",
+    url: "https://upload.wikimedia.org/wikipedia/commons/e/e5/Imperial_Sand_Dunes_in_California_%2830525834501%29.jpg",
+    caption: "Imperial Sand Dunes along I-8",
     dayId: "day-1",
-    placeId: "sedona",
+    placeId: "imperial-dunes",
     source:
-      "Terrydarc / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Cathedral_Rock_-_Sedona_AZ-1.jpg",
+      "mypubliclands (BLM) / Wikimedia Commons / Public domain \u00b7 https://commons.wikimedia.org/wiki/File:Imperial_Sand_Dunes_in_California_(30525834501).jpg",
   },
   {
-    id: "photo-oak-creek-vista",
-    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Coconino_County_-_Oak_Creek_Canyon.jpg/1280px-Coconino_County_-_Oak_Creek_Canyon.jpg",
-    caption: "Oak Creek Canyon from the Oak Creek Vista",
+    id: "photo-yuma-prison",
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Yuma-Yuma_Territorial_Prison-1875-5.jpg/1280px-Yuma-Yuma_Territorial_Prison-1875-5.jpg",
+    caption: "Yuma Territorial Prison State Historic Park",
     dayId: "day-1",
-    placeId: "oak-creek-vista",
+    placeId: "yuma-prison",
     source:
-      "Eric Polk / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Coconino_County_-_Oak_Creek_Canyon.jpg",
-  },
-  {
-    id: "photo-williams",
-    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Williams-Streetscape.jpg/1280px-Williams-Streetscape.jpg",
-    caption: "Route 66 main street in Williams",
-    dayId: "day-1",
-    placeId: "williams",
-    source:
-      "Steven C. Price / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Williams-Streetscape.jpg",
-  },
-  {
-    id: "photo-south-rim",
-    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Grand_Canyon_Mather_Point_2013.jpg/1280px-Grand_Canyon_Mather_Point_2013.jpg",
-    caption: "The Grand Canyon from Mather Point",
-    dayId: "day-1",
-    placeId: "mather-point",
-    source:
-      "Tuxyso / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Grand_Canyon_Mather_Point_2013.jpg",
+      "Marine 69-71 / Wikimedia Commons / CC BY-SA 4.0 \u00b7 https://commons.wikimedia.org/wiki/File:Yuma-Yuma_Territorial_Prison-1875-5.jpg",
   },
   {
     id: "photo-gaslamp",
     url: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/San_Diego_%28California%2C_USA%29%2C_Gaslamp_Quarter_--_2012_--_5411.jpg/1280px-San_Diego_%28California%2C_USA%29%2C_Gaslamp_Quarter_--_2012_--_5411.jpg",
     caption: "Gaslamp Quarter, San Diego",
-    dayId: "day-2",
+    dayId: "day-1",
     placeId: "gaslamp-quarter",
     source:
       "Dietmar Rabich / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:San_Diego_(California,_USA),_Gaslamp_Quarter_--_2012_--_5411.jpg",
@@ -1623,7 +1447,7 @@ export const photos: Photo[] = [
     id: "photo-sunset-cliffs",
     url: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Sunset_Cliffs_San_Diego_2013.jpg/1280px-Sunset_Cliffs_San_Diego_2013.jpg",
     caption: "Sunset Cliffs Natural Park, Point Loma",
-    dayId: "day-2",
+    dayId: "day-1",
     placeId: "san-diego",
     source:
       "Tuxyso / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Sunset_Cliffs_San_Diego_2013.jpg",
@@ -1632,7 +1456,7 @@ export const photos: Photo[] = [
     id: "photo-balboa",
     url: null,
     caption: "Evening walk through Balboa Park, San Diego",
-    dayId: "day-2",
+    dayId: "day-1",
     placeId: "balboa-park",
   },
   {

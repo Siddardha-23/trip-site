@@ -1,9 +1,9 @@
 // Route geometry for the map. The coordinates below are fixed geographic
 // locations of the named overnight bases / anchor landmarks from the seed
-// itinerary (Tempe, Sedona, Grand Canyon South Rim, San Diego, Los Angeles /
-// Griffith, San Francisco). They are public place coordinates used only to draw
-// the overview polyline and position the car marker; they are NOT trip figures
-// (mileage / drive-time) — those stay transcribed verbatim in the seed.
+// itinerary (Phoenix, Yuma, Imperial Sand Dunes, San Diego, Los Angeles /
+// Griffith, Monterey, San Francisco). They are public place coordinates used
+// only to draw the overview polyline and position the car marker; they are NOT
+// trip figures (mileage / drive-time) — those stay in the seed.
 
 export interface LatLng {
   lat: number;
@@ -18,15 +18,15 @@ export interface RoutePoint extends LatLng {
 }
 
 /**
- * Ordered anchor points of the finalized route. Williams is the Day 1 base,
- * Mather Point is used as the South Rim anchor and Griffith Observatory as the
- * Los Angeles anchor, Monterey anchors the Central-Coast overnight, matching
- * the itinerary's named stops.
+ * Ordered anchor points of the route. Phoenix is the start, Yuma and the
+ * Imperial Sand Dunes anchor the Day 1 I-8 stops, Griffith Observatory anchors
+ * Los Angeles and Monterey anchors the Central-Coast overnight, matching the
+ * itinerary's named stops.
  */
 export const ROUTE_POINTS: RoutePoint[] = [
-  { id: "tempe", label: "Tempe", lat: 33.4255, lng: -111.94 },
-  { id: "williams", label: "Williams", lat: 35.2494, lng: -112.1909 },
-  { id: "south-rim", label: "Grand Canyon South Rim", lat: 36.0617, lng: -112.1077 },
+  { id: "phoenix", label: "Phoenix", lat: 33.4484, lng: -112.074 },
+  { id: "yuma", label: "Yuma", lat: 32.7253, lng: -114.6244 },
+  { id: "imperial-dunes", label: "Imperial Sand Dunes", lat: 32.9732, lng: -115.1731 },
   { id: "san-diego", label: "San Diego", lat: 32.7157, lng: -117.1611 },
   { id: "griffith-observatory", label: "Los Angeles · Griffith Observatory", lat: 34.1184, lng: -118.3004 },
   { id: "monterey", label: "Monterey", lat: 36.6002, lng: -121.8947 },
@@ -34,7 +34,7 @@ export const ROUTE_POINTS: RoutePoint[] = [
 ];
 
 /** Geographic center used to frame the default map view. */
-export const ROUTE_CENTER: LatLng = { lat: 35.0, lng: -117.0 };
+export const ROUTE_CENTER: LatLng = { lat: 34.5, lng: -116.0 };
 
 /** One leg of the overview route (pairing consecutive anchor points). */
 export interface RouteSegment {

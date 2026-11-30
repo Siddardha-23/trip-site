@@ -1,6 +1,6 @@
 import { Card } from "@/components/ui/Card";
-import { TripSummary } from "@/components/dashboard/TripSummary";
-import { RouteArc } from "@/components/dashboard/RouteArc";
+import { RouteMap } from "@/components/dashboard/RouteMap";
+import { StatTiles } from "@/components/dashboard/StatTiles";
 import { RouteLedger } from "@/components/dashboard/RouteLedger";
 import { Countdown } from "@/components/countdown/Countdown";
 import { TripProgress } from "@/components/countdown/TripProgress";
@@ -9,9 +9,10 @@ import { trip } from "@/lib/seed/trip-seed";
 export default function DashboardPage() {
   return (
     <div className="flex flex-col gap-8">
+      {/* Hero: the title sits above an animated route map that draws itself
+          from Phoenix to San Francisco — the trip at a glance, no reading. */}
       <section className="flex flex-col gap-4">
-        <div className="bg-celebrate relative overflow-hidden rounded-3xl px-6 py-10 text-white shadow-sm sm:px-10 sm:py-14">
-          {/* Soft radial warmth, pure CSS — zero-cost emotional imagery. */}
+        <div className="bg-celebrate relative overflow-hidden rounded-3xl px-6 py-8 text-white shadow-sm sm:px-10 sm:py-10">
           <div
             aria-hidden
             className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-glow-300/40 blur-3xl"
@@ -20,7 +21,7 @@ export default function DashboardPage() {
             aria-hidden
             className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-rose-400/40 blur-3xl"
           />
-          <div className="relative flex flex-col gap-2">
+          <div className="relative flex flex-col gap-1">
             <span className="w-fit rounded-full bg-white/20 px-3 py-1 text-xs font-medium uppercase tracking-wide">
               Our road trip
             </span>
@@ -29,14 +30,17 @@ export default function DashboardPage() {
             </h1>
             <p className="text-white/90">{trip.subtitle}</p>
           </div>
+
+          {/* The route map, framed on a soft panel inside the hero. */}
+          <div className="relative mt-5 rounded-2xl bg-white/85 p-3 shadow-inner backdrop-blur-sm sm:p-4">
+            <RouteMap />
+          </div>
         </div>
+
+        {/* Icon stat tiles — the headline numbers, no prose. */}
+        <StatTiles />
+
         <Card className="flex flex-col gap-4 bg-gradient-to-br from-sand-100 to-surface">
-          <p className="text-sm text-ink-800">
-            Up to six friends, one road, and six nights from the red rocks of
-            Arizona down to the Pacific and up the Big Sur coast to San
-            Francisco. Here is the whole plan in one place, no scrolling through
-            a group chat to find it.
-          </p>
           <Countdown startDate={trip.startDate} endDate={trip.endDate} />
           <TripProgress
             startDate={trip.startDate}
@@ -45,10 +49,6 @@ export default function DashboardPage() {
           />
         </Card>
       </section>
-
-      <TripSummary />
-
-      <RouteArc />
 
       <RouteLedger />
     </div>

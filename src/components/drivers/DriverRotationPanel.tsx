@@ -9,8 +9,8 @@ import type { Person } from "@/lib/types";
 
 /**
  * Driver-rotation tracker. Lists the travelers marked as able to drive (set in
- * the Group section) and surfaces the document's warning to rotate only between
- * listed, rested drivers on the long December 28 driving day.
+ * the Group section) and surfaces the reminder to rotate only between listed,
+ * rested drivers on the long Day 1 I-8 driving day.
  */
 export function DriverRotationPanel({ seedPeople }: { seedPeople: Person[] }) {
   const { items: people } = useEntityList("people", seedPeople);
@@ -23,10 +23,9 @@ export function DriverRotationPanel({ seedPeople }: { seedPeople: Person[] }) {
           Rotate only between listed, rested drivers.
         </p>
         <p className="mt-1 text-sm text-muted">
-          December 28 (South Rim → San Diego) is the longest leg: 504 miles, about
-          8.5-10 hr. Keep the 5:30am start and avoid Route 66 or Joshua Tree
-          detours. If nobody wants a drive this long, it is the first leg to
-          replace with a flight or split with an extra night.
+          Day 1 (Phoenix → San Diego) is the longest leg: about 357 miles and
+          5.5-6.5 hr down I-8. Fuel in Phoenix and Yuma, watch the mountain grade
+          near San Diego in winter, and share the driving between rested drivers.
         </p>
       </Card>
 

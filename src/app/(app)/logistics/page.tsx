@@ -22,7 +22,7 @@ export default function LogisticsPage() {
       <section>
         <SectionHeader
           title="Car rental & one-way drop-off"
-          subtitle="A one-way draft: pick up in Arizona, drop in San Francisco. Unlock editing to fill in the terms."
+          subtitle="A one-way draft: pick up in Phoenix, drop in San Francisco. Unlock editing to fill in the terms."
         />
         <RentalPanel seed={rentals[0]} />
       </section>
@@ -30,7 +30,7 @@ export default function LogisticsPage() {
       <section>
         <SectionHeader
           title="Packing checklist"
-          subtitle="NPS winter gear for the Grand Canyon. Tap to check off items."
+          subtitle="Winter road-trip gear for the desert drive and cool coastal nights. Tap to check off items."
         />
         <Checklist seed={checklistItems} />
       </section>
@@ -38,7 +38,7 @@ export default function LogisticsPage() {
       <section>
         <SectionHeader
           title="Weather & road checks"
-          subtitle="Recheck the Grand Canyon forecast and roads 24-48 hours before driving."
+          subtitle="Recheck the forecast and roads 24-48 hours before each driving day."
         />
         <WeatherCards seed={weatherCards} />
       </section>
