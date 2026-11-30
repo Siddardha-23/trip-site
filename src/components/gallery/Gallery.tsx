@@ -88,10 +88,11 @@ export function Gallery({ days, seed }: { days: Day[]; seed: Photo[] }) {
         />
       ) : (
         groups.map((group) => (
-          <section key={group.key} className="flex flex-col gap-3">
-            <h2 className="text-lg font-semibold tracking-tight text-ink-900">
+          <Card key={group.key} className="flex flex-col gap-3">
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-ember-500/15 px-3 py-1 text-sm font-medium text-clay-700">
+              <CameraGlyph />
               {group.title}
-            </h2>
+            </span>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {group.photos.map((photo) => (
                 <PhotoTile
@@ -101,7 +102,7 @@ export function Gallery({ days, seed }: { days: Day[]; seed: Photo[] }) {
                 />
               ))}
             </div>
-          </section>
+          </Card>
         ))
       )}
 
@@ -114,5 +115,23 @@ export function Gallery({ days, seed }: { days: Day[]; seed: Photo[] }) {
         />
       ) : null}
     </div>
+  );
+}
+
+/** Stroke-only camera icon (0 0 24 24 viewBox) for day group headers. */
+function CameraGlyph() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4"
+      aria-hidden
+    >
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
+    </svg>
   );
 }
