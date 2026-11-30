@@ -51,9 +51,15 @@ export function DecisionsTracker({ seed }: { seed: OpenDecision[] }) {
             <div className="flex items-start justify-between gap-3">
               <p className="font-medium text-ink-900">{decision.question}</p>
               {decision.resolved ? (
-                <Badge tone="success">Resolved</Badge>
+                <Badge tone="success" className="gap-1">
+                  <Glyph path={ICONS.check} />
+                  Resolved
+                </Badge>
               ) : (
-                <Badge tone="ember">Open</Badge>
+                <Badge tone="ember" className="gap-1">
+                  <Glyph path={ICONS.dot} />
+                  Open
+                </Badge>
               )}
             </div>
             {decision.detail ? (
@@ -91,5 +97,27 @@ export function DecisionsTracker({ seed }: { seed: OpenDecision[] }) {
         </li>
       ))}
     </ol>
+  );
+}
+
+const ICONS = {
+  check: "M5 12l4 4L19 7",
+  dot: "M12 7v5M12 16h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z",
+};
+
+function Glyph({ path }: { path: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-3 w-3"
+      aria-hidden
+    >
+      <path d={path} />
+    </svg>
   );
 }

@@ -83,14 +83,44 @@ export function DocumentVault({ seed }: { seed: VaultDocument[] }) {
           {items.map((doc) => (
             <li key={doc.id}>
               <Card className="flex items-center justify-between gap-3 p-4">
-                <div className="flex flex-col gap-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-medium text-ink-900">{doc.title}</span>
-                    <Badge tone="neutral">{doc.category}</Badge>
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ember-500/15 text-clay-700">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.75}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-5 w-5"
+                      aria-hidden
+                    >
+                      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Zm0 0v5h5" />
+                    </svg>
+                  </span>
+                  <div className="flex min-w-0 flex-col gap-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-medium text-ink-900">{doc.title}</span>
+                      <Badge tone="ember" className="gap-1">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth={2}
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="h-3 w-3"
+                          aria-hidden
+                        >
+                          <path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z" />
+                        </svg>
+                        {doc.category}
+                      </Badge>
+                    </div>
+                    {doc.notes ? (
+                      <p className="text-sm text-muted">{doc.notes}</p>
+                    ) : null}
                   </div>
-                  {doc.notes ? (
-                    <p className="text-sm text-muted">{doc.notes}</p>
-                  ) : null}
                 </div>
                 {canEdit ? (
                   <Button

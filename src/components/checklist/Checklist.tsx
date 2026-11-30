@@ -5,6 +5,7 @@ import { upsert } from "@/lib/data/repository";
 import { useEntityList } from "@/hooks/use-entity-list";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ProgressBar } from "@/components/ui/ProgressBar";
 import type { ChecklistItem } from "@/lib/types";
 
 /**
@@ -53,23 +54,24 @@ export function Checklist({ seed }: { seed: ChecklistItem[] }) {
                 {done}/{list.length} packed
               </span>
             </div>
-            <ul className="flex flex-col gap-1">
+            <ProgressBar value={done} max={list.length} />
+            <ul className="flex flex-wrap gap-2">
               {list.map((item) => (
                 <li key={item.id}>
-                  <label className="flex cursor-pointer items-center gap-3 rounded-lg px-1 py-1.5 hover:bg-sand-100">
+                  <label
+                    className={`flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors ${
+                      item.checked
+                        ? "border-transparent bg-ember-500/15 text-clay-700"
+                        : "border-[color:var(--border)] text-ink-900 hover:bg-sand-100"
+                    }`}
+                  >
                     <input
                       type="checkbox"
                       checked={item.checked}
                       onChange={() => void toggle(item)}
                       className="h-4 w-4"
                     />
-                    <span
-                      className={
-                        item.checked
-                          ? "text-sm text-muted line-through"
-                          : "text-sm text-ink-900"
-                      }
-                    >
+                    <span className={item.checked ? "line-through" : ""}>
                       {item.label}
                     </span>
                   </label>
