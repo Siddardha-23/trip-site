@@ -3,10 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { DayHero } from "@/components/itinerary/DayHero";
-import { DayTimeline } from "@/components/itinerary/DayTimeline";
+import { SnakeTimeline } from "@/components/itinerary/SnakeTimeline";
 import { DayPhotoStrip } from "@/components/itinerary/DayPhotoStrip";
 import { DayInfoCards } from "@/components/itinerary/DayInfoCards";
 import { DayExperiences } from "@/components/itinerary/DayExperiences";
+import { CollapsibleSection } from "@/components/itinerary/CollapsibleSection";
 import { StopsLibrary } from "@/components/places/StopsLibrary";
 import { Scene3D } from "@/components/three/Scene3D";
 import { dayThemeVars, getDayTheme } from "@/lib/theme/day-themes";
@@ -58,10 +59,10 @@ async function DayContent({ params }: { params: Promise<{ day: string }> }) {
 
       <section>
         <SectionHeader
-          title="The day, hour by hour"
-          subtitle="Stops in order, with the drive between each."
+          title="Follow the day"
+          subtitle="Tap a node to jump to that stop. Icons and chips up front; the full detail is behind each card's expander."
         />
-        <DayTimeline day={day} />
+        <SnakeTimeline day={day} />
       </section>
 
       {dayPhotos.length > 0 ? (
@@ -75,10 +76,12 @@ async function DayContent({ params }: { params: Promise<{ day: string }> }) {
       ) : null}
 
       {day.notes.length > 0 ? (
-        <section>
-          <SectionHeader title="Good to know" subtitle="Lodging, fees and winter safety." />
+        <CollapsibleSection
+          title="Good to know"
+          subtitle="Lodging, fees and winter safety"
+        >
           <DayInfoCards day={day} />
-        </section>
+        </CollapsibleSection>
       ) : null}
 
       <section>
@@ -90,13 +93,12 @@ async function DayContent({ params }: { params: Promise<{ day: string }> }) {
       </section>
 
       {day.experiences ? (
-        <section>
-          <SectionHeader
-            title="Make it memorable"
-            subtitle="Scenic viewpoints, local gems and food culture — suggestions, not fixed plans."
-          />
+        <CollapsibleSection
+          title="Make it memorable"
+          subtitle="Scenic viewpoints, local gems and food culture — suggestions, not fixed plans"
+        >
           <DayExperiences data={day.experiences} />
-        </section>
+        </CollapsibleSection>
       ) : null}
     </div>
   );

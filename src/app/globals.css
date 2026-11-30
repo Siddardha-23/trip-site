@@ -155,6 +155,17 @@ body {
   );
 }
 
+/* Themed icon tile for a stop with no verified matching photo: the day's
+   accent gradient behind a stop-kind icon. A clean themed fallback, never a
+   placeholder or wrong photo. */
+.snake-tile {
+  background-image: linear-gradient(
+    135deg,
+    var(--day-accent, var(--color-ember-500)) 0%,
+    color-mix(in srgb, var(--day-accent, var(--color-ember-500)) 55%, #000000) 100%
+  );
+}
+
 /* Themed gradient fill for photo-strip placeholders (no licensed URL wired). */
 .day-photo-fallback {
   background-image: linear-gradient(
@@ -406,6 +417,35 @@ body {
   }
   .rise-in {
     animation: rise-in 0.5s ease-out both;
+  }
+
+  /* The day page's snaking route draws itself top-to-bottom. The path sets
+     --snake-len (its measured total length) inline, same stroke-dasharray
+     technique as the dashboard route line. */
+  .snake-path-animate {
+    stroke-dasharray: var(--snake-len);
+    stroke-dashoffset: var(--snake-len);
+    animation: route-draw 1.8s ease-in-out 0.15s both;
+  }
+
+  /* Each snake node pops in once the drawing line reaches it (staggered via an
+     inline animation-delay, like the dashboard stops). */
+  .snake-node-animate {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: stop-pop 0.4s ease-out both;
+  }
+}
+
+/* Reduced-motion fallback for the day-page snake: show it fully drawn. */
+@media (prefers-reduced-motion: reduce) {
+  .snake-path-animate {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+  .snake-node-animate {
+    opacity: 1;
   }
 }
 
