@@ -9,7 +9,7 @@ interface ArcStop {
   key: string;
   /** Plain-language role, e.g. "Start" or "Night 1". */
   role: string;
-  /** Where you are, e.g. "Tempe" or "Williams / Grand Canyon". */
+  /** Where you are, e.g. "San Diego" or "San Francisco". */
   place: string;
   /** Short date label, e.g. "Dec 27". */
   when: string;
@@ -30,8 +30,7 @@ function formatDate(iso: string): string {
 const PLACE_LABEL: Record<string, string> = {
   "San Diego": "San Diego",
   "Los Angeles": "Los Angeles",
-  "Monterey / Carmel, CA": "Monterey / Carmel",
-  "San Francisco, CA": "San Francisco",
+  "San Francisco": "San Francisco",
 };
 
 /** Build the ordered journey strip from the trip seed so it never drifts. */
@@ -82,8 +81,8 @@ function buildArc(): ArcStop[] {
 /**
  * The visual route-arc overview. Server component (reads the seed directly, no
  * cookies/headers) so it stays in the PPR static shell. It renders the whole
- * ordered journey — Tempe → Williams/Grand Canyon → San Diego → Los Angeles →
- * Monterey → San Francisco → split — as a mobile-first vertical strip that
+ * ordered journey — Phoenix → San Diego → San Diego → Los Angeles → San
+ * Francisco → San Francisco → split — as a mobile-first vertical strip that
  * becomes a horizontal track on wider screens, with plain-language labels and a
  * link to each day so a first-time visitor grasps the trip at a glance.
  */
@@ -94,7 +93,7 @@ export function RouteArc() {
     <section>
       <SectionHeader
         title="The whole trip, in order"
-        subtitle="Six nights, from Arizona red rocks to the Big Sur coast and two nights in San Francisco. Tap any stop for that day."
+        subtitle="Five nights, from the Arizona desert to two days in San Diego, up the Pacific Coast Highway to LA, and on to two nights in San Francisco. Tap any stop for that day."
       />
       <ol className="flex flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-0 sm:overflow-x-auto sm:pb-2">
         {stops.map((stop, i) => {

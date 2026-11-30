@@ -23,17 +23,15 @@ const PAD = 34;
 const BASE_IDS = new Set([
   "phoenix",
   "san-diego",
-  "griffith-observatory",
-  "monterey",
+  "los-angeles",
   "san-francisco",
 ]);
 
 /** Day number for the base route points, for deep-linking into the itinerary. */
 const BASE_DAY: Record<string, number> = {
   "san-diego": 1,
-  "griffith-observatory": 2,
-  monterey: 3,
-  "san-francisco": 4,
+  "los-angeles": 3,
+  "san-francisco": 5,
 };
 
 interface Projected {

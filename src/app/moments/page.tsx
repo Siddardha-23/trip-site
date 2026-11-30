@@ -8,7 +8,7 @@ import { Scene3D } from "@/components/three/Scene3D";
 import { trip, photos } from "@/lib/seed/trip-seed";
 
 const DESCRIPTION =
-  "Seven friends, one road, and five nights from the Arizona desert down to San Diego and up the Pacific coast through Big Sur to San Francisco.";
+  "Seven friends, one road, and five nights from the Arizona desert down to San Diego, up the Pacific Coast Highway through LA, and on to San Francisco for New Year's Eve.";
 
 // Open Graph + Twitter card so the shared link previews well on social apps.
 export const metadata: Metadata = {

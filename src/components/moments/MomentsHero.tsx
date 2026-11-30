@@ -23,8 +23,8 @@ export function MomentsHero({ trip }: { trip: Trip }) {
         <p className="text-lg text-white/90">{trip.subtitle}</p>
         <p className="max-w-xl text-sm text-white/85">
           Seven friends, one road, and five nights from the Arizona desert
-          down to San Diego and up the Pacific coast through Big Sur to San
-          Francisco.
+          down to San Diego, up the Pacific Coast Highway through LA, and on to
+          San Francisco for New Year&apos;s Eve.
         </p>
       </div>
     </header>

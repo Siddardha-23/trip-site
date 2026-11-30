@@ -62,11 +62,11 @@ export interface DayExperiences {
  * (there is no DB column for it), so it is optional/additive.
  */
 export interface DayTheme {
-  /** Stable slug, e.g. "red-rock-to-rim". */
+  /** Stable slug, e.g. "canyon-to-coast". */
   key: string;
-  /** Display theme name, e.g. "Red Rock to the Rim". */
+  /** Display theme name, e.g. "Desert to the Coast". */
   name: string;
-  /** Short emotional/visual descriptor, e.g. "sunrise amber shifting to canyon rust". */
+  /** Short emotional/visual descriptor, e.g. "desert tan shifting to Pacific blue". */
   mood: string;
 }
 

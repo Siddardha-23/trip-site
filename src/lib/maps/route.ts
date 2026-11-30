@@ -1,9 +1,9 @@
 // Route geometry for the map. The coordinates below are fixed geographic
 // locations of the named overnight bases / anchor landmarks from the seed
-// itinerary (Phoenix, Yuma, Imperial Sand Dunes, San Diego, Los Angeles /
-// Griffith, Monterey, San Francisco). They are public place coordinates used
-// only to draw the overview polyline and position the car marker; they are NOT
-// trip figures (mileage / drive-time) — those stay in the seed.
+// itinerary (Phoenix, Yuma, Imperial Sand Dunes, San Diego, Laguna Beach on the
+// PCH, Los Angeles, San Francisco). They are public place coordinates used only
+// to draw the overview polyline and position the car marker; they are NOT trip
+// figures (mileage / drive-time) — those stay in the seed.
 
 export interface LatLng {
   lat: number;
@@ -19,17 +19,17 @@ export interface RoutePoint extends LatLng {
 
 /**
  * Ordered anchor points of the route. Phoenix is the start, Yuma and the
- * Imperial Sand Dunes anchor the Day 1 I-8 stops, Griffith Observatory anchors
- * Los Angeles and Monterey anchors the Central-Coast overnight, matching the
- * itinerary's named stops.
+ * Imperial Sand Dunes anchor the Day 1 I-8 stops, San Diego is the first
+ * overnight base, Laguna Beach anchors the scenic PCH leg into Los Angeles, and
+ * San Francisco is the finish, matching the itinerary's named stops.
  */
 export const ROUTE_POINTS: RoutePoint[] = [
   { id: "phoenix", label: "Phoenix", lat: 33.4484, lng: -112.074 },
   { id: "yuma", label: "Yuma", lat: 32.7253, lng: -114.6244 },
   { id: "imperial-dunes", label: "Imperial Sand Dunes", lat: 32.9732, lng: -115.1731 },
   { id: "san-diego", label: "San Diego", lat: 32.7157, lng: -117.1611 },
-  { id: "griffith-observatory", label: "Los Angeles · Griffith Observatory", lat: 34.1184, lng: -118.3004 },
-  { id: "monterey", label: "Monterey", lat: 36.6002, lng: -121.8947 },
+  { id: "laguna-beach", label: "Laguna Beach · PCH", lat: 33.5422, lng: -117.7831 },
+  { id: "los-angeles", label: "Los Angeles · Griffith Observatory", lat: 34.1184, lng: -118.3004 },
   { id: "san-francisco", label: "San Francisco", lat: 37.7749, lng: -122.4194 },
 ];
 
