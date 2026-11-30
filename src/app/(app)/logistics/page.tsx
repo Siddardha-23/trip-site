@@ -4,6 +4,7 @@ import { Checklist } from "@/components/checklist/Checklist";
 import { DocumentVault } from "@/components/vault/DocumentVault";
 import { WeatherCards } from "@/components/weather/WeatherCards";
 import { DecisionsTracker } from "@/components/decisions/DecisionsTracker";
+import { Scene3D } from "@/components/three/Scene3D";
 import {
   checklistItems,
   openDecisions,
@@ -14,6 +15,7 @@ import {
 export default function LogisticsPage() {
   return (
     <div className="flex flex-col gap-10">
+      <Scene3D type="cards" color="#1d5f63" className="h-40 sm:h-48" />
       <SectionHeader
         title="Logistics"
         subtitle="The car, the packing, documents and the moving parts that keep the trip running."

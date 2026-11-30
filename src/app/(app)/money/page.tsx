@@ -2,11 +2,14 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ExpenseSplitter } from "@/components/expenses/ExpenseSplitter";
 import { BudgetTracker } from "@/components/budget/BudgetTracker";
 import { DriverRotationPanel } from "@/components/drivers/DriverRotationPanel";
+import { Scene3D } from "@/components/three/Scene3D";
 import { budgetItems, people } from "@/lib/seed/trip-seed";
 
 export default function MoneyPage() {
   return (
     <div className="flex flex-col gap-10">
+      <Scene3D type="coins" color="#dd6b35" className="h-40 sm:h-48" />
+
       <section>
         <SectionHeader
           title="Expense split"
@@ -26,7 +29,7 @@ export default function MoneyPage() {
       <section>
         <SectionHeader
           title="Driver rotation"
-          subtitle="Who can drive, and the warning for the long December 28 leg."
+          subtitle="Who can drive, and the note for the long Day 1 I-8 leg."
         />
         <DriverRotationPanel seedPeople={people} />
       </section>

@@ -8,7 +8,8 @@ import { DayPhotoStrip } from "@/components/itinerary/DayPhotoStrip";
 import { DayInfoCards } from "@/components/itinerary/DayInfoCards";
 import { DayExperiences } from "@/components/itinerary/DayExperiences";
 import { StopsLibrary } from "@/components/places/StopsLibrary";
-import { dayThemeVars } from "@/lib/theme/day-themes";
+import { Scene3D } from "@/components/three/Scene3D";
+import { dayThemeVars, getDayTheme } from "@/lib/theme/day-themes";
 import { trip, photos } from "@/lib/seed/trip-seed";
 
 export function generateStaticParams() {
@@ -46,6 +47,14 @@ async function DayContent({ params }: { params: Promise<{ day: string }> }) {
       </Link>
 
       <DayHero day={day} />
+
+      {/* Per-day 3D terrain in this day's theme accent. Decorative; the page is
+          fully usable without it (static gradient fallback). */}
+      <Scene3D
+        type="terrain"
+        color={getDayTheme(day.theme?.key).accent}
+        className="h-36 sm:h-44"
+      />
 
       <section>
         <SectionHeader

@@ -4,10 +4,11 @@ import { MomentsHero } from "@/components/moments/MomentsHero";
 import { MomentsRoute } from "@/components/moments/MomentsRoute";
 import { MomentsDays } from "@/components/moments/MomentsDays";
 import { MomentsGallery } from "@/components/moments/MomentsGallery";
+import { Scene3D } from "@/components/three/Scene3D";
 import { trip, photos } from "@/lib/seed/trip-seed";
 
 const DESCRIPTION =
-  "Up to six friends, one road, and six nights from the red rocks of Arizona down the Pacific coast and up Big Sur to San Francisco.";
+  "Seven friends, one road, and five nights from the Arizona desert down to San Diego and up the Pacific coast through Big Sur to San Francisco.";
 
 // Open Graph + Twitter card so the shared link previews well on social apps.
 export const metadata: Metadata = {
@@ -35,6 +36,9 @@ export default function MomentsPage() {
   return (
     <main className="flex min-h-dvh flex-col bg-background">
       <MomentsHero trip={trip} />
+      <div className="mx-auto w-full max-w-3xl px-6 pt-8">
+        <Scene3D type="globe" color="#dd6b35" className="h-56 sm:h-64" />
+      </div>
       <MomentsRoute trip={trip} />
       <MomentsDays days={trip.days} />
       <MomentsGallery photos={photos} />
