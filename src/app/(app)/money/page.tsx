@@ -29,7 +29,7 @@ export default function MoneyPage() {
       <section>
         <SectionHeader
           title="Driver rotation"
-          subtitle="Who can drive, and the note for the long Day 1 I-8 leg."
+          subtitle="Who can take the wheel. Tap the note for the long Day 1 I-8 leg."
         />
         <DriverRotationPanel seedPeople={people} />
       </section>

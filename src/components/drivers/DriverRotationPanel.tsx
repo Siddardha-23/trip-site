@@ -2,15 +2,14 @@
 
 import { useMemo } from "react";
 import { useEntityList } from "@/hooks/use-entity-list";
-import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { DRIVE_ICON } from "@/lib/itinerary/stop-icons";
 import type { Person } from "@/lib/types";
 
 /**
  * Driver-rotation tracker. Lists the travelers marked as able to drive (set in
- * the Group section) and surfaces the reminder to rotate only between listed,
- * rested drivers on the long Day 1 I-8 driving day.
+ * the Group section) as car-icon avatar chips, and tucks the long Day 1 I-8
+ * driving note behind a details expander so the surface stays clean.
  */
 export function DriverRotationPanel({ seedPeople }: { seedPeople: Person[] }) {
   const { items: people } = useEntityList("people", seedPeople);
@@ -18,16 +17,28 @@ export function DriverRotationPanel({ seedPeople }: { seedPeople: Person[] }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <Card className="border-ember-400/60 bg-ember-500/10">
-        <p className="text-sm font-medium text-clay-700">
+      <details className="group rounded-2xl border border-ember-400/60 bg-ember-500/10 p-4">
+        <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-medium text-clay-700">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.75}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-4 w-4 shrink-0 transition-transform group-open:rotate-90"
+            aria-hidden
+          >
+            <path d="M9 6l6 6-6 6" />
+          </svg>
           Rotate only between listed, rested drivers.
-        </p>
-        <p className="mt-1 text-sm text-muted">
+        </summary>
+        <p className="mt-2 text-sm text-muted">
           Day 1 (Phoenix → San Diego) is the longest leg: about 357 miles and
           5.5-6.5 hr down I-8. Fuel in Phoenix and Yuma, watch the mountain grade
           near San Diego in winter, and share the driving between rested drivers.
         </p>
-      </Card>
+      </details>
 
       <div>
         <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">
@@ -39,22 +50,33 @@ export function DriverRotationPanel({ seedPeople }: { seedPeople: Person[] }) {
             description="Mark travelers as drivers in the Group section to build the rotation."
           />
         ) : (
-          <ul className="flex flex-col gap-2">
+          <ul className="flex flex-wrap gap-2">
             {drivers.map((person) => (
               <li key={person.id}>
-                <Card className="flex items-center justify-between gap-3 p-4">
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white"
-                      style={{ backgroundColor: person.avatarColor ?? "#64748b" }}
-                      aria-hidden
-                    >
-                      {person.name.trim().charAt(0).toUpperCase() || "?"}
-                    </span>
-                    <span className="font-medium text-ink-900">{person.name}</span>
-                  </div>
-                  <Badge tone="success">Can drive</Badge>
-                </Card>
+                <span className="inline-flex items-center gap-2 rounded-full bg-sand-100 py-1 pl-1 pr-3">
+                  <span
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white"
+                    style={{ backgroundColor: person.avatarColor ?? "#64748b" }}
+                    aria-hidden
+                  >
+                    {person.name.trim().charAt(0).toUpperCase() || "?"}
+                  </span>
+                  <span className="text-sm font-medium text-ink-900">
+                    {person.name}
+                  </span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.75}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-4 w-4 shrink-0 text-ember-600"
+                    aria-label="can drive"
+                  >
+                    <path d={DRIVE_ICON} />
+                  </svg>
+                </span>
               </li>
             ))}
           </ul>
