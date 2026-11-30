@@ -108,6 +108,32 @@ body {
   opacity: 0.86;
 }
 
+/* Itinerary list day card. The hero photo (or the theme gradient fallback)
+   fills the card; a scrim keeps the overlaid white text legible, and the
+   accent gives each card a themed edge. Mirrors .day-hero / .day-hero-scrim. */
+.day-card {
+  color: var(--day-on-hero, #fffaf3);
+  border-left: 3px solid var(--day-accent, var(--color-ember-500));
+}
+
+.day-card-gradient {
+  background-image: var(--day-hero, var(--gradient-celebrate));
+}
+
+/* Darkening wash over a real hero photo so the white card text stays legible,
+   with the day's theme gradient blended in so the per-day mood still reads. */
+.day-card-scrim {
+  background-image: var(--day-hero, var(--gradient-celebrate)),
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.7) 0%,
+      rgba(0, 0, 0, 0.4) 55%,
+      rgba(0, 0, 0, 0.3) 100%
+    );
+  background-blend-mode: soft-light, normal;
+  opacity: 0.82;
+}
+
 /* Subtle left-edge tint using the day's accent (itinerary list + bands). */
 .day-accent-edge {
   border-left: 3px solid var(--day-accent, var(--color-ember-500));

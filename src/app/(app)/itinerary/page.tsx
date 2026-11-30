@@ -11,10 +11,10 @@ export default function ItineraryPage() {
         title="Day by day"
         subtitle={`${trip.days.length} days, ${trip.nights} nights. Tap a day for legs, timings and stops.`}
       />
-      <ol className="flex flex-col gap-3">
-        {trip.days.map((day) => (
+      <ol className="flex flex-col gap-4">
+        {trip.days.map((day, index) => (
           <li key={day.id}>
-            <DayCard day={day} />
+            <DayCard day={day} index={index} />
           </li>
         ))}
       </ol>
