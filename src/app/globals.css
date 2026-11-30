@@ -459,3 +459,44 @@ body {
     opacity: 1;
   }
 }
+
+/* ── Shared chip / progress-bar motion ─────────────────────────────────────
+   Used by the reusable ProgressBar + IconChip UI primitives. Gated behind
+   prefers-reduced-motion exactly like .rise-in / .snake-path-animate above:
+   the fill grows from 0 to its inline width when motion is allowed, and a
+   little rise is available for chips. */
+@media (prefers-reduced-motion: no-preference) {
+  /* The progress fill grows from empty to its set width on first paint. The
+     component sets the final width inline; the transition animates toward it. */
+  .bar-fill {
+    animation: bar-grow 0.9s ease-out both;
+  }
+
+  @keyframes bar-grow {
+    from {
+      width: 0;
+    }
+  }
+
+  /* Gentle entrance for chips that opt in. */
+  @keyframes chip-rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .chip-rise {
+    animation: chip-rise 0.4s ease-out both;
+  }
+}
+
+/* Reduced-motion fallback: the fill shows its final width with no growth. */
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill {
+    animation: none;
+  }
+}
