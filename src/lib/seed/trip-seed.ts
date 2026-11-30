@@ -1289,7 +1289,7 @@ export const trip: Trip = {
       title: "A short San Francisco morning, then checkout",
       overnight: null,
       summary:
-        "Everyone departs early to head home, so January 1 is a short morning and checkout, not a full day. Keep it light: maybe one last free viewpoint, then check out. The return leg home is not part of this plan.",
+        "Everyone flies home from SFO, so January 1 is a short morning and checkout, not a full day. Keep it light: maybe one last free viewpoint, then return the rental car and head to the airport.",
       legs: [],
       stops: [
         {
@@ -1304,17 +1304,17 @@ export const trip: Trip = {
         {
           id: "stop-6-checkout",
           placeId: "san-francisco",
-          name: "Check out",
+          name: "Check out, return rental, fly from SFO",
           kind: "departure",
           time: "Morning",
           description:
-            "Everyone leaves early to head home. Return-leg travel home is not part of this plan — tell me and I can add it.",
+            "Check out, drop the rental car, and head to SFO for the flights home. Allow a buffer for the car return plus airport time; book individual flights to each person's home city.",
         },
       ],
       notes: [
-        "Friday, January 1 is a short morning and checkout, not a seventh hotel night. Everyone departs early.",
+        "Friday, January 1 is a short morning and checkout, not a sixth hotel night. Everyone flies home from SFO.",
         "January 1 closures: Alcatraz, SFMOMA, de Young, Exploratorium and Coit Tower are CLOSED. The Golden Gate Bridge, Golden Gate Park and the Cal Academy are OPEN — so a slow morning means a free outdoor viewpoint, not a museum.",
-        "The return leg home from San Francisco is not included in this plan.",
+        "Return flights are booked individually (home cities differ). Leave enough time on Jan 1 for the rental drop-off and SFO.",
       ],
     },
   ],
@@ -1481,7 +1481,7 @@ export const budgetItems: BudgetItem[] = [
     priced: false,
     amount: null,
     notes:
-      "Five nights: San Diego 2, Los Angeles 1, San Francisco 2. Nothing is booked.",
+      "Five nights, 2 rooms with 2 queen beds each (7 people split 4+3): San Diego 2, Los Angeles 1, San Francisco 2. Nothing booked. Indicative per-room rates (NOT Dec 2026 quotes — verify your dates): San Diego / Point Loma ~$105-155 (Best Western Yacht Harbor, Island Palms, Sea Harbor); LA / Los Feliz-Hollywood ~$120-155 (Hollywood Franklin, Hollywood Hotel, La Mirage Inn); SF / Embarcadero ~$90-130 base (Club Quarters Embarcadero, Harbor Court) — but NYE Dec 31 pushes SF well above base, book SF early.",
   },
   {
     id: "budget-rental",
@@ -1518,11 +1518,12 @@ export const budgetItems: BudgetItem[] = [
   },
   {
     id: "budget-flights",
-    label: "Flights / return journey",
+    label: "Return flights home (from SFO, Jan 1)",
     category: "transport",
     priced: false,
     amount: null,
-    notes: "The return journey home is not included. There is no whole-trip total yet.",
+    notes:
+      "The group flies home from San Francisco (SFO) on Jan 1. Book individually to each person's home city; fares not priced here. Allow time on Jan 1 morning to return the rental and get to SFO.",
   },
 ];
 
@@ -1540,7 +1541,7 @@ export const rentals: RentalAgreement[] = [
     baseRate: null,
     oneWayDropFee: null,
     notes:
-      "One-way rental draft. Returning the car in San Francisco can avoid the final-night city parking; rental terms and drop fees are not priced yet.",
+      "One-way rental draft: pick up in Phoenix, drop at San Francisco (SFO) on Jan 1 before the flights home. One-way drop fees and terms are not priced yet.",
   },
 ];
 
