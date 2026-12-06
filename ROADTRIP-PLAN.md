@@ -21,7 +21,7 @@ summary. Full research: `reports/Dec 26 California road trip plan.md`.
 | 3 | Mon Dec 28 | LA beach day: Walk of Fame, Santa Monica, Venice, Point Dume | local | Point Dume ~4:53 | LA (Studio City / Sherman Oaks) |
 | 4 | Tue Dec 29 | Getty → Santa Barbara → Cambria | ~242 mi, ~5h20m+ | Moonstone Beach ~4:59 | Cambria |
 | 5 | Wed Dec 30 | Big Sur → San Francisco (go/no-go) | 218 mi, ~5h12m | Lands End 5:00 | San Francisco |
-| 6 | Thu Dec 31 | Golden Gate, Alcatraz or cable car, NYE | local | — | San Francisco |
+| 6 | Thu Dec 31 | Golden Gate Bridge (drive, walk, Fort Point), cable car, NYE | local | — | San Francisco |
 | 7 | Fri Jan 1 | Easy morning → SFO | 14 mi, ~22 min | — | Home |
 
 Total ≈ 956 intercity miles, ≈ 20 hours of free-flow driving.
@@ -30,7 +30,7 @@ Total ≈ 956 intercity miles, ≈ 20 hours of free-flow driving.
 
 | By | What |
 |---|---|
-| **Sat Dec 5** | SF hotel Dec 30–31 (2 rooms, 2 queens, near the Embarcadero). One-way 7–8 seat rental PHX → SFO (list 3 drivers, decline the toll program in writing, note the height). Alcatraz for Dec 31 if wanted (alcatrazcitycruises.com only). |
+| **Sat Dec 5** | SF hotel Dec 30–31 (2 rooms, 2 queens, near the Embarcadero). One-way 7–8 seat rental PHX → SFO (list 3 drivers, decline the toll program in writing, note the height). |
 | **Mon Dec 7** | Hotels: San Diego Dec 26, LA Dec 27–28, Cambria Dec 29. |
 | **Dec 10** | Getty for Tue Dec 29 (two free reservations, 4 + 3). Optional: Hearst Castle Holiday Twilight, if 2026 dates reach Dec 29 ($35). |
 | **Dec 10–20** | Sutter-Stockton parking ($46/24 h) if the SF hotel has no garage. NYE dinner for 7 before 9pm. |
@@ -123,10 +123,11 @@ Hwy 1 has been open since Jan 14 2026, but the August 2026 fire scars closed it 
 
 | Time | Stop |
 |---|---|
-| 8:00 | Golden Gate north (free) → Battery Spencer before ~9:30 → Vista Point. Southbound is the $10.50 toll. |
-| 10:00 | Fort Point (open Thu–Mon only; closed Jan 1) |
-| 10:45 | Palace of Fine Arts, then **park the car for good by noon** |
-| Afternoon | **Alcatraz** if booked (Pier 33, 30 min early, 2.5–3 hr) **or** F-line to the Wharf → Musée Mécanique (free) → Powell-Hyde cable car from Hyde & Beach ($15 Visitor Passport) |
+| 8:00 | **Don't miss:** drive across the Golden Gate north (free) → Battery Spencer view before ~9:30. Back south is the $10.50 toll. |
+| ~9:45–10:30 | **Don't miss:** walk onto the Golden Gate Bridge from the Welcome Center (south end). East sidewalk only, 5:00am–6:30pm in winter. Jackets. |
+| 10:30 | Fort Point, right under the bridge (open Thu–Mon only; closed Jan 1) |
+| 11:15 | Palace of Fine Arts, then **park the car for good by noon** |
+| Afternoon | F-line to the Wharf → Musée Mécanique (free) → Powell-Hyde cable car from Hyde & Beach ($15 Visitor Passport) |
 | ~6:00 | Rest at the hotel. Sit-down dinner **before 9pm**. |
 | 10:00–10:30 | Walk, or Muni (free after 8pm in 2025; **don't tap**), to the Embarcadero **between Mission and Folsom**. In place by 11:00–11:30. |
 | 12:00 | Fireworks from barges near Pier 14, ~15 min, rain or shine. Warm layers, earplugs. Text NYESF to 888-777. |
@@ -134,11 +135,11 @@ Hwy 1 has been open since Jan 14 2026, but the August 2026 fire scars closed it 
 
 Quieter view: Telegraph Hill (Alta St / Calhoun Terrace). Ina Coolbrith Park is a good night skyline stop.
 
-## Day 7 · Fri Jan 1 · Easy morning → SFO
+## Day 7 · Fri Jan 1 · Brunch → SFO
 
-- Closed: Alcatraz, Cable Car Museum, Golden Gate Ferry. Open: SF Botanical Garden (free, 7:30am–4pm), de Young.
+- Sleep in, long group brunch near the hotel (~9:30–11), pack the van and check out.
 - Refuel in Millbrae or San Bruno. Return the van at the **SFO Rental Car Center** (780 N McDonnell Rd), then **AirTrain Blue Line** (the Red Line skips it).
-- Arrive at the Rental Car Center **2.5–3 hr before a domestic flight**, about **4 hr before international**. Fly no earlier than midday.
+- Arrive at the Rental Car Center **2.5–3 hr before a domestic flight**, about **4 hr before international**. Flights aren't booked yet: nothing before midday, ideally afternoon.
 
 ## Drivers
 
