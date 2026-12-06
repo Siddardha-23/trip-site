@@ -1,5 +1,6 @@
 import { photos, places, trip } from "@/lib/seed/trip-seed";
 import type { Day } from "@/lib/types";
+import { departLabel } from "@/lib/trip/legs";
 
 /** One stretch of the trip spent sleeping in the same place. */
 export interface Stay {
@@ -10,7 +11,7 @@ export interface Stay {
   nights: string[];
   days: Day[];
   /** Drive into this city: miles and the summed free-flow minutes (before stops). */
-  driveIn?: { miles: number; minutes: number };
+  driveIn?: { miles: number; minutes: number; leave?: string };
   photo?: string;
 }
 
@@ -41,7 +42,15 @@ export function tripStays(): Stay[] {
       days: [day],
       driveIn:
         miles > 0
-          ? { miles, minutes: Math.round(day.legs.reduce((sum, l) => sum + l.driveTimeHoursLow, 0) * 60) }
+          ? {
+              miles,
+              minutes: Math.round(day.legs.reduce((sum, l) => sum + l.driveTimeHoursLow, 0) * 60),
+              // When the group leaves the previous city: the first timed leg of the day.
+              leave: (() => {
+                const l = day.legs.find((x) => departLabel(x.departTime));
+                return l ? `${shortDate(day.date).split(",")[0]} ${departLabel(l.departTime)}` : undefined;
+              })(),
+            }
           : undefined,
     });
   }

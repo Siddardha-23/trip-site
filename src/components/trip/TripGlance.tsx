@@ -10,7 +10,7 @@ function Pin({ tone }: { tone: "start" | "stay" | "end" | "here" }) {
   return <span aria-hidden className={`relative z-10 mt-6 h-4 w-4 shrink-0 rounded-full ${cls}`} />;
 }
 
-function Drive({ miles, minutes }: { miles: number; minutes: number }) {
+function Drive({ miles, minutes, leave }: { miles: number; minutes: number; leave?: string }) {
   return (
     <div className="flex items-center gap-3 py-1.5">
       <span aria-hidden className="w-4 shrink-0" />
@@ -20,6 +20,7 @@ function Drive({ miles, minutes }: { miles: number; minutes: number }) {
         </svg>
         Drive {miles} mi · {formatDuration(minutes)}+
       </span>
+      {leave ? <span className="text-sm font-bold text-ember-600">leave {leave}</span> : null}
     </div>
   );
 }

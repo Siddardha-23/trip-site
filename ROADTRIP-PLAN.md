@@ -114,9 +114,10 @@ Hwy 1 has been open since Jan 14 2026, but the August 2026 fire scars closed it 
 | ~11:45 | Carmel lunch + Carmel Beach. Optional Point Lobos ($10/car). |
 | ~1:00 | Hwy 1 north via Santa Cruz and Half Moon Bay (2h51m), or Monterey + US-101 (2h22m) |
 | 4:15–5:15 | Lands End / Sutro Baths, sunset 5:00. One person stays with the van. |
-| Evening | Hotel garage. Empty the van. Car stays parked until Dec 31 morning. |
+| ~5:45 | Hotel garage. Empty the van. Car stays parked until Dec 31 morning. |
+| ~6:45–9:30 | On foot: Dragon Gate → up Grant Ave through Chinatown → North Beach / Washington Square (15–20 min walk). Dinner in either. |
 
-**NO-GO (Hwy 1 closed):** seals first (they're south of the closure zone), then SR-46 / US-101 inland (233 mi, 4h39m). Pick one detour: Monterey + Carmel + Bixby from the north, **or** the filmy detour: San Jose City Hall (Love Aaj Kal) and Stanford Main Quad (Miss California).
+**NO-GO (Hwy 1 closed):** seals first (they're south of the closure zone), then SR-46 / US-101 inland (233 mi, 4h39m). Detour to Monterey + Carmel for lunch and the coast, plus Bixby from the north if that stretch is open. Still aim for Lands End by 4:15.
 
 ## Day 6 · Thu Dec 31 · San Francisco + New Year's Eve
 

@@ -10,6 +10,7 @@ import { appleDirectionsUrl, googleDirectionsUrl, iosVersion } from "@/lib/nav/d
 import { people, trip } from "@/lib/seed/trip-seed";
 import { formatClock, hhmmToMinutes, stopTiming, tripPhase } from "@/lib/trip/clock";
 import { placeById, stopMode } from "@/lib/trip/lookup";
+import { departLabel, legDirectionsUrl, placeLegs, shortPlace } from "@/lib/trip/legs";
 
 const noop = () => () => undefined;
 
@@ -82,6 +83,11 @@ export function DriveMode() {
   const sunsetMin = hhmmToMinutes(day.sunset);
   const go = (i: number) => setPicked({ day: day.dayNumber, index: Math.min(Math.max(i, 0), stops.length - 1) });
   const [main, detail] = stop ? splitTitle(stop.name) : ["", null];
+  // A drive that starts after this stop (or before the first one).
+  const placed = placeLegs(day);
+  const nextDrive = stop
+    ? placed.find((p) => p.afterStopId === stop.id) ?? (index === 0 ? placed.find((p) => p.afterStopId === null) : undefined)
+    : undefined;
 
   return (
     <div className="flex min-h-dvh flex-col bg-ink-900 text-white">
@@ -148,6 +154,25 @@ export function DriveMode() {
                 <summary className="flex min-h-14 cursor-pointer items-center px-4 text-lg font-bold">What to know</summary>
                 <p className="px-4 pb-4 text-lg leading-relaxed text-white/85">{stop.description}</p>
               </details>
+            ) : null}
+
+            {nextDrive ? (
+              <a
+                href={legDirectionsUrl(nextDrive.leg)}
+                target="_blank"
+                rel="noreferrer"
+                className="flex flex-col gap-1 rounded-2xl bg-glow-300 p-4 text-ink-900"
+              >
+                <span className="text-base font-bold">
+                  {nextDrive.afterStopId === null ? "First" : "Then"}: leave {departLabel(nextDrive.leg.departTime)}
+                </span>
+                <span className="font-display text-2xl font-extrabold leading-tight">
+                  {shortPlace(nextDrive.leg.from)} → {shortPlace(nextDrive.leg.to)}
+                </span>
+                <span className="text-base font-bold">
+                  {nextDrive.leg.miles} mi · {nextDrive.leg.driveTime}
+                </span>
+              </a>
             ) : null}
 
             <ul className="grid grid-cols-2 gap-2 text-base">

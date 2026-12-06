@@ -5,6 +5,7 @@ import { getStopKindIcon } from "@/lib/itinerary/stop-icons";
 import { splitTitle } from "@/components/ui/SplitTitle";
 import { formatClock } from "@/lib/trip/clock";
 import { trip } from "@/lib/seed/trip-seed";
+import { departLabel, departureLeg, shortPlace } from "@/lib/trip/legs";
 import type { Day } from "@/lib/types";
 
 /**
@@ -17,6 +18,7 @@ export function DayRouteBand({ day }: { day: Day }) {
   const prev = trip.days.find((d) => d.dayNumber === day.dayNumber - 1);
   const startName = prev?.overnight ?? (first ? splitTitle(first.name)[0].replace(/^Leave /, "") : "—");
   const startDetail = prev?.lodging?.area ? "Check out of the hotel" : null;
+  const leaving = departureLeg(day);
   const sleep = day.overnight ? `${day.overnight}` : "Fly home";
   const sleepDetail = day.lodging?.name ?? day.lodging?.area;
   // Collapse consecutive stops at the same place into one bubble.
@@ -32,6 +34,11 @@ export function DayRouteBand({ day }: { day: Day }) {
           </p>
           {startDetail ? <p className="text-sm text-ink-800">{startDetail}</p> : null}
           {first?.at ? <p className="text-sm text-ink-800">First stop {formatClock(first.at)}</p> : null}
+          {leaving && departLabel(leaving.leg.departTime) ? (
+            <p className="mt-1 inline-flex w-fit rounded-md bg-ink-900 px-2 py-0.5 text-sm font-extrabold text-white">
+              {leaving.moving ? `Leave ${shortPlace(leaving.leg.from)}` : "On the road"} {departLabel(leaving.leg.departTime)}
+            </p>
+          ) : null}
         </div>
         <svg aria-hidden viewBox="0 0 24 24" className="h-7 w-7 text-ember-500" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
           <path d="M4 12h15M13 6l6 6-6 6" />

@@ -71,3 +71,5 @@ All from Wikimedia Commons under free licences (CC0, public domain, CC BY, CC BY
 - **crystal-pier**: Pacific Beach looking north to Crystal Pier. Adbar / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Pacific_Beach_Crystal_Pier.JPG
 - **ocean-beach-sd**: Out on the Ocean Beach Pier, San Diego. Alen Ištoković / Wikimedia Commons / CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Pier_on_Ocean_Beach_-_panoramio.jpg
 - **gaslamp-quarter**: The Gaslamp Quarter arch at night. BrokenSphere / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Gaslamp_Quarter_sign_at_night.JPG
+- **chinatown-sf**: The Dragon Gate at Grant Avenue and Bush Street. BrokenSphere / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Dragon_Gate,_Chinatown,_SF_front.JPG
+- **north-beach-sf**: Saints Peter and Paul Church over Washington Square. InSapphoWeTrust / Wikimedia Commons / CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Washington_Square,_North_Beach_(6017075224).jpg

@@ -1,8 +1,11 @@
+import { Fragment } from "react";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DayHero } from "@/components/itinerary/DayHero";
 import { DayRouteBand } from "@/components/itinerary/DayRouteBand";
+import { DriveLegCard } from "@/components/itinerary/DriveLegCard";
+import { placeLegs } from "@/lib/trip/legs";
 import { StopCard } from "@/components/itinerary/StopCard";
 import { PlanB } from "@/components/itinerary/PlanB";
 import { DayExtras } from "@/components/itinerary/DayExtras";
@@ -87,10 +90,26 @@ async function DayContent({ params }: { params: Promise<{ day: string }> }) {
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-extrabold text-ink-900">The day</h2>
         <ol className="flex flex-col gap-3">
+          {placeLegs(day)
+            .filter((p) => p.afterStopId === null)
+            .map((p) => (
+              <li key={p.leg.id}>
+                <DriveLegCard placed={p} />
+              </li>
+            ))}
           {day.stops.map((stop, i) => (
-            <li key={stop.id} id={stop.id} className="scroll-mt-24">
-              <StopCard stop={stop} previous={day.stops[i - 1]} />
-            </li>
+            <Fragment key={stop.id}>
+              <li id={stop.id} className="scroll-mt-24">
+                <StopCard stop={stop} previous={day.stops[i - 1]} />
+              </li>
+              {placeLegs(day)
+                .filter((p) => p.afterStopId === stop.id)
+                .map((p) => (
+                  <li key={p.leg.id}>
+                    <DriveLegCard placed={p} />
+                  </li>
+                ))}
+            </Fragment>
           ))}
         </ol>
       </section>

@@ -13,6 +13,8 @@ import { useEntityList } from "@/hooks/use-entity-list";
 import { bookings as seedBookings, checklistItems, people, trip } from "@/lib/seed/trip-seed";
 import { formatClock, formatDuration, hhmmToMinutes, stopTiming, tripPhase } from "@/lib/trip/clock";
 import { guidesByIds } from "@/lib/trip/lookup";
+import { departMinutes, placeLegs } from "@/lib/trip/legs";
+import { DriveLegCard } from "@/components/itinerary/DriveLegCard";
 import type { Day } from "@/lib/types";
 
 function DayStrip() {
@@ -117,6 +119,20 @@ function DuringTrip({ day, minutes }: { day: Day; minutes: number }) {
       >
         Drive mode: big buttons for the car
       </Link>
+
+      {(() => {
+        // Drives still ahead today (or that started in the last 30 min).
+        const ahead = placeLegs(day).filter((p) => (departMinutes(p.leg.departTime) ?? 0) >= minutes - 30);
+        if (ahead.length === 0) return null;
+        return (
+          <section aria-label="Drives today" className="flex flex-col gap-2">
+            <h2 className="text-lg font-extrabold text-ink-900">{ahead.some((p) => p.moving) ? "Moving day" : "Driving today"}</h2>
+            {ahead.map((p) => (
+              <DriveLegCard key={p.leg.id} placed={p} />
+            ))}
+          </section>
+        );
+      })()}
 
       <ul className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
         {drivers.length > 0 ? (
