@@ -91,7 +91,7 @@ export function BottomTabs() {
                 <Link
                   href={segment.href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex flex-col items-center gap-0.5 min-h-14 justify-center py-2 text-xs font-bold transition-colors ${
+                  className={`flex flex-col items-center gap-0.5 min-h-14 justify-center py-2 text-sm font-bold transition-colors ${
                     active ? "text-ember-600" : "text-muted"
                   }`}
                 >
@@ -107,7 +107,7 @@ export function BottomTabs() {
               onClick={() => setMoreOpen((v) => !v)}
               aria-expanded={moreOpen}
               aria-haspopup="dialog"
-              className={`flex w-full flex-col items-center gap-0.5 min-h-14 justify-center py-2 text-xs font-bold transition-colors ${
+              className={`flex w-full flex-col items-center gap-0.5 min-h-14 justify-center py-2 text-sm font-bold transition-colors ${
                 moreActive || moreOpen ? "text-ember-600" : "text-muted"
               }`}
             >

@@ -95,13 +95,21 @@ body {
 html {
   -webkit-text-size-adjust: 100%;
   overscroll-behavior: none;
+  /* Bigger base type: everything is sized in rem, so this scales the whole UI. */
+  font-size: 106.25%; /* 17px */
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 112.5%; /* 18px */
+  }
 }
 
 /* Inputs at 16px so iOS never zooms the page on focus. */
 input,
 textarea,
 select {
-  font-size: 16px;
+  font-size: max(16px, 1rem);
 }
 
 /* No 300ms double-tap wait on controls; no text selection on long-press. */

@@ -7,7 +7,7 @@ Record *where* a confirmation lives instead (e.g. "Harika's email").
 | Night | Date | Area | Book by | Notes |
 |---|---|---|---|---|
 | 1 | Sat Dec 26 | San Diego (Point Loma / Old Town side) | Mon Dec 7 | Budget motel, free parking. Close to Cabrillo and Sunset Cliffs. |
-| 2–3 | Sun Dec 27 – Mon Dec 28 | Studio City / Universal City, ideally within a 10-min walk of a Metro B Line station | Mon Dec 7 | Same hotel both nights. Near the B Line means Metro to Universal; otherwise drive and pay ~$40. |
+| 2–3 | Sun Dec 27 – Mon Dec 28 | Studio City / Sherman Oaks, near Ventura Blvd | Mon Dec 7 | Same hotel both nights, free parking if possible. Easy to Griffith, the beaches via the 405, and the Getty on Day 4. |
 | 4 | Tue Dec 29 | Cambria / San Simeon, Moonstone Beach strip | Mon Dec 7 | Cheaper fallback: Pismo Beach or SLO (adds about an hour on Dec 30). |
 | 5–6 | Wed Dec 30 – Thu Dec 31 (NYE) | San Francisco: Embarcadero, Financial District, North Beach or Union Square | **Today, Sat Dec 5** | Walk to the Embarcadero or on a direct Muni line. Confirm garage height clearance for a 7-seater. |
 

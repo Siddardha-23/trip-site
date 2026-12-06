@@ -132,7 +132,7 @@ export function NearMeList() {
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
                   <div className="flex min-w-0 flex-1 basis-48 flex-col gap-1">
                     <span className="text-base font-extrabold leading-snug text-ink-900">{place.name}</span>
-                    <span className="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+                    <span className="flex flex-wrap items-center gap-1.5 text-sm font-bold">
                       {miles != null ? <span className="text-ink-900">{formatMiles(miles)}</span> : null}
                       {position && dayNumber ? <span className="rounded-md bg-sand-100 px-2 py-0.5 text-ink-800">Day {dayNumber}</span> : null}
                       {tags.has("filmy") ? <span className="rounded-md bg-glow-300/60 px-2 py-0.5 text-ink-900">Filmy</span> : null}

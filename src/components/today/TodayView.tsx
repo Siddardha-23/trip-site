@@ -2,7 +2,7 @@
 import { SplitTitle } from "@/components/ui/SplitTitle";
 
 import Link from "next/link";
-import { RouteMap } from "@/components/dashboard/RouteMap";
+import { TripGlance } from "@/components/trip/TripGlance";
 import { StopCard } from "@/components/itinerary/StopCard";
 import { TransitCard } from "@/components/transit/TransitCard";
 import { BookByStrip } from "@/components/today/BookByStrip";
@@ -28,7 +28,7 @@ function DayStrip() {
               {day.weekday.slice(0, 3)} {Number(day.date.slice(8))}
             </span>
             <span className="line-clamp-2 min-w-0 flex-1 text-sm font-bold text-ink-900">{day.title}</span>
-            <span className="hidden shrink-0 text-xs text-muted sm:inline">
+            <span className="hidden shrink-0 text-sm text-muted sm:inline">
               {day.overnight ?? "Fly home"}
             </span>
           </Link>
@@ -50,9 +50,15 @@ function BeforeTrip({ daysToGo, today }: { daysToGo: number; today: string | nul
           until we leave Phoenix · Sat Dec 26, 7:00am AZ time
         </p>
       </header>
-      <div className="rounded-xl border border-sand-200 bg-surface p-3 sm:p-4">
-        <RouteMap />
-      </div>
+      <Link
+        href="/itinerary/1"
+        className="guide-sign flex min-h-14 flex-col justify-center gap-0.5 px-5 py-3"
+      >
+        <span className="text-sm font-bold opacity-90">Day 1 · first stop</span>
+        <span className="font-display text-xl font-extrabold">Phoenix → San Diego</span>
+        <span className="text-sm font-bold opacity-90">Dateland, Imperial Sand Dunes, Desert View Tower, Ocean Beach, Cabrillo, Sunset Cliffs</span>
+      </Link>
+      <TripGlance today={today} />
       <BookByStrip today={today} />
       <section className="flex flex-col gap-3 rounded-xl border border-sand-200 bg-surface p-4">
         <h2 className="text-lg font-extrabold text-ink-900">Before you leave</h2>
@@ -105,22 +111,29 @@ function DuringTrip({ day, minutes }: { day: Day; minutes: number }) {
         </p>
       )}
 
+      <Link
+        href={`/drive?day=${day.dayNumber}`}
+        className="inline-flex min-h-12 w-fit items-center gap-2 rounded-lg bg-ink-900 px-4 text-base font-extrabold text-white"
+      >
+        Drive mode: big buttons for the car
+      </Link>
+
       <ul className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
         {drivers.length > 0 ? (
           <li className="rounded-lg bg-surface p-3 ring-1 ring-sand-200">
-            <span className="block text-xs text-muted">Driving</span>
+            <span className="block text-sm text-muted">Driving</span>
             <span className="font-bold text-ink-900">{drivers.join(" → ")}</span>
           </li>
         ) : null}
         {toSunset != null && day.sunset ? (
           <li className="rounded-lg bg-surface p-3 ring-1 ring-sand-200">
-            <span className="block text-xs text-muted">Sunset {formatClock(day.sunset)}</span>
+            <span className="block text-sm text-muted">Sunset {formatClock(day.sunset)}</span>
             <span className="font-bold text-ink-900">{toSunset > 0 ? `in ${formatDuration(toSunset)}` : "after dark"}</span>
           </li>
         ) : null}
         {day.lodging ? (
           <li className="col-span-2 rounded-lg bg-surface p-3 ring-1 ring-sand-200">
-            <span className="block text-xs text-muted">Tonight{day.lodging.checkIn ? ` · check-in ${day.lodging.checkIn}` : ""}</span>
+            <span className="block text-sm text-muted">Tonight{day.lodging.checkIn ? ` · check-in ${day.lodging.checkIn}` : ""}</span>
             <span className="font-bold text-ink-900">{day.lodging.name ?? day.lodging.area}</span>
           </li>
         ) : null}
@@ -179,6 +192,8 @@ function DuringTrip({ day, minutes }: { day: Day; minutes: number }) {
       <Link href={`/itinerary/${day.dayNumber}`} className="inline-flex min-h-11 w-fit items-center text-sm font-bold text-pacific-500 underline">
         Full plan for today
       </Link>
+
+      <TripGlance today={day.date} />
     </div>
   );
 }

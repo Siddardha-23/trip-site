@@ -1,7 +1,7 @@
 // Offline support for the trip site. Hand-written, no build step.
 // Pages and their data: network first, cached copy when there's no signal.
 // Static build assets and photos: cache first (they're content-hashed / stable).
-const VERSION = "trip-v1";
+const VERSION = "trip-v2";
 const PAGES = [
   "/",
   "/itinerary",
@@ -13,6 +13,7 @@ const PAGES = [
   "/itinerary/6",
   "/itinerary/7",
   "/map",
+  "/drive",
   "/transit",
   "/bookings",
   "/logistics",

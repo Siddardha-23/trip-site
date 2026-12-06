@@ -17,9 +17,9 @@ summary. Full research: `reports/Dec 26 California road trip plan.md`.
 | Day | Date | Route | Drive (free-flow) | Sunset | Sleep |
 |---|---|---|---|---|---|
 | 1 | Sat Dec 26 | Phoenix → San Diego | 356 mi, ~6h40m | Sunset Cliffs 4:49 | San Diego |
-| 2 | Sun Dec 27 | La Jolla → Hollywood → Griffith | 126 mi, ~2h30m–2h55m | Griffith 4:51 | LA (Studio City) |
-| 3 | Mon Dec 28 | Universal Studios, all day | local | in the park | LA (Studio City) |
-| 4 | Tue Dec 29 | Beach or Getty → Santa Barbara → Cambria | ~242 mi, ~5h20m+ | Moonstone Beach ~4:59 | Cambria |
+| 2 | Sun Dec 27 | San Diego beaches → Griffith | 126 mi, ~2h30m–2h55m | Griffith 4:51 | LA (Studio City / Sherman Oaks) |
+| 3 | Mon Dec 28 | LA beach day: Santa Monica, Venice, Point Dume (Universal optional) | local | Point Dume ~4:53 | LA (Studio City / Sherman Oaks) |
+| 4 | Tue Dec 29 | Getty → Santa Barbara → Cambria | ~242 mi, ~5h20m+ | Moonstone Beach ~4:59 | Cambria |
 | 5 | Wed Dec 30 | Big Sur → San Francisco (go/no-go) | 218 mi, ~5h12m | Lands End 5:00 | San Francisco |
 | 6 | Thu Dec 31 | Golden Gate, Alcatraz or cable car, NYE | local | — | San Francisco |
 | 7 | Fri Jan 1 | Easy morning → SFO | 14 mi, ~22 min | — | Home |
@@ -31,8 +31,8 @@ Total ≈ 956 intercity miles, ≈ 20 hours of free-flow driving.
 | By | What |
 |---|---|
 | **Sat Dec 5** | SF hotel Dec 30–31 (2 rooms, 2 queens, near the Embarcadero). One-way 7–8 seat rental PHX → SFO (list 3 drivers, decline the toll program in writing, note the height). Alcatraz for Dec 31 if wanted (alcatrazcitycruises.com only). |
-| **Mon Dec 7** | Universal for Mon Dec 28 + Early Access. Hotels: San Diego Dec 26, LA Dec 27–28, Cambria Dec 29. |
-| **Dec 10** | Optional: Getty (two free reservations, 4 + 3). Optional: Hearst Castle Holiday Twilight, if 2026 dates reach Dec 29 ($35). |
+| **Mon Dec 7** | Optional: Universal for Mon Dec 28 + Early Access (only if the group wants it; it replaces the beach day). Hotels: San Diego Dec 26, LA Dec 27–28, Cambria Dec 29. |
+| **Dec 10** | Getty for Tue Dec 29 (two free reservations, 4 + 3). Optional: Hearst Castle Holiday Twilight, if 2026 dates reach Dec 29 ($35). |
 | **Dec 10–20** | Sutter-Stockton parking ($46/24 h) if the SF hotel has no garage. NYE dinner for 7 before 9pm. |
 | **Before Dec 26** | Everyone: contactless US card in Apple/Google Pay, offline maps, Google Maps location sharing, site on the Home Screen. |
 | **Dec 29 eve + Dec 30 6:30am** | Hwy 1 go/no-go on Caltrans QuickMap and @CaltransD5. |
@@ -44,55 +44,59 @@ Total ≈ 956 intercity miles, ≈ 20 hours of free-flow driving.
 |---|---|
 | 6:00 (7:00 AZ) | Leave Phoenix on I-8 |
 | ~7:45 | Dateland date shake, Exit 67 (20 min; hours *verify*) |
-| ~11:45 | Desert View Tower & Boulder Park, Jacumba (45 min, cash; call ahead, it was reported for sale) |
+| ~9:30 | Imperial Sand Dunes walk at Old Plank Road, Grays Well Rd exit off I-8 (45 min, free; BLM: no permit for day use) |
+| ~11:30 | Desert View Tower & Boulder Park, Jacumba (45 min, cash; *verify*, it was reported for sale) |
+| ~1:45 | Lunch and a beach walk in Ocean Beach (the OB pier is closed for good) |
 | 3:00–4:30 | Cabrillo tidepools ($20/car). Low tide −1.33 ft at 5:22pm. Pools close 4:30. No cell service. |
 | 4:30–5:15 | Sunset Cliffs, sunset 4:49 |
-| Evening | Dinner in Little Italy or Old Town. Optional: Coronado Centennial Park night skyline. |
+| ~6:00 | Dinner in Little Italy or Old Town |
 
-Skip Osborne Overlook (detour, New Year's dune crowds). Dunes beside I-8 near Grays Well Rd are a drive-by photo.
+Osborne Overlook on CA-78 has a bigger dune view but adds over an hour.
 
-## Day 2 · Sun Dec 27 · La Jolla → Hollywood → Griffith
+## Day 2 · Sun Dec 27 · San Diego beaches → LA
+
+Check out first; bags ride in the van all day.
 
 | Time | Stop |
 |---|---|
-| 8:00 | La Jolla Cove seals from the walkway. Park before 9. |
-| 9:15 | Torrey Pines Gliderport (free, wind permitting) |
-| ~10:00 | I-5 north. **Not SR-73** (toll road). |
-| ~1:30 | Hollywood Blvd: Walk of Fame, TCL Chinese, Dolby steps (~$7.50/hr garage) |
-| 3:00 → night | Griffith Observatory. Sunset 4:51. Free telescopes 7:00–9:30 on clear nights. DASH bus if the lot is full. |
-| Dinner | Ventura Blvd, Studio City: Flavor of India, Royal Curry Cafe, Lal Mirch |
+| 7:30 | Coronado Beach and the Hotel del (*verify* parking) |
+| 8:45 | Centennial Park skyline view |
+| 9:30 | Pacific Beach boardwalk and Crystal Pier (*verify*: storm closures) |
+| 10:30 | La Jolla Cove seals and sea lions |
+| ~12:15 | Lunch in La Jolla Village (walk) |
+| 1:30 | Torrey Pines Gliderport (free, wind permitting) |
+| ~2:00 | I-5 north. **Not SR-73** (toll road). |
+| 4:30 → night | Griffith Observatory. Sunset 4:51. Free telescopes 7:00–9:30 on clear nights. DASH bus if the lot is full. |
+| ~7:45 | Dinner on Ventura Blvd, then check in (Studio City / Sherman Oaks) |
 
 Griffith is closed Mondays and closes at 5pm on Dec 31, so today is the day.
 
-## Day 3 · Mon Dec 28 · Universal Studios
-
-Hours listed (third party) as 9am–10pm with 8am early entry — *verify*.
+## Day 3 · Mon Dec 28 · LA beach day
 
 | Time | Stop |
 |---|---|
-| 7:30 | At the gate with Early Access → Mario Kart at 8:00 |
-| 9:00 | Lower Lot: Jurassic World (wet), Mummy, Transformers |
-| 10:30 | Studio Tour (Jeans and Kambakkht Ishq shot on the backlot) |
-| Midday | Wizarding World: Forbidden Journey, Hippogriff, Butterbeer $9.50, Three Broomsticks |
-| Afternoon | Simpsons, Secret Life of Pets, Hollywood Drift (single rider, or $19.95–24.95 add-on) |
-| After dark | Grinchmas lights ~5:30, then the Hogwarts castle projection show. Re-ride in the last hour. |
-| Late | Leo's Tacos on Sunset (open to 2am) or Ventura Blvd |
+| 9:00 | Hollywood Walk of Fame, TCL Chinese, Dolby steps (~$7.50/hr garage) |
+| 10:45 | Santa Monica Pier and beach (*verify* parking prices) |
+| 12:30 | Venice boardwalk and lunch (*verify* lot prices) |
+| 2:15 | Venice Canals walk |
+| 3:45–5:15 | Point Dume headland, sunset ~4:53. Free 2-hour parking at the top; Westward Beach Rd is closed to cars. |
+| ~6:30 | Dinner back on Ventura Blvd |
 
-Metro B Line only if the hotel is within a 10-min walk of a station; otherwise drive (~$40). Skip Express ($1,330–2,160 extra for 7). $59 Dining Pass is worth it.
+El Matador has been closed since a Dec 3 sewage release; only go if parks.ca.gov shows it open the day before. Leave Point Dume by 5:30, PCH is slow after dark.
 
-## Day 4 · Tue Dec 29 · Beach or Getty → Santa Barbara → Cambria
+**Plan B: Universal Studios instead.** Only if the group books Universal for Dec 28 by Dec 7. Gates 8:00 with Early Access (Super Nintendo World first), Lower Lot, Studio Tour (Jeans and Kambakkht Ishq were shot on the backlot), Wizarding World, Grinchmas lights and the Hogwarts projection show after dark. Skip Express ($1,330–2,160 extra for 7).
+
+## Day 4 · Tue Dec 29 · Getty → Santa Barbara → Cambria
 
 | Time | Stop |
 |---|---|
-| 7:30 | Check out, head west (Studio City → Santa Monica: 22 mi, 45 min–2 hr) |
-| 8:30–10:30 | **A:** Santa Monica Pier → Venice Canals, **or B:** Getty from 10:00 (two reservations, $25 parking) |
-| ~10:45 | US-101 north. Skip PCH through Malibu (El Matador closed, Point Dume lower road shut). |
+| ~9:15 | Check out, drive to the Getty (22 mi, 45 min–2 hr) |
+| 10:00–11:30 | Getty Center (free, two reservations for 4 + 3, $25 parking) |
+| ~11:30 | US-101 north |
 | ~12:45 | Santa Barbara lunch |
 | ~3:15 | Optional Madonna Inn, SLO (free; pink champagne cake) |
 | 4:30–5:00 | Moonstone Beach, Cambria, sunset ~4:59 |
-| Evening | Fuel up. Hwy 1 check #1 on QuickMap. |
-
-Andhra food on the beach option: Annapurna Cuisine or Abhiruchi Grill on Venice Blvd, Culver City.
+| Evening | Check in, fuel up, Hwy 1 check #1 on QuickMap |
 
 ## Day 5 · Wed Dec 30 · Big Sur → San Francisco (go/no-go)
 
@@ -150,7 +154,7 @@ Quieter view: Telegraph Hill (Alta St / Calhoun Terrace). Ina Coolbrith Park is 
 ## Transit, in one line each
 
 - **San Diego:** drive everywhere.
-- **LA:** drive, except Metro to Universal if the hotel is near the B Line; DASH (50¢ coins) to Griffith if the lot is full.
+- **LA:** drive; DASH (50¢ coins) to Griffith if the lot is full. Metro B Line only matters if the group picks Universal.
 - **San Francisco:** car parked from Dec 31 noon. Muni $2.85 by tapping your own card or phone; $15 Visitor Passport on the cable car day.
 - **Tolls:** Avoid tolls on in Google Maps. Only toll is the Golden Gate southbound; pay it yourself online.
 

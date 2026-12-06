@@ -10,8 +10,8 @@ export default function MoneyPage() {
 
       <section>
         <SectionHeader
-          title="Expense split"
-          subtitle="Log who paid for what. Balances and settle-up update automatically."
+          title="Expenses"
+          subtitle="Anyone can add one. Split equally, see who owes whom, settle up. Updates live on everyone's phone."
         />
         <ExpenseSplitter seedExpenses={[]} seedPeople={people} />
       </section>

@@ -66,7 +66,7 @@ export function StopCard({ stop, emphasis = "normal", previous }: StopCardProps)
               <time className="shrink-0 text-sm font-bold text-ember-600">{stop.time}</time>
             ) : null}
           </div>
-          <ul className="flex flex-wrap gap-1.5 text-xs font-bold">
+          <ul className="flex flex-wrap gap-1.5 text-sm font-bold">
             <li className="rounded-md bg-sand-100 px-2 py-0.5 text-ink-800">{label}</li>
             {chips.map((chip) => (
               <li key={chip} className="rounded-md bg-sand-100 px-2 py-0.5 text-ink-800">{chip}</li>
@@ -83,7 +83,7 @@ export function StopCard({ stop, emphasis = "normal", previous }: StopCardProps)
         </div>
       </div>
 
-      {place && place.lat != null && place.lng != null && !alreadyThere ? (
+      {place && place.lat != null && place.lng != null && !alreadyThere && stop.kind !== "departure" ? (
         <DirectionsButtons target={place} mode={mode} />
       ) : null}
 

@@ -37,7 +37,7 @@ export function GuideSign({ stop, label, nowMinutes, me }: GuideSignProps) {
 
   return (
     <section aria-label={`${label}: ${stop.name}`} className="relative pt-5">
-      <span className="absolute left-4 top-0 rounded-t-lg bg-ember-500 px-3 pb-1 pt-1.5 text-xs font-extrabold text-white shadow-[inset_0_2px_0_#fff,inset_2px_0_0_#fff,inset_-2px_0_0_#fff]">
+      <span className="absolute left-4 top-0 rounded-t-lg bg-ember-500 px-3 pb-1 pt-1.5 text-sm font-extrabold text-white shadow-[inset_0_2px_0_#fff,inset_2px_0_0_#fff,inset_-2px_0_0_#fff]">
         {label === "Now" ? "NOW" : "NEXT"} · {tab}
       </span>
       <div className="guide-sign flex flex-col gap-4 p-5 sm:p-6">

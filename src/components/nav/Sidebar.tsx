@@ -21,7 +21,7 @@ export function Sidebar() {
         <span className="text-lg font-semibold leading-tight text-ink-900">
           {trip.title}
         </span>
-        <span className="text-xs text-muted">{trip.subtitle}</span>
+        <span className="text-sm text-muted">{trip.subtitle}</span>
       </Link>
       <nav aria-label="Primary" className="flex flex-col gap-1">
         {SEGMENTS.map((segment) => {

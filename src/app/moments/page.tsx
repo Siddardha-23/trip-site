@@ -7,7 +7,7 @@ import { MomentsGallery } from "@/components/moments/MomentsGallery";
 import { trip, photos } from "@/lib/seed/trip-seed";
 
 const DESCRIPTION =
-  "Seven friends, one van, six nights: Phoenix to San Diego, two nights in LA with a day at Universal, the Big Sur coast, and New Year's Eve in San Francisco.";
+  "Seven friends, one van, six nights: Phoenix to San Diego, San Diego beaches, two nights in LA with a Malibu sunset, the Big Sur coast, and New Year's Eve in San Francisco.";
 
 // Open Graph + Twitter card so the shared link previews well on social apps.
 export const metadata: Metadata = {
@@ -37,7 +37,7 @@ export default function MomentsPage() {
       <MomentsHero trip={trip} />
       <MomentsRoute trip={trip} />
       <MomentsDays days={trip.days} />
-      <MomentsGallery photos={photos} />
+      <MomentsGallery photos={photos.filter((p) => !p.id.startsWith("photo-place-"))} />
 
       <footer className="mx-auto w-full max-w-3xl px-6 pb-16 pt-6 text-center">
         <Link

@@ -39,13 +39,13 @@ function DayPhotoTile({ photo }: { photo: Photo }) {
             sizes="(max-width: 640px) 50vw, 33vw"
             className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
-          <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-900/70 to-transparent p-2 text-xs font-medium text-white">
+          <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-900/70 to-transparent p-2 text-sm font-medium text-white">
             {label}
           </figcaption>
         </>
       ) : (
         <div className="day-photo-fallback flex h-full w-full flex-col justify-end p-3">
-          <figcaption className="text-left text-xs font-medium text-ink-900/80">
+          <figcaption className="text-left text-sm font-medium text-ink-900/80">
             {label}
           </figcaption>
         </div>

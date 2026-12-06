@@ -32,7 +32,7 @@ export function BookByStrip({ today }: { today: string | null }) {
           return (
             <li key={b.id} className="flex min-h-12 items-center gap-3 py-2">
               <span
-                className={`w-16 shrink-0 rounded-md px-2 py-1 text-center text-xs font-extrabold ${
+                className={`w-16 shrink-0 rounded-md px-2 py-1 text-center text-sm font-extrabold ${
                   late || due ? "bg-rose-400 text-white" : "bg-sand-100 text-ink-800"
                 }`}
               >
@@ -42,7 +42,7 @@ export function BookByStrip({ today }: { today: string | null }) {
                 {b.title}
                 {b.optional ? <span className="font-normal text-muted"> · optional</span> : null}
               </span>
-              {b.cost ? <span className="hidden shrink-0 text-xs text-muted sm:inline">{b.cost}</span> : null}
+              {b.cost ? <span className="hidden shrink-0 text-sm text-muted sm:inline">{b.cost}</span> : null}
             </li>
           );
         })}

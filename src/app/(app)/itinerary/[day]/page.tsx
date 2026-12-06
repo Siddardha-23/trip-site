@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DayHero } from "@/components/itinerary/DayHero";
+import { DayRouteBand } from "@/components/itinerary/DayRouteBand";
 import { StopCard } from "@/components/itinerary/StopCard";
 import { PlanB } from "@/components/itinerary/PlanB";
 import { DayExtras } from "@/components/itinerary/DayExtras";
@@ -60,18 +61,26 @@ async function DayContent({ params }: { params: Promise<{ day: string }> }) {
 
       <DayHero day={day} />
 
-      <ul className="flex flex-wrap gap-2 text-sm font-bold">
+      <DayRouteBand day={day} />
+
+      <div className="flex flex-wrap items-center gap-2">
         {drivers.length > 0 ? (
-          <li className="rounded-md bg-surface px-3 py-1.5 text-ink-800 ring-1 ring-sand-200">
+          <span className="rounded-md bg-surface px-3 py-2 text-sm font-bold text-ink-800 ring-1 ring-sand-200">
             Driving: {drivers.join(" → ")}
-          </li>
+          </span>
         ) : null}
-        {day.lodging ? (
-          <li className="rounded-md bg-surface px-3 py-1.5 text-ink-800 ring-1 ring-sand-200">
-            Tonight: {day.lodging.name ?? day.lodging.area}
-          </li>
-        ) : null}
-      </ul>
+        <Link
+          href={`/drive?day=${day.dayNumber}`}
+          className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-lg bg-ink-900 px-4 text-sm font-extrabold text-white"
+        >
+          <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="2" />
+            <path d="M12 14v7M10.2 11 3.5 9.5M13.8 11l6.7-1.5" />
+          </svg>
+          Drive mode
+        </Link>
+      </div>
 
       {day.planB ? <PlanB planB={day.planB} dayId={day.id} /> : null}
 
@@ -79,7 +88,7 @@ async function DayContent({ params }: { params: Promise<{ day: string }> }) {
         <h2 className="text-lg font-extrabold text-ink-900">The day</h2>
         <ol className="flex flex-col gap-3">
           {day.stops.map((stop, i) => (
-            <li key={stop.id}>
+            <li key={stop.id} id={stop.id} className="scroll-mt-24">
               <StopCard stop={stop} previous={day.stops[i - 1]} />
             </li>
           ))}

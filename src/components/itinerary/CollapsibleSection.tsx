@@ -21,7 +21,7 @@ export function CollapsibleSection({
         <span className="flex flex-col">
           <span className="font-semibold text-ink-900">{title}</span>
           {subtitle ? (
-            <span className="text-xs text-muted">{subtitle}</span>
+            <span className="text-sm text-muted">{subtitle}</span>
           ) : null}
         </span>
         <svg

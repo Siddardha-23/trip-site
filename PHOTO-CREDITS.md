@@ -27,4 +27,48 @@ are credited anyway. The same credit string is stored in each `Photo.source` and
 | 6 | Golden Gate from Battery Spencer | photo + **day hero** | Wattewyl | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_from_Battery_Spencer.jpg |
 | 6 | Palace of Fine Arts | photo | King of Hearts | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Palace_of_Fine_Arts_San_Francisco_January_2014_003.jpg |
 
-Day 7 (checkout) has no hero image and uses the theme gradient.
+Day 7 (checkout) has no hero image; its day card borrows the first stop photo (SFO Rental Car Center).
+
+## Place photos (stop cards and route bands)
+
+All from Wikimedia Commons under free licences (CC0, public domain, CC BY, CC BY-SA). Where Commons had no photo of the exact place, the caption says what is shown instead.
+
+- **phoenix**: Downtown Phoenix from the air, looking northeast. DPPed / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Downtown_Phoenix_Aerial_Looking_Northeast.jpg
+- **dateland**: Date palm rows behind the Dateland Travel Center. Unknown author (transferred from English Wikipedia) / Wikimedia Commons / CC0 · https://commons.wikimedia.org/wiki/File:Rows_of_date_palms_behind_the_Dateland_Travel_Center,_Arizona.jpg
+- **desert-view-tower**: The 1922 stone Desert View Tower above the desert. Cucapah / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Desert_View_Tower.JPG
+- **cabrillo-national-monument**: Old Point Loma Lighthouse at Cabrillo National Monument. Ygbsm / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Old_Point_Loma_Lighthouse,_3-quarter_view,_February_2018.jpg
+- **little-italy-sd**: The Little Italy sign over India Street, San Diego (neighbourhood, not a single restaurant). Unknown author / Wikimedia Commons / Public domain · https://commons.wikimedia.org/wiki/File:Little_Italy_Sign_in_San_Diego.jpg
+- **coronado-centennial-park**: Downtown San Diego at night from the Coronado Ferry Landing. GB11111 / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:View_Of_Downtown_San_Diego_From_Coronado_CA.jpg
+- **coronado-beach**: Hotel del Coronado seen from Coronado Beach. Beyond My Ken / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:2019_Hotel_del_Coronado_from_beach.jpg
+- **torrey-pines-gliderport**: Paragliders over the clifftop at Torrey Pines Gliderport. Oleg Bozhenko aka MrGALL / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Torrey-Pines-Gliderport-2009.JPG
+- **dolby-theatre**: The Dolby Theatre on Hollywood Boulevard. Busition / Wikimedia Commons / CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Dolby_Theater_(September_2025).jpg
+- **vermont-sunset-station**: Street entrance to the Vermont/Sunset Metro station. Wt90401 (talk) / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Vermont_Sunset_-_Red_Line.JPG
+- **lal-mirch**: Ventura Boulevard shops in Studio City, the street Lal Mirch is on. Cbl62 (talk) / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Studio_City's_Ventura_Boulevard_Shopping_District.JPG
+- **universal-city-station**: B Line platform at Universal City/Studio City station. OrdinaryScarlett / Wikimedia Commons / CC0 · https://commons.wikimedia.org/wiki/File:Universal_City_Studio_City_station_platform,_October_2023.jpg
+- **leos-tacos**: A Leo's Tacos truck. steve lyon from yosemite, ca, usa / Wikimedia Commons / CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Leo's_Taco_Truck_(4896653712).jpg
+- **venice-canals**: Homes and footbridges along the Venice Canals. Carol M. Highsmith / Wikimedia Commons / Public domain · https://commons.wikimedia.org/wiki/File:Highsmithvenicecanals.jpg
+- **annapurna-cuisine**: Venice Boulevard at La Cienega, the street Annapurna Cuisine is on (further west). Clotee Pridgen Alloc… / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Venice_Blvd.-La_Cienega_Blvd._-_panoramio.jpg
+- **madonna-inn**: The Madonna Inn just off US-101 in San Luis Obispo. Flickr user: Omar Omar / Wikimedia Commons / CC BY 2.0 · https://commons.wikimedia.org/wiki/File:MadonnaInnExt.jpg
+- **cambria**: Moonstone Beach in Cambria. Stilfehler / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Cambria,_CA_16.jpg
+- **ragged-point**: Looking south along the coast toward Ragged Point. Eric Polk / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Ragged_Point.jpg
+- **mcway-falls**: McWay Falls dropping onto the cove beach, Big Sur. King of Hearts / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:McWay_Falls_Big_Sur_September_2012_001.jpg
+- **carmel-beach**: Carmel Beach with the Monterey Peninsula behind. Ariel E Barry / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Carmel_Beach_May_2013_(cropped).JPG
+- **san-jose-city-hall**: San Jose City Hall and its glass rotunda. Coolcaesar / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Sanjosecityhall.jpg
+- **stanford-main-quad**: Main Quad arches with Memorial Church, Stanford. Jawed / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Stanford_University_Arches_with_Memorial_Church_in_the_background.jpg
+- **san-francisco**: The Painted Ladies at Alamo Square with the San Francisco skyline. King of Hearts / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Painted_Ladies_San_Francisco_January_2013_panorama_2.jpg
+- **golden-gate**: The Golden Gate Bridge from Battery East. Frank Schulenburg / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg
+- **fort-point**: Fort Point beneath the Golden Gate Bridge. Leaflet / Wikimedia Commons / Public domain · https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_and_Fort_Point_2009b.jpg
+- **alcatraz-landing**: Alcatraz ferry at the dock, Alcatraz Landing, Pier 33. Fabio Achilli from Milano, Italy / Wikimedia Commons / CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Alcatraz_Landing_at_Pier_33,_San_Francisco_(29581607442).jpg
+- **musee-mecanique**: Entrance to the Musée Mécanique antique arcade, Pier 45. User:Piotrus / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Musée_Mécanique_003.JPG
+- **hyde-beach-turnaround**: Cable cars at the Hyde and Beach turnaround. Patrick Nouhailler's… / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Powell_&_Hyde_Sts_cable_cars,_Hyde_and_Beach_Street_turnaround,_San_Francisco_(April_2013).jpg
+- **ina-coolbrith-park**: The San Francisco skyline from Ina Coolbrith Park. Jiuguang Wang / Wikimedia Commons / CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:View_of_San_Francisco_Skyline_from_Ina_Coolbrith_Park.jpg
+- **embarcadero-nye**: The Ferry Building on the Embarcadero at night. Dllu / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Ferry_Building_at_night.jpg
+- **sf-botanical-garden**: The Great Lawn at the San Francisco Botanical Garden. Stan Shebs / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:San_Francisco_Botanical_Garden_Great_Lawn_2.jpg
+- **millbrae**: Millbrae seen from Junipero Serra Park. User:Serouj / Wikimedia Commons / Public domain · https://commons.wikimedia.org/wiki/File:Millbrae_California.jpg
+- **sfo-rental-car-center**: AirTrain at the SFO Rental Car Center station. Pi.1415926535 / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Rental_Car_Center_station,_July_2018.JPG
+- **uc-berkeley-sather-gate**: Sather Gate at UC Berkeley. Carol M. Highsmith / Wikimedia Commons / Public domain · https://commons.wikimedia.org/wiki/File:Sather_Gate_at_University_of_California,_Berkeley,_California_LCCN2013633500_(edited).jpg
+- **el-matador-beach**: Sea stacks at El Matador State Beach, Malibu. Graham / Wikimedia Commons / CC BY 2.0 · https://commons.wikimedia.org/wiki/File:El_matador_beach_malibu.jpg
+- **point-dume**: Trail to the Point Dume headland above the Pacific. Cecilybreeding / Wikimedia Commons / CC0 · https://commons.wikimedia.org/wiki/File:Point_Dume_State_Beach_Malibu_CA_by_Cecily_Breeding.jpg
+- **venice-beach-boardwalk**: Ocean Front Walk, the Venice Beach boardwalk. DanielMichaelPerry / Wikimedia Commons / CC0 · https://commons.wikimedia.org/wiki/File:Ocean_Front_Walk_Venice_Beach.jpg
+- **crystal-pier**: Pacific Beach looking north to Crystal Pier. Adbar / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Pacific_Beach_Crystal_Pier.JPG
+- **ocean-beach-sd**: Out on the Ocean Beach Pier, San Diego. Alen Ištoković / Wikimedia Commons / CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Pier_on_Ocean_Beach_-_panoramio.jpg

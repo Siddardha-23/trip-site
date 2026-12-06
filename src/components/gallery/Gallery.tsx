@@ -28,7 +28,8 @@ export function Gallery({ days, seed }: { days: Day[]; seed: Photo[] }) {
   // Flat, stable order drives the lightbox; groups drive the layout.
   const ordered = useMemo(() => {
     const dayOrder = new Map(days.map((d, i) => [d.id, i]));
-    return [...items].sort((a, b) => {
+    // Place reference photos (stop cards) aren't trip memories; keep them out.
+    return items.filter((p) => !p.id.startsWith("photo-place-")).sort((a, b) => {
       const ai = a.dayId ? dayOrder.get(a.dayId) ?? 99 : 99;
       const bi = b.dayId ? dayOrder.get(b.dayId) ?? 99 : 99;
       if (ai !== bi) return ai - bi;

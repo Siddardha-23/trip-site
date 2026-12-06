@@ -37,7 +37,7 @@ function BookingRow({ booking, canEdit }: { booking: Booking; canEdit: boolean }
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <span className="text-base font-extrabold text-ink-900">{booking.title}</span>
-          <span className="flex flex-wrap gap-1.5 text-xs font-bold">
+          <span className="flex flex-wrap gap-1.5 text-sm font-bold">
             <span className="rounded-md bg-sand-100 px-2 py-0.5 text-ink-800">Book by {shortDate(booking.bookBy)}</span>
             {day ? <span className="rounded-md bg-sand-100 px-2 py-0.5 text-ink-800">For day {day.dayNumber}</span> : null}
             {booking.cost ? <span className="rounded-md bg-sand-100 px-2 py-0.5 text-ink-800">{booking.cost}</span> : null}
@@ -46,7 +46,7 @@ function BookingRow({ booking, canEdit }: { booking: Booking; canEdit: boolean }
           </span>
         </div>
         <span
-          className={`shrink-0 rounded-md px-2 py-1 text-xs font-extrabold ${
+          className={`shrink-0 rounded-md px-2 py-1 text-sm font-extrabold ${
             booking.status === "booked"
               ? "bg-ember-500 text-white"
               : booking.status === "skipped"
@@ -101,7 +101,7 @@ function BookingRow({ booking, canEdit }: { booking: Booking; canEdit: boolean }
             void save({ confirmationAt: where.trim() || undefined });
           }}
         >
-          <label className="flex min-w-0 flex-1 flex-col gap-1 text-xs font-bold text-muted">
+          <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm font-bold text-muted">
             Where is the confirmation? (not the code)
             <input
               value={where}

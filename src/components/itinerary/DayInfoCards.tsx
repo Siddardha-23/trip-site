@@ -49,7 +49,7 @@ export function DayInfoCards({ day }: { day: Day }) {
     <div className="grid gap-3 sm:grid-cols-2">
       {cards.map((card) => (
         <Card key={card.heading} className="flex flex-col gap-2">
-          <h3 className="text-xs font-medium text-[color:var(--day-accent)]">
+          <h3 className="text-sm font-medium text-[color:var(--day-accent)]">
             {card.heading}
           </h3>
           <ul className="flex list-disc flex-col gap-2 pl-5 text-sm text-ink-800">

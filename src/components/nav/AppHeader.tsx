@@ -10,7 +10,7 @@ export function AppHeader() {
         <span className="font-display text-sm font-extrabold leading-tight text-ink-900">
           {trip.title}
         </span>
-        <span className="text-xs text-muted">{trip.subtitle}</span>
+        <span className="text-sm text-muted">{trip.subtitle}</span>
       </div>
       <div className="ml-auto flex items-center gap-3">
         <OfflineChip />
