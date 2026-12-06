@@ -61,15 +61,14 @@ Check out first; bags ride in the van all day.
 |---|---|
 | 7:30 | Coronado Beach and the Hotel del (*verify* parking) |
 | 8:45 | Centennial Park skyline view |
-| 9:30 | Pacific Beach boardwalk and Crystal Pier (*verify*: storm closures) |
-| 10:30 | La Jolla Cove seals and sea lions |
-| ~12:15 | Lunch in La Jolla Village (walk) |
-| 1:30 | Torrey Pines Gliderport (free, wind permitting) |
-| ~2:00 | I-5 north. **Not SR-73** (toll road). |
-| 4:30 → night | Griffith Observatory. Sunset 4:51. Free telescopes 7:00–9:30 on clear nights. DASH bus if the lot is full. |
+| 9:45 | La Jolla Cove seals and sea lions |
+| ~11:30 | Sit-down lunch in La Jolla Village (walk from the Cove) |
+| 12:30 | Torrey Pines Gliderport (free, wind permitting) |
+| ~12:50 | I-5 north. **Not SR-73** (toll road). |
+| ~3:45 → night | Griffith Observatory. Sunset 4:51. Free telescopes 7:00–9:30 on clear nights. DASH bus if the lot is full. |
 | ~7:45 | Dinner on Ventura Blvd, then check in (Studio City / Sherman Oaks) |
 
-Griffith is closed Mondays and closes at 5pm on Dec 31, so today is the day.
+Pacific Beach and Crystal Pier were dropped so the group reaches Griffith before sunset. Griffith is closed Mondays and closes at 5pm on Dec 31, so today is the day.
 
 ## Day 3 · Mon Dec 28 · LA beach day
 
