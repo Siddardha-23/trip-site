@@ -72,3 +72,4 @@ All from Wikimedia Commons under free licences (CC0, public domain, CC BY, CC BY
 - **venice-beach-boardwalk**: Ocean Front Walk, the Venice Beach boardwalk. DanielMichaelPerry / Wikimedia Commons / CC0 · https://commons.wikimedia.org/wiki/File:Ocean_Front_Walk_Venice_Beach.jpg
 - **crystal-pier**: Pacific Beach looking north to Crystal Pier. Adbar / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Pacific_Beach_Crystal_Pier.JPG
 - **ocean-beach-sd**: Out on the Ocean Beach Pier, San Diego. Alen Ištoković / Wikimedia Commons / CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Pier_on_Ocean_Beach_-_panoramio.jpg
+- **gaslamp-quarter**: The Gaslamp Quarter arch at night. BrokenSphere / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Gaslamp_Quarter_sign_at_night.JPG

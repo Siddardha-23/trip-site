@@ -49,7 +49,7 @@ Total ≈ 956 intercity miles, ≈ 20 hours of free-flow driving.
 | ~1:45 | Lunch and a beach walk in Ocean Beach (the OB pier is closed for good) |
 | 3:00–4:30 | Cabrillo tidepools ($20/car). Low tide −1.33 ft at 5:22pm. Pools close 4:30. No cell service. |
 | 4:30–5:15 | Sunset Cliffs, sunset 4:49 |
-| ~6:00 | Dinner in Little Italy or Old Town |
+| ~6:00–9:00 | Gaslamp Quarter night: dinner on Fifth Ave (park once in a garage, back by ~9 for the 7:30 Coronado start) |
 
 Osborne Overlook on CA-78 has a bigger dune view but adds over an hour.
 
