@@ -90,12 +90,13 @@ El Matador has been closed since a Dec 3 sewage release; only go if parks.ca.gov
 | Time | Stop |
 |---|---|
 | ~9:15 | Check out, drive to the Getty (22 mi, 45 min–2 hr) |
-| 10:00–11:30 | Getty Center (free, two reservations for 4 + 3, $25 parking) |
-| ~11:30 | US-101 north |
-| ~12:45 | Santa Barbara lunch |
-| ~3:15 | Optional Madonna Inn, SLO (free; pink champagne cake) |
-| 4:30–5:00 | Moonstone Beach, Cambria, sunset ~4:59 |
-| Evening | Check in, fuel up, Hwy 1 check #1 on QuickMap |
+| 10:00–11:15 | Getty Center (free, two reservations for 4 + 3, $25 parking) |
+| ~11:15 | US-101 north |
+| ~1:10 | Santa Barbara lunch, waterfront / lower State St. Leave by 2:00. |
+| ~4:40–5:15 | Moonstone Beach, Cambria, sunset 4:59 |
+| Evening | Check in, fuel up, Hwy 1 check #1 on QuickMap. Optional: Hearst Castle Holiday Twilight if it runs Dec 29 (book on hearstcastle.org). |
+
+Madonna Inn was dropped: with the Getty and a sit-down lunch it would cost the sunset.
 
 ## Day 5 · Wed Dec 30 · Big Sur → San Francisco (go/no-go)
 
