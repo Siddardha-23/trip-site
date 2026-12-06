@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip route map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* VOICE: a road atlas you keep on the dashboard, calm and exact.
+   IDEA: a folded route map with the day-by-day trip log beside it.
+   PICTURE: the map itself, full height, roads coloured by day, numbered pins.
+   COLOUR and TYPE: white paper, ink, one colour per day; Figtree 800 + Figtree.
+   LAYOUT: log on the left, map on the right; on a phone the map on top, log below. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--panel:light-dark(#f6f5f2,#171b20);--ink:light-dark(#16181b,#eef0f2);--mute:light-dark(#5d636b,#a3aab3);--line:light-dark(#e3e1dc,#2a3038);--chip:light-dark(#fff,#1f242b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);height:100vh;height:100dvh}
+aside{display:flex;flex-direction:column;background:var(--panel);border-right:1px solid var(--line);overflow:hidden}
+header{padding:20px 20px 12px}
+h1{font-size:28px;line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);font-size:14px;margin:0}
+.plans{display:flex;gap:4px;margin:10px 0 0;padding:3px;border-radius:10px;background:var(--line);width:max-content;max-width:100%}
+.plans a{font:600 13px/1 Figtree,sans-serif;text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--mute)}
+.plans a[aria-current=page]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.border{color:var(--mute);font-weight:400}.border.near{color:#b3261e;font-weight:600}
+.blurb{font-size:13px;margin:6px 0 0;color:var(--mute)}
+.days{display:flex;gap:6px;overflow-x:auto;padding:4px 20px 14px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.days button{flex:none;font:600 14px/1 Figtree,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:7px}
+.days button .dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.days button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.days button:focus-visible,.stop:focus-visible,a:focus-visible{outline:2px solid #0a5cff;outline-offset:2px}
+.log{overflow-y:auto;padding:4px 0 24px;flex:1}
+.day{padding:16px 20px 6px;border-top:1px solid var(--line)}
+.day:first-child,.day.solo{border-top:0}
+.log.one .day:not(.solo){display:none}
+.dayhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.dayhead b{font-size:13px;color:#fff;background:var(--c);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.dayhead h2{font-size:17px;line-height:1.25;margin:0;font-weight:800;flex:1 1 200px}
+.meta{font-size:13px;color:var(--mute);margin:6px 0 4px}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:4px 0 8px}
+a{color:inherit;text-underline-offset:2px}
+.links a{font-weight:600;color:var(--c)}
+.stops{list-style:none;margin:0;padding:0}
+.stop{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:8px 6px;margin:0 -6px;border-radius:8px;cursor:pointer}
+.stop:hover{background:light-dark(#ecebe7,#20262d)}
+.stop.on{background:light-dark(#e6e4df,#252c34)}
+.num{width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font:800 12px/26px Figtree,sans-serif;text-align:center;margin-top:1px}
+.alt .num{background:var(--bg);color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.stop strong{display:block;font-size:15px;line-height:1.3;font-weight:600}
+.stop small{display:block;color:var(--mute);font-size:13px}
+.flag{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:0 5px;margin-left:4px;background:light-dark(#fff1c9,#3b3112);color:light-dark(#7a5800,#f3d27a);white-space:nowrap}
+.legend i.b{border-top:2px dashed #c1121f}
+.leg{font-size:12.5px;color:var(--mute);padding:0 0 0 40px;margin:-2px 0}
+.planb{font-size:13px;margin:8px 0 10px;padding:10px 12px;border-radius:8px;background:light-dark(#fff,#1f242b);border:1px dashed var(--line)}
+.planb summary{cursor:pointer;font-weight:600}
+.planb ul{margin:6px 0 0;padding-left:18px}
+#map{height:100%;background:light-dark(#e9eef0,#1b2026)}
+.pin{width:28px;height:28px;border-radius:50%;border:2.5px solid #fff;background:var(--c);color:#fff;font:800 12px/23px Figtree,sans-serif;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.pin.alt{background:#fff;color:var(--c);border-color:var(--c)}
+.pin.dim{opacity:.35}
+.leaflet-popup-content{margin:14px 16px;font:14px/1.45 Figtree,sans-serif;min-width:220px}
+.pop h3{margin:0 0 2px;font-size:16px;line-height:1.25}
+.pop .t{color:#5d636b;font-size:13px;margin:0 0 6px}
+.pop p{margin:6px 0}
+.pop .go{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pop .go a{font-weight:600;font-size:13px;text-decoration:none;padding:7px 10px;border-radius:6px;background:#16181b;color:#fff}
+.pop .go a.ghost{background:#eef0f2;color:#16181b}
+.legend{background:#fff;color:#16181b;padding:8px 10px;border-radius:8px;font:12.5px/1.6 Figtree,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.legend i{display:inline-block;width:26px;height:0;border-top:3px solid #16181b;vertical-align:middle;margin-right:6px}
+.legend i.d{border-top-style:dashed}.legend i.o{border-top-style:dotted}
+@media(max-width:760px){
+  .app{display:flex;flex-direction:column;height:auto}
+  #map{order:-1;height:56vh;height:56svh;flex:none;position:sticky;top:0;z-index:1}
+  aside{border:0;overflow:visible}
+  .log{overflow:visible}
+  header{padding:16px 16px 8px}.days{padding:4px 16px 12px}.day{padding:14px 16px 4px}
+  h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <header>
+      <h1>Phoenix → San Francisco</h1>
+      <p class="sub" id="sub">Dec 26 2026 – Jan 1 2027 · 7 friends · every planned stop, in order</p>
+      <nav class="plans" id="plans" aria-label="Which plan"></nav>
+      <p class="blurb" id="blurb"></p>
+    </header>
+    <nav class="days" id="days" aria-label="Pick a day"></nav>
+    <div class="log" id="log"><p class="day">Loading the route…</p></div>
+  </aside>
+  <div id="map" role="region" aria-label="Route map"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="draft-data.js"></script>
+<script>
+{
+const T = window.TRIP_DRAFT;
+document.title = "Trip route map · draft plan";
+document.querySelector("h1").textContent = "Draft plan · Phoenix → San Francisco";
+document.getElementById("blurb").textContent = T.subtitle;
+document.getElementById("plans").innerHTML = `<a href="places-checklist.html">Places checklist &amp; map</a>`;
+const COLORS = ["#d9622b", "#0b84a5", "#d63a78", "#6a4c93", "#2a8f4e", "#c1121f", "#1d4f91"];
+const color = (n) => COLORS[(n - 1) % COLORS.length];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const fmtDate = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+const fmtMin = (m) => (m >= 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}` : `${m} min`);
+const sunset = (hhmm) => { if (!hhmm) return ""; const [h, m] = hhmm.split(":").map(Number); return `${h > 12 ? h - 12 : h}:${String(m).padStart(2, "0")}pm`; };
+// Search text Google Maps resolves to a named place (raw coordinates would show as unnamed pins).
+const GQ = { "d1-home": "Tempe, AZ", "d1-osborne": "Osborne Overlook, Imperial Sand Dunes Recreation Area, CA", "d1-skyart": "Galleta Meadows Sky Art Sculptures, Borrego Springs, CA", "d1-badlands": "Thimble Trail trailhead, Borrego Springs, CA", "d1-sd": "The Taco Stand, La Jolla, CA", "d1-palm": "Borrego Palm Canyon Trailhead, Borrego Springs, CA", "d5-carmel": "Carmel Beach, Carmel-by-the-Sea, CA", "d5-sf": "Embarcadero Center, San Francisco, CA", "d7-sfo": "SFO Rental Car Center, San Francisco, CA" };
+const gq = (s) => GQ[s.id] || `${s.place}, ${s.city}`;
+const gmaps = (s) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(gq(s))}`;
+const amaps = (s) => `https://maps.apple.com/?q=${encodeURIComponent(s.place)}&ll=${s.lat},${s.lng}`;
+const gdir = (stops) => {
+  const pts = stops.filter((s) => !s.alt).map(gq);
+  const [o, d, w] = [pts[0], pts[pts.length - 1], pts.slice(1, -1).slice(0, 9)];
+  return `https://www.google.com/maps/dir/?api=1&origin=${o}&destination=${d}${w.length ? `&waypoints=${encodeURIComponent(w.join("|"))}` : ""}&travelmode=driving`;
+};
+// Apple's unified Maps URL (iOS 18.4+ / macOS 15.4+): one waypoint= per stop.
+const adir = (stops) => {
+  const pts = stops.filter((s) => !s.alt).map((s) => `${s.lat},${s.lng}`);
+  const w = pts.slice(1, -1).map((p) => `&waypoint=${p}`).join("");
+  return `https://maps.apple.com/directions?source=${pts[0]}&destination=${pts[pts.length - 1]}${w}&mode=driving`;
+};
+
+// Number stops per day: alternatives share their main stop's number with a letter.
+const byId = {};
+for (const d of T.days) {
+  let n = 0;
+  d.stops.forEach((s) => { s.day = d.n; s.label = s.alt ? `${n}b` : String(++n); byId[s.id] = s; });
+}
+const totalStops = T.days.reduce((a, d) => a + d.stops.length, 0);
+document.getElementById("sub").textContent = `Dec 26 2026 – Jan 1 2027 · 7 friends · ${totalStops} stops over 7 days`;
+const nearTag = (m) => (m == null ? "" : `<span class="border${m < 10 ? " near" : ""}">${m < 1 ? "<1" : m} mi from the Mexico border</span>`);
+
+// --- map ---
+const map = L.map("map", { zoomControl: true, preferCanvas: false });
+// Esri tiles: no key, and they load even when the page is opened as a file
+// (OpenStreetMap's own servers refuse requests that carry no referrer).
+const streets = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 19, attribution: "Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
+}).addTo(map);
+const topo = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 19, attribution: "Tiles &copy; Esri and its data providers",
+});
+const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 19, attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics",
+});
+L.control.layers({ Map: streets, Terrain: topo, Satellite: sat }, null, { position: "topright" }).addTo(map);
+L.control.scale({ imperial: true, metric: false }).addTo(map);
+const legend = L.control({ position: "bottomright" });
+legend.onAdd = () => { const el = L.DomUtil.create("div", "legend"); el.innerHTML = "<div><i></i>Drive</div><div><i class=d></i>Walk or transit</div><div><i class=o></i>Either / or</div><div><i class=b></i>US–Mexico border (approx.)</div>"; return el; };
+legend.addTo(map);
+
+if (T.border) L.polyline(T.border, { color: "#c1121f", weight: 2.5, dashArray: "6 6", opacity: 0.85, interactive: true })
+  .bindTooltip("US–Mexico border (approximate, ±1 mi)", { sticky: true }).addTo(map);
+
+const lines = T.segments.map((s) => {
+  const casing = L.polyline(s.line, { color: "#fff", weight: s.drive ? 7 : 5, opacity: 0.9, interactive: false });
+  const line = L.polyline(s.line, { color: color(s.day), weight: s.drive ? 4 : 3, dashArray: s.alt ? "2 7" : s.drive ? null : "8 7", lineCap: "round" });
+  const a = byId[s.from], b = byId[s.to];
+  line.bindTooltip(`Day ${s.day} · ${esc(a.place)} → ${esc(b.place)}${s.miles != null ? ` · ${s.miles} mi, ~${fmtMin(s.minutes)} free-flow` : ` · ${esc(s.mode)}`}`, { sticky: true });
+  line.on("click", () => select(s.day));
+  return { s, casing, line, group: L.layerGroup([casing, line]).addTo(map) };
+});
+
+const markers = {};
+for (const d of T.days) for (const s of d.stops) {
+  const icon = L.divIcon({ className: "", html: `<div class="pin${s.alt ? " alt" : ""}" style="--c:${color(d.n)}">${s.label}</div>`, iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -14] });
+  const m = L.marker([s.lat, s.lng], { icon, title: `Day ${d.n} · ${s.name}`, riseOnHover: true }).addTo(map);
+  m.bindPopup(() => popup(s), { maxWidth: 320, autoPanPaddingTopLeft: [20, 60] });
+  m.on("click", () => highlight(s.id));
+  markers[s.id] = m;
+}
+
+function popup(s) {
+  const d = T.days[s.day - 1];
+  const also = s.also.map((x) => `<p><b>${esc(x.time)}</b> ${esc(x.name)}. ${esc(x.description)}</p>`).join("");
+  return `<div class="pop">
+    <h3>${esc(s.name)}</h3>
+    <p class="t">Day ${d.n} · ${esc(fmtDate(d.date))}${s.time ? ` · ${esc(s.time)}` : ""}${s.cost ? ` · ${esc(s.cost)}` : ""}${s.verify ? ' · <span class="flag">verify</span>' : ""}</p>
+    <p>${esc(s.description)}</p>${also}
+    <p class="t">${esc(s.place)}, ${esc(s.city)}${s.border != null ? `<br>≈ ${s.border < 1 ? "under 1" : s.border} mi from the Mexico border` : ""}</p>
+    <div class="go"><a href="${gmaps(s)}" target="_blank" rel="noopener">Google Maps</a><a class="ghost" href="${amaps(s)}" target="_blank" rel="noopener">Apple Maps</a>${s.source ? `<a class="ghost" href="${esc(s.source)}" target="_blank" rel="noopener">Source</a>` : ""}</div>
+  </div>`;
+}
+
+// --- side log ---
+const nav = document.getElementById("days");
+nav.innerHTML = `<button data-day="0" style="--c:#16181b">All days</button>` +
+  T.days.map((d) => `<button data-day="${d.n}" style="--c:${color(d.n)}"><span class="dot"></span>Day ${d.n}</button>`).join("");
+
+const segInto = {};
+for (const s of T.segments) if (!s.alt) segInto[s.to] = s;
+
+document.getElementById("log").innerHTML = T.days.map((d) => `
+  <section class="day" id="log-${d.n}" style="--c:${color(d.n)}">
+    <div class="dayhead"><b>Day ${d.n}</b><h2>${esc(d.title)}</h2></div>
+    <p class="meta">${esc(fmtDate(d.date))}${d.sunset ? ` · sunset ${sunset(d.sunset)}` : ""}${d.lodging ? ` · sleep: ${esc(d.lodging)}` : ""}${d.stops.some((s) => s.border != null) ? ` · closest stop to the border: ${Math.min(...d.stops.map((s) => s.border))} mi` : ""}</p>
+    <div class="links"><a href="${gdir(d.stops)}" target="_blank" rel="noopener">Open the day in Google Maps</a><a href="${adir(d.stops)}" target="_blank" rel="noopener">Apple Maps</a></div>
+    <ol class="stops">${d.stops.map((s) => {
+      const leg = segInto[s.id];
+      const legTxt = leg && leg.day === d.n && leg.miles != null ? `<li class="leg">↓ ${leg.miles} mi · ~${fmtMin(leg.minutes)} free-flow</li>` : leg && leg.day === d.n && !leg.drive ? `<li class="leg">↓ ${esc(leg.mode)}</li>` : "";
+      return `${legTxt}<li class="stop${s.alt ? " alt" : ""}" tabindex="0" data-id="${s.id}"><span class="num">${s.label}</span><span><strong>${esc(s.name)}${s.verify ? '<span class="flag">verify</span>' : ""}</strong><small>${esc(s.time)}${s.cost ? ` · ${esc(s.cost)}` : ""}${s.border != null ? ` · ${nearTag(s.border)}` : ""}</small></span></li>`;
+    }).join("")}</ol>
+    ${d.planB ? `<details class="planb"><summary>Plan B: ${esc(d.planB.title)}</summary><p>${esc(d.planB.trigger)}</p><ul>${d.planB.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
+  </section>`).join("");
+
+// --- interaction ---
+const log = document.getElementById("log");
+let current = 0;
+function select(n, fit = true) {
+  current = n;
+  nav.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.day === n)));
+  const chip = nav.querySelector(`[data-day="${n}"]`);
+  nav.scrollTo({ left: chip.offsetLeft - nav.offsetLeft - 20, behavior: "smooth" });
+  for (const { s, line, casing } of lines) {
+    const on = !n || s.day === n;
+    line.setStyle({ opacity: on ? 1 : 0.25 }); casing.setStyle({ opacity: on ? 0.9 : 0 });
+    if (on) line.bringToFront();
+  }
+  for (const d of T.days) for (const s of d.stops) {
+    const el = markers[s.id].getElement()?.firstChild;
+    if (el) el.classList.toggle("dim", !!n && d.n !== n);
+    markers[s.id].setZIndexOffset(!n || d.n === n ? 1000 : 0);
+  }
+  if (fit) {
+    const pts = n ? T.days[n - 1].stops.map((s) => [s.lat, s.lng]) : T.segments.flatMap((s) => [s.line[0], s.line[s.line.length - 1]]);
+    map.flyToBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 14, duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.8 });
+  }
+  log.classList.toggle("one", !!n);
+  document.querySelectorAll(".day").forEach((el) => el.classList.toggle("solo", el.id === `log-${n}`));
+  log.scrollTop = 0;
+  const h = n ? `#day-${n}` : "";
+  if (location.hash !== h) history.replaceState(null, "", location.pathname + location.search + h);
+}
+function highlight(id) {
+  document.querySelectorAll(".stop.on").forEach((el) => el.classList.remove("on"));
+  const el = document.querySelector(`.stop[data-id="${id}"]`);
+  if (el) { el.classList.add("on"); if (innerWidth > 760) el.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+}
+function focusStop(id) {
+  const s = byId[id];
+  highlight(id);
+  map.flyTo([s.lat, s.lng], Math.max(map.getZoom(), 13), { duration: 0.6 });
+  map.once("moveend", () => markers[id].openPopup());
+  if (innerWidth <= 760) scrollTo({ top: 0, behavior: "smooth" });
+}
+nav.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) select(+b.dataset.day); });
+log.addEventListener("click", (e) => { const li = e.target.closest(".stop"); if (li) focusStop(li.dataset.id); });
+log.addEventListener("keydown", (e) => { const li = e.target.closest(".stop"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); focusStop(li.dataset.id); } });
+addEventListener("hashchange", () => { const m = location.hash.match(/^#day-(\d)$/); select(m ? +m[1] : 0); });
+
+const start = location.hash.match(/^#day-(\d)$/);
+map.fitBounds(L.latLngBounds(T.segments.flatMap((s) => s.line)), { padding: [30, 30] });
+select(start ? +start[1] : 0, !!start);
+}
+</script>
+</body>
+</html>
