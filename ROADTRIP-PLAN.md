@@ -18,7 +18,7 @@ summary. Full research: `reports/Dec 26 California road trip plan.md`.
 |---|---|---|---|---|---|
 | 1 | Sat Dec 26 | Phoenix → San Diego | 356 mi, ~6h40m | Sunset Cliffs 4:49 | San Diego |
 | 2 | Sun Dec 27 | San Diego beaches → Griffith | 126 mi, ~2h30m–2h55m | Griffith 4:51 | LA (Studio City / Sherman Oaks) |
-| 3 | Mon Dec 28 | LA beach day: Santa Monica, Venice, Point Dume (Universal optional) | local | Point Dume ~4:53 | LA (Studio City / Sherman Oaks) |
+| 3 | Mon Dec 28 | LA beach day: Walk of Fame, Santa Monica, Venice, Point Dume | local | Point Dume ~4:53 | LA (Studio City / Sherman Oaks) |
 | 4 | Tue Dec 29 | Getty → Santa Barbara → Cambria | ~242 mi, ~5h20m+ | Moonstone Beach ~4:59 | Cambria |
 | 5 | Wed Dec 30 | Big Sur → San Francisco (go/no-go) | 218 mi, ~5h12m | Lands End 5:00 | San Francisco |
 | 6 | Thu Dec 31 | Golden Gate, Alcatraz or cable car, NYE | local | — | San Francisco |
@@ -31,7 +31,7 @@ Total ≈ 956 intercity miles, ≈ 20 hours of free-flow driving.
 | By | What |
 |---|---|
 | **Sat Dec 5** | SF hotel Dec 30–31 (2 rooms, 2 queens, near the Embarcadero). One-way 7–8 seat rental PHX → SFO (list 3 drivers, decline the toll program in writing, note the height). Alcatraz for Dec 31 if wanted (alcatrazcitycruises.com only). |
-| **Mon Dec 7** | Optional: Universal for Mon Dec 28 + Early Access (only if the group wants it; it replaces the beach day). Hotels: San Diego Dec 26, LA Dec 27–28, Cambria Dec 29. |
+| **Mon Dec 7** | Hotels: San Diego Dec 26, LA Dec 27–28, Cambria Dec 29. |
 | **Dec 10** | Getty for Tue Dec 29 (two free reservations, 4 + 3). Optional: Hearst Castle Holiday Twilight, if 2026 dates reach Dec 29 ($35). |
 | **Dec 10–20** | Sutter-Stockton parking ($46/24 h) if the SF hotel has no garage. NYE dinner for 7 before 9pm. |
 | **Before Dec 26** | Everyone: contactless US card in Apple/Google Pay, offline maps, Google Maps location sharing, site on the Home Screen. |
@@ -83,7 +83,7 @@ Pacific Beach and Crystal Pier were dropped so the group reaches Griffith before
 
 El Matador has been closed since a Dec 3 sewage release; only go if parks.ca.gov shows it open the day before. Leave Point Dume by 5:30, PCH is slow after dark.
 
-**Plan B: Universal Studios instead.** Only if the group books Universal for Dec 28 by Dec 7. Gates 8:00 with Early Access (Super Nintendo World first), Lower Lot, Studio Tour (Jeans and Kambakkht Ishq were shot on the backlot), Wizarding World, Grinchmas lights and the Hogwarts projection show after dark. Skip Express ($1,330–2,160 extra for 7).
+**Decided: no Universal.** Plan B only if heavy rain wipes out the beaches: Universal Studios, tickets bought online the night before, gates 8:00.
 
 ## Day 4 · Tue Dec 29 · Getty → Santa Barbara → Cambria
 

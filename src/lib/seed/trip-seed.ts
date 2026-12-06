@@ -1130,7 +1130,7 @@ export const trip: Trip = {
         },
       ],
       notes: [
-        "Universal Studios is optional. If the group books it, follow Plan B for the whole day instead.",
+        "Decided: beach day, no Universal. Plan B is only for heavy rain.",
         "El Matador (the sea-stack beach) was closed after a Dec 3 sewage release with no end date. Only go if parks.ca.gov shows it open the day before.",
         "Griffith and the Getty are closed on Mondays, which is why they're on Day 2 and Day 4.",
         "PCH is slow after sunset. Leave Point Dume by 5:30.",
@@ -1144,7 +1144,7 @@ export const trip: Trip = {
       transitGuideIds: ["group-of-7-rides"],
       planB: {
         title: "Universal Studios instead",
-        trigger: "Only if the group buys Universal tickets for Mon Dec 28 (book by Dec 7). Gates 8:00, be there 7:30.",
+        trigger: "Only if heavy rain wipes out the beaches. Buy tickets online the night before; gates 8:00, be there 7:30.",
         steps: [
           "7:30 Early Access: Super Nintendo World and Mario Kart first.",
           "9:00 Lower Lot (Jurassic World, Mummy, Transformers) while the crowd is at Nintendo.",
@@ -1924,30 +1924,6 @@ export const people: Person[] = [
 // Per-person amounts where priced (per-car fees split 7 ways and rounded up).
 export const budgetItems: BudgetItem[] = [
   {
-    id: "budget-universal",
-    label: "Universal Studios ticket (optional, Dec 28)",
-    category: "activity",
-    priced: true,
-    amount: 155,
-    notes: "General admission from $99.95; holiday dates likely at the $100-155 top end. Skip Express (+$1,330-2,160 for 7).",
-  },
-  {
-    id: "budget-universal-early-access",
-    label: "Super Nintendo World Early Access (optional)",
-    category: "activity",
-    priced: true,
-    amount: 30,
-    notes: "Reported $20-30 per person (2023-24 sources). Verify the 2026 price.",
-  },
-  {
-    id: "budget-universal-parking",
-    label: "Universal parking or Metro (optional)",
-    category: "transport",
-    priced: true,
-    amount: 6,
-    notes: "~$40 general parking per car ($5.71 each), or Metro $1.75 a ride capped at $5/day.",
-  },
-  {
     id: "budget-cabrillo",
     label: "Cabrillo National Monument",
     category: "activity",
@@ -2064,10 +2040,10 @@ export const weatherCards: WeatherCard[] = [
   },
   {
     id: "weather-universal",
-    location: "Universal Studios Hollywood",
+    location: "Santa Monica, Venice & Point Dume",
     date: "2026-12-28",
-    guidance: "Check weather and official park hours on Dec 27.",
-    warnings: ["Universal closed for a winter storm on Dec 1 2026."],
+    guidance: "Check the forecast on the evening of Dec 27. A rainy day spoils the beach plan: see the day's Plan B.",
+    warnings: [],
   },
   {
     id: "weather-hwy1",
@@ -2141,12 +2117,6 @@ export const checklistItems: ChecklistItem[] = [
 
 export const openDecisions: OpenDecision[] = [
   {
-    id: "decision-getty-vs-beach",
-    question: "Dec 29 morning: Getty Center or Santa Monica + Venice Canals?",
-    detail: "Getty needs two free reservations (4 + 3) by Dec 10 and $25 parking. Beach option is free apart from parking.",
-    resolved: false,
-  },
-  {
     id: "decision-alcatraz-vs-cable-car",
     question: "Dec 31 afternoon: Alcatraz or the cable car + Musée Mécanique?",
     detail: "Alcatraz sells out near holidays; book today (Dec 5) if wanted. No night tours on Dec 31.",
@@ -2162,12 +2132,6 @@ export const openDecisions: OpenDecision[] = [
     id: "decision-bigsur-owner",
     question: "Who owns the Big Sur go/no-go call?",
     detail: "Checks Caltrans QuickMap on Dec 29 evening and Dec 30 at ~6:30am, then tells the group.",
-    resolved: false,
-  },
-  {
-    id: "decision-hollywood-drift",
-    question: "Buy the Hollywood Drift timed add-on ($19.95-24.95)?",
-    detail: "Only the coaster fans need it. Everyone else uses the single-rider line.",
     resolved: false,
   },
 ];
@@ -2208,19 +2172,6 @@ export const bookings: Booking[] = [
     link: "https://www.alcatrazcitycruises.com/",
     notes: "Book only on the official site. Leave Dec 30 empty. No night tours Dec 31; closed Jan 1.",
     source: "https://www.nps.gov/alca/planyourvisit/hours.htm",
-  },
-  {
-    id: "booking-universal",
-    title: "Universal tickets for Mon Dec 28 (optional)",
-    category: "tickets",
-    bookBy: "2026-12-07",
-    status: "todo",
-    optional: true,
-    dayId: "day-3-universal",
-    cost: "$100-155 pp",
-    link: "https://store.universalstudioshollywood.com/en/us/store/c/uh_ice_default_pb_tickets",
-    notes: "Only if the group swaps the Day 3 beach day for Universal. Decide on Early Access and the Hollywood Drift add-on ($19.95-24.95) at the same time.",
-    source: "https://www.frommers.com/trip-ideas/theme-park/universal-introduces-one-time-fees-to-jump-the-line-for-popular-rides/",
   },
   {
     id: "booking-hotel-sd",
@@ -2737,24 +2688,6 @@ export const photos: Photo[] = [
     placeId: "griffith-observatory",
     source:
       "Jeremye77 / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Griffith_Observatory_-_Dusk.jpg",
-  },
-  {
-    id: "photo-universal-hogwarts",
-    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Hogwarts_-_Wizarding_World_of_Harry_Potter_-_Hollywood.jpg/1280px-Hogwarts_-_Wizarding_World_of_Harry_Potter_-_Hollywood.jpg",
-    caption: "Hogwarts castle, Wizarding World at Universal Studios Hollywood",
-    dayId: "day-3-universal",
-    placeId: "universal-studios-hollywood",
-    source:
-      "Breakfast221 / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Hogwarts_-_Wizarding_World_of_Harry_Potter_-_Hollywood.jpg",
-  },
-  {
-    id: "photo-universal-globe",
-    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Universal_Studios_Hollywood_globe_July_2022.jpg/1280px-Universal_Studios_Hollywood_globe_July_2022.jpg",
-    caption: "The Universal globe at the park entrance",
-    dayId: "day-3-universal",
-    placeId: "universal-studios-hollywood",
-    source:
-      "Benoît Prieur / Wikimedia Commons / CC0 · https://commons.wikimedia.org/wiki/File:Universal_Studios_Hollywood_globe_July_2022.jpg",
   },
   {
     id: "photo-santa-monica",

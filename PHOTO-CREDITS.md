@@ -15,8 +15,6 @@ are credited anyway. The same credit string is stored in each `Photo.source` and
 | 1 | Sunset Cliffs | photo + **day hero** | Tuxyso | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Sunset_Cliffs_San_Diego_2013.jpg |
 | 2 | La Jolla Cove | photo | Kosigrim | Public domain | https://commons.wikimedia.org/wiki/File:La_Jolla_Cove.jpg |
 | 2 | Griffith Observatory | photo + **day hero** | Jeremye77 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Griffith_Observatory_-_Dusk.jpg |
-| 3 | Hogwarts, Universal Studios Hollywood | photo + **day hero** | Breakfast221 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hogwarts_-_Wizarding_World_of_Harry_Potter_-_Hollywood.jpg |
-| 3 | Universal globe | photo | Benoît Prieur | CC0 | https://commons.wikimedia.org/wiki/File:Universal_Studios_Hollywood_globe_July_2022.jpg |
 | 4 | Santa Monica Pier | photo | Boqiang Liao | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Santa_Monica_pier,_dusk.jpg |
 | 4 | Getty Center | photo | Ken Lund | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:View_of_Los_Angeles,_Getty_Center,_Los_Angeles,_California_(3125794604).jpg |
 | 4 | Stearns Wharf, Santa Barbara | photo | Dori | CC BY-SA 3.0 US | https://commons.wikimedia.org/wiki/File:Stearns_Wharf,_Santa_Barbara,_California_4882.jpg |

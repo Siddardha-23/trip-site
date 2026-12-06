@@ -113,8 +113,10 @@ async function main() {
   await prune("weather_cards", weatherCards.map((w) => w.id));
 
   await upsertKeeping("bookings", bookings.map((b) => recordToRow(b)), ["status", "owner_id", "confirmation_at"]);
+  await prune("bookings", bookings.map((b) => b.id));
   await upsertKeeping("checklist_items", checklistItems.map((c) => recordToRow(c)), ["checked", "assignee_id"]);
   await upsertKeeping("open_decisions", openDecisions.map((o) => recordToRow(o)), ["resolved", "resolution"]);
+  await prune("open_decisions", openDecisions.map((o) => o.id));
   await upsertKeeping("people", people.map((p) => recordToRow(p)), ["rsvp", "name", "is_adult", "can_drive", "avatar_color"]);
 
   console.log(DRY ? "Dry run done. Nothing was written." : "Done. The live site now matches trip-seed.ts.");
