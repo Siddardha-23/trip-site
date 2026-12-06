@@ -1343,34 +1343,21 @@ export const trip: Trip = {
         ],
         hiddenGems: [
           {
-            title: "Venice Canals",
-            detail: "Footbridges and quiet canals a few blocks from the boardwalk noise. Free.",
-            placeId: "venice-canals",
-          },
-          {
-            title: "Madonna Inn",
-            detail: "Carved wood, pink everything, and a rock-waterfall urinal in the men's room. Free to wander.",
-            placeId: "madonna-inn",
-            source: "https://californiathroughmylens.com/madonna-inn",
+            title: "Getty Central Garden",
+            detail: "Robert Irwin's garden below the museum, a short walk from the tram. Free with the reservation.",
+            placeId: "getty-center",
           },
         ],
         foodCulture: [
           {
-            title: "Annapurna Cuisine",
-            detail: "All-vegetarian South Indian with an Andhra owner, on Venice Blvd. Early lunch if you pick the beach.",
-            placeId: "annapurna-cuisine",
-            source: "https://annapurnacuisine.com/",
+            title: "Santa Barbara lunch",
+            detail: "Waterfront or lower State St, close to the 101 so you're rolling again by 2:00.",
+            placeId: "santa-barbara-waterfront",
           },
           {
-            title: "Abhiruchi Grill",
-            detail: "Same Culver City stretch. Known for its Vijayawada paneer biryani.",
-            source: "https://www.theinfatuation.com/los-angeles/guides/indian-pakistani-delivery-takeout-la",
-          },
-          {
-            title: "Pink champagne cake",
-            detail: "Madonna Inn's signature slice. Good split seven ways.",
-            placeId: "madonna-inn",
-            source: "https://californiathroughmylens.com/madonna-inn",
+            title: "Dinner in Cambria village",
+            detail: "Small-town dinner a few minutes from the Moonstone Beach motels. Fuel up before bed.",
+            placeId: "cambria",
           },
         ],
       },
