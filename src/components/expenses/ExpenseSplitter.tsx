@@ -80,7 +80,7 @@ export function ExpenseSplitter({
   return (
     <div className="flex flex-col gap-5">
       <section>
-        <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">
+        <h3 className="mb-2 text-sm font-semibold text-muted">
           Running balances
         </h3>
         <Card className="flex flex-col gap-3">
@@ -114,7 +114,7 @@ export function ExpenseSplitter({
 
       {transfers.length > 0 ? (
         <section>
-          <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">
+          <h3 className="mb-2 text-sm font-semibold text-muted">
             Settle up
           </h3>
           <Card className="flex flex-col gap-3">
@@ -149,7 +149,7 @@ export function ExpenseSplitter({
       ) : null}
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">
+        <h3 className="mb-2 text-sm font-semibold text-muted">
           Expenses
         </h3>
         {expenses.length === 0 ? (

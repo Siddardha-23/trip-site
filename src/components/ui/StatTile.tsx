@@ -40,7 +40,7 @@ export function StatTile({
       <div className="text-lg font-semibold leading-none text-ink-900">
         {value}
       </div>
-      <div className="text-[10px] uppercase tracking-wide text-muted">
+      <div className="text-xs text-muted">
         {label}
       </div>
     </div>

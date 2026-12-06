@@ -34,14 +34,15 @@ export function DriverRotationPanel({ seedPeople }: { seedPeople: Person[] }) {
           Rotate only between listed, rested drivers.
         </summary>
         <p className="mt-2 text-sm text-muted">
-          Day 1 (Phoenix → San Diego) is the longest leg: about 357 miles and
-          5.5-6.5 hr down I-8. Fuel in Phoenix and Yuma, watch the mountain grade
-          near San Diego in winter, and share the driving between rested drivers.
+          Day 1 (Phoenix → San Diego) is the longest leg: about 356 miles and
+          6h40m of driving on I-8 before stops. Fuel in Phoenix, break at Dateland
+          and Desert View Tower, and swap drivers at each stop. Day 5 (Cambria →
+          Big Sur → San Francisco) is the second long one.
         </p>
       </details>
 
       <div>
-        <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">
+        <h3 className="mb-2 text-sm font-semibold text-muted">
           Listed drivers
         </h3>
         {drivers.length === 0 ? (

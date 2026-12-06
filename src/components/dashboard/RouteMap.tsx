@@ -24,13 +24,15 @@ const BASE_IDS = new Set([
   "phoenix",
   "san-diego",
   "los-angeles",
+  "cambria",
   "san-francisco",
 ]);
 
 /** Day number for the base route points, for deep-linking into the itinerary. */
 const BASE_DAY: Record<string, number> = {
   "san-diego": 1,
-  "los-angeles": 3,
+  "los-angeles": 2,
+  "cambria": 4,
   "san-francisco": 5,
 };
 

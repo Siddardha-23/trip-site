@@ -4,38 +4,46 @@
    CSS-first Tailwind v4 config: palette + typography scale exposed as
    @theme variables so `bg-sand`, `text-ember`, `font-display` etc. work. */
 
-:root {
-  /* Warm sand / canyon palette. */
-  --color-sand-50: #fdf8f2;
-  --color-sand-100: #f8eddd;
-  --color-sand-200: #f0dcc1;
-  --color-sand-300: #e6c59b;
-  --color-ember-400: #e8915b;
-  --color-ember-500: #dd6b35;
-  --color-ember-600: #c4531f;
-  --color-clay-700: #9a3f1a;
-  --color-ink-800: #43302b;
-  --color-ink-900: #2b1d19;
+/* Road-atlas palette for the Phoenix -> San Francisco trip.
+   The legacy token names (sand / ember / clay / glow / rose) are kept so every
+   existing component picks up the new palette without a rename:
+     sand  -> SF fog neutrals (background, borders)
+     ember -> Caltrans guide-sign green (primary action, "next stop")
+     glow  -> NYE gold (celebration only)
+     rose  -> desert ochre (warnings, "verify")
+   See DESIGN.md for roles. */
 
-  /* Warm celebratory accents — a glowing gold + sunset rose for emotional moments. */
-  --color-glow-300: #ffd9a0;
-  --color-glow-400: #ffc062;
-  --color-rose-400: #ef7d7d;
-  --color-rose-500: #e05a63;
+:root {
+  --color-sand-50: #f3f5f4;
+  --color-sand-100: #e8edeb;
+  --color-sand-200: #d4ddda;
+  --color-sand-300: #b7c4c0;
+  --color-ember-400: #2f8a5f;
+  --color-ember-500: #0e6b45;
+  --color-ember-600: #0a5737;
+  --color-clay-700: #08452c;
+  --color-ink-800: #2b383d;
+  --color-ink-900: #1a2428;
+
+  --color-glow-300: #f3dc8c;
+  --color-glow-400: #d9a400;
+  --color-rose-400: #c98a2b;
+  --color-rose-500: #9c6516;
+
+  /* Pacific blue: transit + links. */
+  --color-pacific-100: #e2edf5;
+  --color-pacific-500: #1f5f8b;
+  --color-pacific-700: #164566;
 
   --background: var(--color-sand-50);
   --foreground: var(--color-ink-900);
   --surface: #ffffff;
   --border: var(--color-sand-200);
-  --muted: #8a776e;
+  --muted: #56656a;
 
-  /* Celebratory gradient reused across heroes and the countdown. */
-  --gradient-celebrate: linear-gradient(
-    135deg,
-    var(--color-ember-500) 0%,
-    var(--color-rose-500) 45%,
-    var(--color-glow-400) 100%
-  );
+  /* Kept for components that still reference it; now a flat dusk-green panel,
+     not a gradient wash. */
+  --gradient-celebrate: linear-gradient(#173a35, #173a35);
 }
 
 @theme inline {
@@ -59,9 +67,12 @@
   --color-glow-400: var(--color-glow-400);
   --color-rose-400: var(--color-rose-400);
   --color-rose-500: var(--color-rose-500);
+  --color-pacific-100: var(--color-pacific-100);
+  --color-pacific-500: var(--color-pacific-500);
+  --color-pacific-700: var(--color-pacific-700);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-atkinson);
+  --font-display: var(--font-overpass);
 
   /* Typography scale. */
   --text-xs: 0.75rem;
@@ -77,7 +88,78 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+/* Inputs at 16px so iOS never zooms the page on focus. */
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+/* No 300ms double-tap wait on controls; no text selection on long-press. */
+button,
+a,
+summary,
+[role="button"],
+[role="tab"] {
+  touch-action: manipulation;
+}
+
+button,
+summary,
+[role="button"],
+[role="tab"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Press feedback on touch (hover: variants are hover-capable only in Tailwind v4). */
+a:active,
+button:active,
+summary:active {
+  opacity: 0.85;
+}
+
+::selection {
+  background: var(--color-glow-300);
+  color: var(--color-ink-900);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-pacific-500);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-overpass), var(--font-atkinson), ui-sans-serif, sans-serif;
+}
+
+/* The one bold element: the "next stop" freeway guide sign. */
+.guide-sign {
+  background: var(--color-ember-500);
+  color: #ffffff;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 3px var(--color-ember-500), inset 0 0 0 5px #ffffff;
+}
+
+.verify-chip {
+  background: color-mix(in srgb, var(--color-rose-400) 16%, #ffffff);
+  color: var(--color-rose-500);
 }
 
 /* Reusable celebratory gradient surface for the emotional heroes. */
@@ -215,128 +297,8 @@ body {
    tick. ALL of this is gated behind prefers-reduced-motion: no-preference, so
    reduced-motion users get a clean static UI — the base .countdown-tile /
    .countdown-value rules below carry no motion. */
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes tile-pulse {
-    0%,
-    100% {
-      transform: translateY(0);
-      box-shadow: 0 0 0 0 rgba(224, 90, 99, 0);
-    }
-    50% {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px -8px rgba(224, 90, 99, 0.5);
-    }
-  }
+/* Countdown motion removed: one signature motion only (the route car). */
 
-  @keyframes tile-shimmer {
-    0% {
-      transform: translateX(-120%) rotate(8deg);
-    }
-    60%,
-    100% {
-      transform: translateX(260%) rotate(8deg);
-    }
-  }
-
-  @keyframes stage-rise {
-    from {
-      opacity: 0;
-      transform: translateY(10px) scale(0.98);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
-  @keyframes seconds-flip {
-    0% {
-      transform: rotateX(-82deg);
-      opacity: 0.35;
-    }
-    55% {
-      transform: rotateX(0deg);
-      opacity: 1;
-    }
-    100% {
-      transform: rotateX(0deg);
-      opacity: 1;
-    }
-  }
-
-  @keyframes hype-glow {
-    0%,
-    100% {
-      opacity: 0.85;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
-
-  /* Gentle celebratory entrance for the whole countdown. */
-  .countdown-stage {
-    animation: stage-rise 0.5s ease-out both;
-  }
-
-  .countdown-hype {
-    animation: hype-glow 3.2s ease-in-out infinite;
-  }
-
-  .countdown-tile {
-    animation: tile-pulse 2.8s ease-in-out infinite;
-  }
-
-  /* A soft light sweep across each tile face. */
-  .countdown-tile::after {
-    content: "";
-    position: absolute;
-    top: -20%;
-    left: 0;
-    height: 140%;
-    width: 40%;
-    background: linear-gradient(
-      100deg,
-      transparent 0%,
-      rgba(255, 255, 255, 0.55) 50%,
-      transparent 100%
-    );
-    animation: tile-shimmer 4.5s ease-in-out infinite;
-    pointer-events: none;
-  }
-
-  /* Stagger the tiles so the pulse feels like a warm, celebratory wave. */
-  .countdown-tile:nth-child(2) {
-    animation-delay: 0.35s;
-  }
-  .countdown-tile:nth-child(3) {
-    animation-delay: 0.7s;
-  }
-  .countdown-tile:nth-child(4) {
-    animation-delay: 1.05s;
-  }
-  .countdown-tile:nth-child(2)::after {
-    animation-delay: 0.4s;
-  }
-  .countdown-tile:nth-child(3)::after {
-    animation-delay: 0.8s;
-  }
-  .countdown-tile:nth-child(4)::after {
-    animation-delay: 1.2s;
-  }
-
-  /* The seconds tile gets a slightly brighter glow to draw the eye. */
-  .countdown-tile--seconds {
-    box-shadow: 0 8px 22px -10px rgba(221, 107, 53, 0.55);
-  }
-
-  /* Each new seconds value flips in (re-keyed per tick in the component). */
-  .countdown-value--tick {
-    transform-origin: center top;
-    animation: seconds-flip 0.5s ease-out both;
-    backface-visibility: hidden;
-  }
-}
 
 /* ── Navigation + route-map motion ─────────────────────────────────────────
    All decorative motion is gated behind prefers-reduced-motion so the app is

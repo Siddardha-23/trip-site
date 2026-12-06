@@ -1,81 +1,71 @@
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import Image from "next/image";
-import { Badge } from "@/components/ui/Badge";
-import { dayThemeVars } from "@/lib/theme/day-themes";
 import { resolvePhotoUrl } from "@/lib/images/storage";
+import { formatClock } from "@/lib/trip/clock";
 import type { Day } from "@/lib/types";
 
 function formatDate(iso: string): string {
   return new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
+    weekday: "short",
+    month: "short",
     day: "numeric",
   });
 }
 
-/**
- * Themed day hero. Server component (no cookies/headers) so it stays in the PPR
- * static shell. The gradient/accents come once from the theme-token module via
- * inline CSS vars, keyed off day.theme.key — a safe default covers a missing
- * theme. Reuses Badge/typography tokens to match the cohesive design language.
- */
+export function driveHoursLabel(day: Day): string | null {
+  if (day.legs.length === 0) return null;
+  const low = day.legs.reduce((sum, leg) => sum + leg.driveTimeHoursLow, 0);
+  const high = day.legs.reduce((sum, leg) => sum + leg.driveTimeHoursHigh, 0);
+  const fmt = (h: number) => (Number.isInteger(h) ? `${h}` : h.toFixed(1));
+  return low === high ? `${fmt(low)} h drive` : `${fmt(low)}–${fmt(high)} h drive`;
+}
+
+/** Day hero: the place photo, the day's title in road-sign type, and four facts. */
 export function DayHero({ day }: { day: Day }) {
-  const themeName = day.theme?.name;
-  const mood = day.theme?.mood;
-  const feeling = day.experiences?.feeling;
   const heroSrc = resolvePhotoUrl(day.heroImage?.url ?? null);
+  const drive = driveHoursLabel(day);
+
+  const facts = [
+    `Day ${day.dayNumber} · ${formatDate(day.date)}`,
+    drive,
+    day.sunset ? `Sunset ${formatClock(day.sunset)}` : null,
+    day.overnight ? `Sleep: ${day.overnight}` : "Fly home",
+  ].filter(Boolean) as string[];
 
   return (
-    <div
-      style={dayThemeVars(day.theme?.key)}
-      className="day-hero day-hero-animate relative isolate flex flex-col gap-4 overflow-hidden rounded-3xl p-6 shadow-sm sm:p-8"
-    >
+    <header className="relative isolate overflow-hidden rounded-2xl bg-ink-900 text-white">
       {heroSrc ? (
         <>
-          {/* Real licensed photo behind the content. The theme gradient below
-              stays as a scrim so the per-day mood reads and text is legible. */}
           <Image
             src={heroSrc}
-            alt={day.theme?.name ? `${day.theme.name} — ${day.title}` : day.title}
+            alt=""
             fill
             priority
-            sizes="(max-width: 768px) 100vw, 768px"
+            sizes="(max-width: 768px) 100vw, 900px"
             className="-z-20 object-cover"
           />
-          <div className="day-hero-scrim absolute inset-0 -z-10" aria-hidden />
+          {/* Legibility scrim only: darkens the bottom where the text sits. */}
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(16,24,28,0.88)_0%,rgba(16,24,28,0.45)_55%,rgba(16,24,28,0.1)_100%)]"
+          />
         </>
       ) : null}
-
-      <div className="flex flex-wrap items-center gap-2">
-        <Badge className="bg-white/20 text-[color:var(--day-on-hero)] backdrop-blur-sm">
-          Day {day.dayNumber}
-        </Badge>
-        <span className="text-sm font-medium text-[color:var(--day-on-hero)]/90">
-          {day.weekday}, {formatDate(day.date)}
-        </span>
-      </div>
-
-      <div className="flex flex-col gap-2">
-        {themeName ? (
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--day-on-hero)]/80">
-            {themeName}
-            {mood ? ` · ${mood}` : ""}
-          </span>
-        ) : null}
-        <h1 className="text-2xl font-semibold tracking-tight text-[color:var(--day-on-hero)] sm:text-3xl">
-          {day.title}
+      <div className="flex min-h-56 flex-col justify-end gap-3 p-5 sm:min-h-72 sm:p-8">
+        <h1 className="max-w-2xl text-2xl font-extrabold leading-tight sm:text-4xl">
+          <SplitTitle title={day.title} detailClassName="opacity-90" />
         </h1>
-        {feeling ? (
-          <p className="max-w-2xl text-sm leading-relaxed text-[color:var(--day-on-hero)]/90">
-            {feeling}
-          </p>
-        ) : null}
+        <ul className="flex flex-wrap gap-2 text-sm">
+          {facts.map((fact) => (
+            <li key={fact} className="rounded-md bg-white/15 px-2.5 py-1 font-bold backdrop-blur-[2px]">
+              {fact}
+            </li>
+          ))}
+        </ul>
       </div>
-
-      <div className="flex flex-wrap gap-2">
-        <Badge className="bg-white/15 text-[color:var(--day-on-hero)]">
-          {day.overnight ? `Overnight · ${day.overnight}` : "Checkout day"}
-        </Badge>
-      </div>
-    </div>
+      {day.heroImage?.source ? (
+        <p className="sr-only">Photo: {day.heroImage.source}</p>
+      ) : null}
+    </header>
   );
 }

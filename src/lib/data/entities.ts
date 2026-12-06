@@ -2,6 +2,7 @@
 // snake_case Supabase table name. Shared by the mock store and the repository
 // so the entity surface stays consistent in both modes.
 import type {
+  Booking,
   BudgetItem,
   ChecklistItem,
   Day,
@@ -32,6 +33,7 @@ export interface EntityMap {
   weatherCards: WeatherCard;
   photos: Photo;
   rentals: RentalAgreement;
+  bookings: Booking;
 }
 
 export type EntityName = keyof EntityMap;
@@ -51,6 +53,7 @@ export const ENTITY_NAMES: EntityName[] = [
   "weatherCards",
   "photos",
   "rentals",
+  "bookings",
 ];
 
 /** Entity name -> Supabase table name (snake_case). */
@@ -68,4 +71,5 @@ export const TABLE_NAMES: Record<EntityName, string> = {
   weatherCards: "weather_cards",
   photos: "photos",
   rentals: "rental_agreements",
+  bookings: "bookings",
 };

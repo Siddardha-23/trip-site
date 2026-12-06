@@ -1,8 +1,8 @@
 # Arizona to San Francisco — shared trip planner
 
 A mobile- and desktop-friendly web app for planning and sharing one road trip:
-Tempe, Arizona to San Francisco over five nights (Dec 27 – Jan 1, four
-travelers). It keeps the whole plan in one place — route, day-by-day itinerary,
+Phoenix to San Francisco over six nights (Dec 26 – Jan 1, seven travelers):
+San Diego, two nights in LA, Cambria, and two nights in San Francisco. It keeps the whole plan in one place — route, day-by-day itinerary,
 map, group, money, logistics and a photo gallery — instead of scattered across a
 group chat, plus a public "Moments" recap page to share the trip.
 

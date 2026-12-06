@@ -125,7 +125,7 @@ export function GroupManager({ seed }: { seed: Person[] }) {
             <dd className="text-lg font-semibold leading-none text-ink-900">
               {t.value}
             </dd>
-            <dt className="text-[10px] uppercase tracking-wide text-muted">
+            <dt className="text-xs text-muted">
               {t.label}
             </dt>
           </div>

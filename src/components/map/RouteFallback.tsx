@@ -37,7 +37,7 @@ export function RouteFallback() {
             <Card className="flex flex-col gap-1.5">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex flex-col">
-                  <span className="text-xs font-medium uppercase tracking-wide text-ember-600">
+                  <span className="text-xs font-medium text-ember-600">
                     Day {day.dayNumber} · {day.weekday}
                   </span>
                   <span className="text-base font-semibold text-ink-900">

@@ -47,7 +47,7 @@ export function Checklist({ seed }: { seed: ChecklistItem[] }) {
         return (
           <Card key={category} className="flex flex-col gap-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">
+              <h3 className="text-sm font-semibold text-muted">
                 {category}
               </h3>
               <span className="text-xs text-muted">

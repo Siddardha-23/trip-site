@@ -10,7 +10,7 @@ interface StatProps {
 export function Stat({ label, value, hint }: StatProps) {
   return (
     <div className="flex flex-col gap-0.5">
-      <dt className="text-xs uppercase tracking-wide text-muted">{label}</dt>
+      <dt className="text-xs text-muted">{label}</dt>
       <dd className="text-2xl font-semibold text-ink-900">{value}</dd>
       {hint ? <p className="text-xs text-muted">{hint}</p> : null}
     </div>

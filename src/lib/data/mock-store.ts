@@ -2,6 +2,7 @@
 // per entity plus a simple pub/sub so UI subscribe code has a working (no-op-ish)
 // path in mock mode. This is the backend when no Supabase env vars are set.
 import {
+  bookings as seedBookings,
   budgetItems as seedBudgetItems,
   checklistItems as seedChecklistItems,
   openDecisions as seedDecisions,
@@ -40,6 +41,7 @@ function buildStore(): Store {
   for (const rental of seedRentals) store.rentals.set(rental.id, rental);
   for (const item of seedChecklistItems) store.checklistItems.set(item.id, item);
   for (const photo of seedPhotos) store.photos.set(photo.id, photo);
+  for (const booking of seedBookings) store.bookings.set(booking.id, booking);
   // expenses, drivers, vaultDocuments start empty.
 
   return store;

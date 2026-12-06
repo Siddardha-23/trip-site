@@ -106,7 +106,7 @@ export function AddExpenseForm({ people, onAdd, onCancel }: AddExpenseFormProps)
       </div>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="text-xs uppercase tracking-wide text-muted">
+        <legend className="text-xs text-muted">
           Split between
         </legend>
         <div className="flex flex-wrap gap-2">

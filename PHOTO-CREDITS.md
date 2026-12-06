@@ -1,43 +1,30 @@
 # Photo credits
 
-All location imagery is freely licensed from [Wikimedia Commons](https://commons.wikimedia.org/)
-and served directly from `upload.wikimedia.org` (hotlinking permitted, CDN-backed).
-Each URL was verified to return HTTP 200 with an image content-type before use.
+All place imagery is freely licensed from [Wikimedia Commons](https://commons.wikimedia.org/)
+and served from `upload.wikimedia.org` as 1280px thumbnails (the dunes and La Jolla
+files are served at original size). Every URL was checked for HTTP 200 with an image
+content type on Dec 5 2026.
 
-Attribution follows each file's license. `CC BY` / `CC BY-SA` require crediting the
-author; `CC0` is public-domain and needs no attribution (credited here anyway).
-Locations without a reliably-verifiable Commons image keep the themed gradient
-fallback (Balboa Park, Carmel-by-the-Sea).
+`CC BY` / `CC BY-SA` require crediting the author; public domain and `CC0` don't, but
+are credited anyway. The same credit string is stored in each `Photo.source` and
+`Day.heroImage.source` in `src/lib/seed/trip-seed.ts`.
 
-Images are requested at a 1280px-wide thumbnail to keep payloads small.
+| Day | Where | Use | Author | License | Commons file page |
+|---|---|---|---|---|---|
+| 1 | Imperial Sand Dunes | photo | mypubliclands (BLM) | Public domain | https://commons.wikimedia.org/wiki/File:Imperial_Sand_Dunes_in_California_(30525834501).jpg |
+| 1 | Sunset Cliffs | photo + **day hero** | Tuxyso | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Sunset_Cliffs_San_Diego_2013.jpg |
+| 2 | La Jolla Cove | photo | Kosigrim | Public domain | https://commons.wikimedia.org/wiki/File:La_Jolla_Cove.jpg |
+| 2 | Griffith Observatory | photo + **day hero** | Jeremye77 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Griffith_Observatory_-_Dusk.jpg |
+| 3 | Hogwarts, Universal Studios Hollywood | photo + **day hero** | Breakfast221 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hogwarts_-_Wizarding_World_of_Harry_Potter_-_Hollywood.jpg |
+| 3 | Universal globe | photo | Benoît Prieur | CC0 | https://commons.wikimedia.org/wiki/File:Universal_Studios_Hollywood_globe_July_2022.jpg |
+| 4 | Santa Monica Pier | photo | Boqiang Liao | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Santa_Monica_pier,_dusk.jpg |
+| 4 | Getty Center | photo | Ken Lund | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:View_of_Los_Angeles,_Getty_Center,_Los_Angeles,_California_(3125794604).jpg |
+| 4 | Stearns Wharf, Santa Barbara | photo | Dori | CC BY-SA 3.0 US | https://commons.wikimedia.org/wiki/File:Stearns_Wharf,_Santa_Barbara,_California_4882.jpg |
+| 4 | Moonstone Beach, Cambria | photo + **day hero** | Jar965 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Moonstone_Beach_Side_View.jpg |
+| 5 | Elephant seals, Piedras Blancas | photo | Paxson Woelber | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Elephant_Seals_at_Piedras_Blancas,_California.jpg |
+| 5 | Bixby Creek Bridge | photo + **day hero** | Diliff | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Bixby_Creek_Bridge,_California,_USA_-_May_2013.jpg |
+| 5 | Sutro Baths, Lands End | photo | Cullen328 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Sutro_Baths_ruins.jpg |
+| 6 | Golden Gate from Battery Spencer | photo + **day hero** | Wattewyl | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_from_Battery_Spencer.jpg |
+| 6 | Palace of Fine Arts | photo | King of Hearts | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Palace_of_Fine_Arts_San_Francisco_January_2014_003.jpg |
 
-| Day | Where | Photo | Author | License | Commons file page |
-| --- | ----- | ----- | ------ | ------- | ----------------- |
-| 1 | Sedona (photo strip) | Cathedral Rock at sunset | Terrydarc | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Cathedral_Rock_-_Sedona_AZ-1.jpg |
-| 1 | Oak Creek Vista (photo strip) | Oak Creek Canyon from the vista | Eric Polk | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Coconino_County_-_Oak_Creek_Canyon.jpg |
-| 1 | Williams (photo strip) | Route 66 main street | Steven C. Price | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Williams-Streetscape.jpg |
-| 1 | Grand Canyon / Mather Point (photo strip) | Canyon from Mather Point | Tuxyso | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Grand_Canyon_Mather_Point_2013.jpg |
-| 1 | Grand Canyon South Rim (**day hero**) | South Rim at sunset | Mgimelfarb | CC0 | https://commons.wikimedia.org/wiki/File:Grand_Canyon_South_Rim_at_Sunset.jpg |
-| 2 | Gaslamp Quarter (photo strip) | Gaslamp Quarter, San Diego | Dietmar Rabich | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:San_Diego_(California,_USA),_Gaslamp_Quarter_--_2012_--_5411.jpg |
-| 2 | Sunset Cliffs / San Diego (photo strip + **day hero**) | Sunset Cliffs Natural Park | Tuxyso | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Sunset_Cliffs_San_Diego_2013.jpg |
-| 3 | Griffith Observatory (photo strip + **day hero**) | Griffith Observatory at dusk | Jeremye77 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Griffith_Observatory_-_Dusk.jpg |
-| 3 | Santa Monica Pier (photo strip) | Santa Monica Pier at dusk | Boqiang Liao | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Santa_Monica_pier,_dusk.jpg |
-| 3 | Venice Beach (photo strip) | Venice Beach boardwalk | Steven Lek | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Venice_Beach_Boardwalk_Los_Angeles_2019.jpg |
-| 3 | Getty Center (photo strip) | Los Angeles from the Getty Center | Ken Lund | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:View_of_Los_Angeles,_Getty_Center,_Los_Angeles,_California_(3125794604).jpg |
-| 4 | Cannery Row (photo strip + **day hero**) | Cannery Row waterfront, Monterey | Lance Vanlewen | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cannery_Row,_Monterey,_California.jpg |
-| 5 | Bixby Creek Bridge (photo strip) | Bixby Creek Bridge, Big Sur | King of Hearts | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Bixby_Creek_Bridge_May_2011_001.jpg |
-| 5 | McWay Falls (photo strip) | McWay Falls, Julia Pfeiffer Burns SP | King of Hearts | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:McWay_Falls_Big_Sur_May_2011_001.jpg |
-| 5 | Golden Gate Bridge (photo strip + **day hero**) | Golden Gate from Marshall's Beach | Frank Schulenburg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Marshall%E2%80%99s_Beach,_March_2018.jpg |
-| 6 | Golden Gate Bridge (photo strip) | Golden Gate from Battery Spencer | Wattewyl | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_from_Battery_Spencer.jpg |
-| 6 | Lands End / Sutro Baths (photo strip) | Sutro Baths ruins | Cullen328 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Sutro_Baths_ruins.jpg |
-| 6 | Palace of Fine Arts (photo strip) | Palace of Fine Arts | King of Hearts | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Palace_of_Fine_Arts_San_Francisco_January_2014_003.jpg |
-| 6 | Alamo Square (photo strip) | Painted Ladies and skyline | Dietmar Rabich | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Painted_Ladies_--_2022_--_3055.jpg |
-| 6 | Chinatown (photo strip) | Dragon Gate, Chinatown | BrokenSphere | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Dragon_Gate,_Chinatown,_SF_3_(cropped).JPG |
-| 6 | Twin Peaks / SF skyline (photo strip + **day hero**) | SF skyline from Twin Peaks | Tony Webster | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:San_Francisco_Skyline_%E2%80%94_Twin_Peaks_(6959153448).jpg |
-
-## Gradient fallbacks (no verified Commons image)
-
-- **Balboa Park, San Diego** (`photo-balboa`)
-- **Carmel-by-the-Sea** (`photo-carmel`) — only a vintage 1920s public-domain
-  photo was available, which did not match the "Pacific sunset" caption, so the
-  themed gradient is kept.
+Day 7 (checkout) has no hero image and uses the theme gradient.

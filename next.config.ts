@@ -11,7 +11,23 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async headers() {
+    return [
+      {
+        // The service worker must never be HTTP-cached, or updates stall.
+        source: "/sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+        ],
+      },
+    ];
+  },
   images: {
+    // Photos are already sized Wikimedia thumbnails or client-compressed
+    // uploads. Loading them directly avoids Wikimedia rate-limiting the
+    // server-side optimizer (HTTP 429) and keeps us inside the free tier.
+    unoptimized: true,
     // Allow images served from Supabase Storage. The project ref is not known at
     // build time, so this stays intentionally permissive (any *.supabase.co host).
     // Tighten to the exact project host once the Supabase project is created.

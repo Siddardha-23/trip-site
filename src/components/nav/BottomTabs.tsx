@@ -48,9 +48,9 @@ export function BottomTabs() {
             onClick={() => setMoreOpen(false)}
             className="absolute inset-0 bg-ink-900/40 backdrop-blur-sm"
           />
-          <div className="animate-sheet-up absolute inset-x-0 bottom-0 rounded-t-3xl border-t border-[color:var(--border)] bg-surface px-4 pb-8 pt-3 shadow-2xl">
+          <div className="animate-sheet-up absolute inset-x-0 bottom-0 rounded-t-3xl border-t border-[color:var(--border)] bg-surface px-4 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] pt-3 shadow-2xl overscroll-contain">
             <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-sand-200" aria-hidden />
-            <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wide text-muted">
+            <p className="px-2 pb-2 text-sm font-bold text-muted">
               More
             </p>
             <ul className="grid grid-cols-2 gap-2">
@@ -91,7 +91,7 @@ export function BottomTabs() {
                 <Link
                   href={segment.href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex flex-col items-center gap-0.5 py-2.5 text-[10px] font-medium transition-colors ${
+                  className={`flex flex-col items-center gap-0.5 min-h-14 justify-center py-2 text-xs font-bold transition-colors ${
                     active ? "text-ember-600" : "text-muted"
                   }`}
                 >
@@ -107,7 +107,7 @@ export function BottomTabs() {
               onClick={() => setMoreOpen((v) => !v)}
               aria-expanded={moreOpen}
               aria-haspopup="dialog"
-              className={`flex w-full flex-col items-center gap-0.5 py-2.5 text-[10px] font-medium transition-colors ${
+              className={`flex w-full flex-col items-center gap-0.5 min-h-14 justify-center py-2 text-xs font-bold transition-colors ${
                 moreActive || moreOpen ? "text-ember-600" : "text-muted"
               }`}
             >

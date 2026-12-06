@@ -13,6 +13,8 @@ export interface LivePosition extends LatLng {
   id: string;
   /** Epoch ms of the last update, used to drop stale peers. */
   at: number;
+  /** Who this is, picked by the person before sharing. */
+  name?: string;
 }
 
 const CHANNEL = "trip:live-location";
@@ -25,6 +27,7 @@ const CHANNEL = "trip:live-location";
 export function joinLiveLocation(
   selfId: string,
   onPeer: (pos: LivePosition) => void,
+  name?: string,
 ): { publish: (pos: LatLng) => void; leave: () => void } | null {
   if (!supabaseAvailable) return null;
   const client = createClient();
@@ -46,7 +49,7 @@ export function joinLiveLocation(
       void channel.send({
         type: "broadcast",
         event: "position",
-        payload: { id: selfId, at: Date.now(), ...pos } satisfies LivePosition,
+        payload: { id: selfId, at: Date.now(), name, ...pos } satisfies LivePosition,
       });
     },
     leave() {

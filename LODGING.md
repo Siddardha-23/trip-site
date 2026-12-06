@@ -1,48 +1,26 @@
-# Lodging & return-travel notes
+# Lodging
 
-Nothing is booked. Prices below are **indicative** — pulled from current/off-peak
-listings, **not quotes for Dec 2026**. Always verify your exact dates before booking,
-especially San Francisco over New Year's Eve.
+Nothing is booked. Rooms every night: **2 rooms, 2 queen beds each** (7 people, split 4 + 3).
+Don't put confirmation numbers or door codes in the site's data — the tables are public-read.
+Record *where* a confirmation lives instead (e.g. "Harika's email").
 
-**Rooms:** 7 people → book **2 rooms, each with 2 queen beds** (sleeps up to 8;
-split 4 + 3). The per-room ranges below are for one 2-queen room, so budget for
-two of them per night.
+| Night | Date | Area | Book by | Notes |
+|---|---|---|---|---|
+| 1 | Sat Dec 26 | San Diego (Point Loma / Old Town side) | Mon Dec 7 | Budget motel, free parking. Close to Cabrillo and Sunset Cliffs. |
+| 2–3 | Sun Dec 27 – Mon Dec 28 | Studio City / Universal City, ideally within a 10-min walk of a Metro B Line station | Mon Dec 7 | Same hotel both nights. Near the B Line means Metro to Universal; otherwise drive and pay ~$40. |
+| 4 | Tue Dec 29 | Cambria / San Simeon, Moonstone Beach strip | Mon Dec 7 | Cheaper fallback: Pismo Beach or SLO (adds about an hour on Dec 30). |
+| 5–6 | Wed Dec 30 – Thu Dec 31 (NYE) | San Francisco: Embarcadero, Financial District, North Beach or Union Square | **Today, Sat Dec 5** | Walk to the Embarcadero or on a direct Muni line. Confirm garage height clearance for a 7-seater. |
 
-## San Diego — 2 nights (Dec 27, Dec 28)
-Area: **Point Loma / Ocean Beach** — close to Sunset Cliffs, Cabrillo and the
-beaches, cheaper and easier to park than downtown.
-- Best Western Yacht Harbor Hotel — indicative ~$131/room
-- Best Western Plus Island Palms Hotel & Marina
-- Sea Harbor Hotel — indicative ~$154/room
-- Samesun Ocean Beach (hostel, cheapest but dorm-style ~$68) — budget fallback
-- Indicative range: **~$105–155/room/night**
+## San Francisco, NYE
 
-## Los Angeles — 1 night (Dec 29)
-Area: **Los Feliz / Hollywood** — near Griffith Observatory.
-- The Hollywood Franklin Hotel — indicative ~$153/room
-- Hollywood Hotel
-- La Mirage Inn – Hollywood (cheaper)
-- Cara Hotel (Los Feliz, nicer/pricier)
-- Indicative range: **~$120–155/room/night**
+- One survey found SF hotels raise NYE rates about **125%** on average, with only about **20%** showing vacancies (undated; rough indicator). Normal SF average is about **$165/night**.
+- If the hotel has no garage: book **Sutter-Stockton "24-hour hotel parking"** online, **$46 per 24 h** with in-and-out. Drive-up doesn't get that rate. **Clearance 6'5"** — check the van's height.
+- Car is parked from Dec 30 evening (or Dec 31 noon) until Jan 1. Leave nothing inside.
 
-## San Francisco — 2 nights (Dec 30, Dec 31 / NYE)
-Area: **Embarcadero / Downtown** — walkable to the NYE fireworks and Muni/BART.
-- Club Quarters Hotel Embarcadero — indicative ~$109/room base, well rated
-- Harbor Court Hotel (boutique, waterfront)
-- Hyatt Regency San Francisco (pricier, right at Embarcadero)
-- Indicative base: **~$90–130/room/night** — **but Dec 31 (NYE) runs well above
-  base; book San Francisco first and early.**
+Sources: [PR Newswire](https://www.prnewswire.com/news-releases/hotels-in-san-francisco-rise-strongly-for-new-years-eve-survey-shows-185046121.html) · [Engine](https://engine.com/data/hotel-prices/san-francisco-ca) · [SFMTA Sutter-Stockton](https://www.sfmta.com/getting-around/parking/parking-garages/sutter-stockton-garages)
 
-## Return travel — Jan 1 (Fri)
-- Everyone **flies home from SFO**. Home cities differ, so **book flights
-  individually.**
-- Jan 1 is a short morning: one last free viewpoint if time, then **return the
-  rental car and get to SFO**. Build in a buffer for the drop-off plus airport.
-- The one-way rental is picked up in **Phoenix** and dropped in **San Francisco**;
-  one-way drop fees are not priced — confirm with the rental company.
+## Getting home
 
-## Booking order (suggested)
-1. **San Francisco (NYE)** — scarcest and priciest; lock first.
-2. Return flights from SFO.
-3. San Diego (2 nights) and LA (1 night).
-4. One-way rental (Phoenix → SF), confirming the drop fee.
+- Fri Jan 1: return the van at the **SFO Rental Car Center** (780 N McDonnell Rd), AirTrain **Blue Line** to the terminal.
+- Be at the Rental Car Center **2.5–3 hr before a domestic flight**, about **4 hr before international**.
+- Flights are booked individually. Pick departures no earlier than midday after NYE.

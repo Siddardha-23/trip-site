@@ -1,30 +1,31 @@
+import Image from "next/image";
+import { resolvePhotoUrl } from "@/lib/images/storage";
 import type { Trip } from "@/lib/types";
 
-/** Warm full-bleed hero that opens the public recap. */
+/** Opens the public recap: the trip's last big view, its name, and the plain numbers. */
 export function MomentsHero({ trip }: { trip: Trip }) {
+  const nyeDay = [...trip.days].reverse().find((d) => d.heroImage);
+  const photo = resolvePhotoUrl(nyeDay?.heroImage?.url ?? null);
+  const miles = trip.days.reduce((sum, d) => sum + d.legs.reduce((s, l) => s + l.miles, 0), 0);
+  const cities = Array.from(new Set(trip.days.map((d) => d.overnight).filter(Boolean)));
+
   return (
-    <header className="bg-celebrate relative overflow-hidden px-6 py-20 text-center text-white sm:py-28">
-      {/* Pure-CSS warmth — soft glows evoke sunset light, no remote assets. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-glow-300/40 blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-24 -right-16 h-64 w-64 rounded-full bg-rose-400/40 blur-3xl"
-      />
-      <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-4">
-        <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-medium uppercase tracking-wide">
-          A shared road trip
-        </span>
-        <h1 className="text-4xl font-semibold tracking-tight drop-shadow-sm sm:text-5xl">
-          {trip.title}
-        </h1>
-        <p className="text-lg text-white/90">{trip.subtitle}</p>
-        <p className="max-w-xl text-sm text-white/85">
-          Seven friends, one road, and five nights from the Arizona desert
-          down to San Diego, up the Pacific Coast Highway through LA, and on to
-          San Francisco for New Year&apos;s Eve.
+    <header className="relative isolate overflow-hidden bg-ink-900 text-white">
+      {photo ? (
+        <>
+          <Image src={photo} alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(16,24,28,0.9)_0%,rgba(16,24,28,0.5)_60%,rgba(16,24,28,0.2)_100%)]"
+          />
+        </>
+      ) : null}
+      <div className="mx-auto flex min-h-[70svh] max-w-3xl flex-col justify-end gap-3 px-6 pb-12 pt-24">
+        <h1 className="text-4xl font-extrabold leading-tight sm:text-6xl">{trip.title}</h1>
+        <p className="text-lg font-bold text-white/90">{trip.subtitle}</p>
+        <p className="max-w-xl text-base text-white/85">
+          About {miles.toLocaleString("en-US")} miles of road, {trip.nights} nights in {cities.join(", ")}, and
+          midnight on the Embarcadero.
         </p>
       </div>
     </header>

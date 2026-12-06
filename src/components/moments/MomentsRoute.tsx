@@ -13,7 +13,7 @@ const PIN_ICON =
 export function MomentsRoute({ trip }: { trip: Trip }) {
   return (
     <section className="mx-auto w-full max-w-3xl px-6 py-10">
-      <h2 className="mb-4 text-center text-sm font-semibold uppercase tracking-wide text-muted">
+      <h2 className="mb-4 text-center text-sm font-semibold text-muted">
         The route
       </h2>
       <ol className="flex flex-wrap items-center justify-center gap-x-2 gap-y-3 text-sm">

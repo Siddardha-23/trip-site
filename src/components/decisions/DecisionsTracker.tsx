@@ -68,7 +68,7 @@ export function DecisionsTracker({ seed }: { seed: OpenDecision[] }) {
 
             {decision.resolved || canEdit ? (
               <div className="flex flex-col gap-1">
-                <span className="text-xs uppercase tracking-wide text-muted">
+                <span className="text-xs text-muted">
                   Resolution
                 </span>
                 <EditableField

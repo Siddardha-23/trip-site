@@ -1,27 +1,23 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { DayHero } from "@/components/itinerary/DayHero";
-import { SnakeTimeline } from "@/components/itinerary/SnakeTimeline";
+import { StopCard } from "@/components/itinerary/StopCard";
+import { PlanB } from "@/components/itinerary/PlanB";
+import { DayExtras } from "@/components/itinerary/DayExtras";
 import { DayPhotoStrip } from "@/components/itinerary/DayPhotoStrip";
 import { DayInfoCards } from "@/components/itinerary/DayInfoCards";
-import { DayExperiences } from "@/components/itinerary/DayExperiences";
 import { CollapsibleSection } from "@/components/itinerary/CollapsibleSection";
 import { StopsLibrary } from "@/components/places/StopsLibrary";
-import { Scene3D } from "@/components/three/Scene3D";
-import { dayThemeVars, getDayTheme } from "@/lib/theme/day-themes";
-import { trip, photos } from "@/lib/seed/trip-seed";
+import { TransitCard } from "@/components/transit/TransitCard";
+import { guidesByIds } from "@/lib/trip/lookup";
+import { people, photos, trip } from "@/lib/seed/trip-seed";
 
 export function generateStaticParams() {
   return trip.days.map((day) => ({ day: String(day.dayNumber) }));
 }
 
-export default function DayPage({
-  params,
-}: {
-  params: Promise<{ day: string }>;
-}) {
+export default function DayPage({ params }: { params: Promise<{ day: string }> }) {
   return (
     <Suspense>
       <DayContent params={params} />
@@ -31,75 +27,92 @@ export default function DayPage({
 
 async function DayContent({ params }: { params: Promise<{ day: string }> }) {
   const { day: dayParam } = await params;
-  const day = trip.days.find((d) => String(d.dayNumber) === dayParam);
-  if (!day) notFound();
+  const index = trip.days.findIndex((d) => String(d.dayNumber) === dayParam);
+  if (index < 0) notFound();
+  const day = trip.days[index];
+  const prev = trip.days[index - 1];
+  const next = trip.days[index + 1];
 
   const dayPhotos = photos.filter((photo) => photo.dayId === day.id);
+  const guides = guidesByIds(day.transitGuideIds);
+  const drivers = (day.driverIds ?? [])
+    .map((id) => people.find((p) => p.id === id)?.name)
+    .filter(Boolean);
 
-  // Set the theme vars once on the wrapper so the hero, timeline drive bands,
-  // info cards and photo fallbacks all read this day's --day-* palette.
   return (
-    <div style={dayThemeVars(day.theme?.key)} className="flex flex-col gap-8">
-      <Link
-        href="/itinerary"
-        className="text-sm text-muted hover:text-[color:var(--day-accent)]"
-      >
-        ← All days
-      </Link>
+    <div className="flex flex-col gap-6">
+      <nav className="flex items-center justify-between text-sm font-bold">
+        {prev ? (
+          <Link href={`/itinerary/${prev.dayNumber}`} className="inline-flex min-h-11 items-center text-muted hover:text-ink-900">
+            ← Day {prev.dayNumber}
+          </Link>
+        ) : (
+          <Link href="/itinerary" className="inline-flex min-h-11 items-center text-muted hover:text-ink-900">
+            ← All days
+          </Link>
+        )}
+        {next ? (
+          <Link href={`/itinerary/${next.dayNumber}`} className="inline-flex min-h-11 items-center text-muted hover:text-ink-900">
+            Day {next.dayNumber} →
+          </Link>
+        ) : null}
+      </nav>
 
       <DayHero day={day} />
 
-      {/* Per-day 3D terrain in this day's theme accent. Decorative; the page is
-          fully usable without it (static gradient fallback). */}
-      <Scene3D
-        type="terrain"
-        color={getDayTheme(day.theme?.key).accent}
-        className="h-36 sm:h-44"
-      />
+      <ul className="flex flex-wrap gap-2 text-sm font-bold">
+        {drivers.length > 0 ? (
+          <li className="rounded-md bg-surface px-3 py-1.5 text-ink-800 ring-1 ring-sand-200">
+            Driving: {drivers.join(" → ")}
+          </li>
+        ) : null}
+        {day.lodging ? (
+          <li className="rounded-md bg-surface px-3 py-1.5 text-ink-800 ring-1 ring-sand-200">
+            Tonight: {day.lodging.name ?? day.lodging.area}
+          </li>
+        ) : null}
+      </ul>
 
-      <section>
-        <SectionHeader
-          title="Follow the day"
-          subtitle="Tap a node to jump to that stop. Icons and chips up front; the full detail is behind each card's expander."
-        />
-        <SnakeTimeline day={day} />
+      {day.planB ? <PlanB planB={day.planB} dayId={day.id} /> : null}
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-lg font-extrabold text-ink-900">The day</h2>
+        <ol className="flex flex-col gap-3">
+          {day.stops.map((stop, i) => (
+            <li key={stop.id}>
+              <StopCard stop={stop} previous={day.stops[i - 1]} />
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {dayPhotos.length > 0 ? (
-        <section>
-          <SectionHeader
-            title="Photo strip"
-            subtitle="Themed placeholders until the group's own shots are uploaded."
-          />
-          <DayPhotoStrip photos={dayPhotos} />
+      {guides.length > 0 ? (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-lg font-extrabold text-ink-900">Getting around today</h2>
+          {guides.map((guide) => (
+            <TransitCard key={guide.id} guide={guide} />
+          ))}
         </section>
       ) : null}
 
+      <DayExtras day={day} />
+
       {day.notes.length > 0 ? (
-        <CollapsibleSection
-          title="Good to know"
-          subtitle="Lodging, fees and winter safety"
-        >
+        <CollapsibleSection title="Good to know" subtitle="Fees, closures and safety for today">
           <DayInfoCards day={day} />
         </CollapsibleSection>
       ) : null}
 
-      <section>
-        <SectionHeader
-          title="Stops"
-          subtitle="The places and activities for this day. Unlock editing to add your own."
-        />
-        <StopsLibrary seedDay={day} />
-      </section>
-
-      {day.experiences ? (
-        <CollapsibleSection
-          title="Make it memorable"
-          subtitle="Scenic viewpoints, local gems and food culture — suggestions, not fixed plans"
-        >
-          <DayExperiences data={day.experiences} />
-        </CollapsibleSection>
+      {dayPhotos.length > 0 ? (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-lg font-extrabold text-ink-900">Photos</h2>
+          <DayPhotoStrip photos={dayPhotos} />
+        </section>
       ) : null}
+
+      <CollapsibleSection title="Edit stops" subtitle="Editors can add or change stops">
+        <StopsLibrary seedDay={day} />
+      </CollapsibleSection>
     </div>
   );
 }

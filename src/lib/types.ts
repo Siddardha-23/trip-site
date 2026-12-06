@@ -28,6 +28,8 @@ export interface Trip {
 export interface ExperienceItem {
   title: string;
   detail: string;
+  /** Links the item to a Place so it gets Directions buttons. */
+  placeId?: string;
   /** Real source URL backing any asserted fact (NPS / official tourism / Wikipedia). */
   source?: string;
 }
@@ -90,6 +92,16 @@ export interface Day {
   experiences?: DayExperiences;
   /** Per-day visual/emotional theme for the UI; optional/additive. */
   theme?: DayTheme;
+  /** Sunset, 24h local Pacific time "HH:MM" — drives the sunset countdown. */
+  sunset?: string;
+  /** Person ids driving today, in leg order. */
+  driverIds?: string[];
+  /** Tonight's lodging (area until booked). Never store door codes here — tables are publicly readable. */
+  lodging?: DayLodging;
+  /** Transit how-to cards that apply to this day. */
+  transitGuideIds?: string[];
+  /** Fallback plan when the main plan is blocked (e.g. Highway 1 closed). */
+  planB?: { title: string; trigger: string; steps: string[] };
   /**
    * Optional hero image for the day. An absolute http(s) URL (freely-licensed
    * Wikimedia Commons imagery) rendered behind the themed gradient scrim; the
@@ -97,6 +109,17 @@ export interface Day {
    * unset, the hero falls back to the pure theme gradient.
    */
   heroImage?: DayHeroImage;
+}
+
+/** Where the group sleeps tonight. */
+export interface DayLodging {
+  area: string;
+  /** Hotel name once booked. */
+  name?: string;
+  address?: string;
+  /** e.g. "4:00pm". */
+  checkIn?: string;
+  notes?: string;
 }
 
 /** A licensed hero image wired to a Day. */
@@ -139,8 +162,25 @@ export interface Stop {
   kind: StopKind;
   /** Approximate time or window, e.g. "7:45-9:15am" or "Around midday". */
   time?: string;
+  /** Machine start time, 24h local Pacific "HH:MM" — used by the Today view. */
+  at?: string;
+  /** Rough minutes spent here. */
+  durationMin?: number;
   description?: string;
+  /** Short price chip, e.g. "$20/car" or "Free". */
+  cost?: string;
+  /** How to get here from the previous stop; defaults to the place's mode. */
+  mode?: TravelMode;
+  /** A transit how-to card for getting here. */
+  transitGuideId?: string;
+  /** True when a time/price/closure is not yet confirmed for these dates. */
+  verify?: boolean;
+  /** Source URL backing any price/hour/closure. */
+  source?: string;
 }
+
+/** How to travel to a place. Maps onto Google/Apple Maps travel modes. */
+export type TravelMode = "driving" | "walking" | "transit";
 
 /** A geocoded place of interest. */
 export interface Place {
@@ -152,6 +192,75 @@ export interface Place {
   lng: number | null;
   category: string;
   description?: string;
+  /** Street address or precise landmark name — used for map deep links. */
+  address?: string;
+  /** Default way to get here. */
+  mode?: TravelMode;
+  /** Google Maps place id, when known. */
+  googlePlaceId?: string;
+}
+
+/** A California spot used in an Indian film. */
+export interface FilmySpot {
+  id: string;
+  film: string;
+  language: string;
+  year: number;
+  /** What was shot here: song name or scene. */
+  shot: string;
+  placeId: string;
+  dayId?: string;
+  confidence: "verified" | "likely";
+  /** Only reached on the day's Plan B route. */
+  planBOnly?: boolean;
+  /** One-line tip to recreate the frame. */
+  recreate?: string;
+  source: string;
+}
+
+/** A first-timer "how to ride it" card for a transit hop. */
+export interface TransitGuide {
+  id: string;
+  title: string;
+  city: string;
+  /** When to use it, one line. */
+  when: string;
+  /** Fare chip, e.g. "$2.85 · 120 min transfers". */
+  fare: string;
+  /** Payment chip, e.g. "Tap your own card or phone". */
+  payWith: string;
+  steps: string[];
+  gotchas?: string[];
+  fromPlaceId?: string;
+  toPlaceId?: string;
+  mode: TravelMode;
+  verify?: boolean;
+  sources: string[];
+}
+
+export type BookingStatus = "todo" | "booked" | "skipped";
+
+/**
+ * Something the group must book. Tables are publicly readable, so this holds
+ * WHERE the confirmation lives (e.g. "Harika's email"), never the code itself.
+ */
+export interface Booking {
+  id: string;
+  title: string;
+  category: "hotel" | "tickets" | "rental" | "tour" | "parking" | "food" | "other";
+  /** ISO date to book by. */
+  bookBy: ISODate;
+  status: BookingStatus;
+  optional: boolean;
+  dayId?: string;
+  /** Rough cost chip, e.g. "$100–155 pp". */
+  cost?: string;
+  link?: string;
+  ownerId?: string;
+  /** Where the confirmation is kept. Never the code itself. */
+  confirmationAt?: string;
+  notes?: string;
+  source?: string;
 }
 
 export type RsvpStatus = "yes" | "no" | "maybe" | "pending";

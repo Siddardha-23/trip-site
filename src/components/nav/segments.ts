@@ -11,12 +11,12 @@ export interface Segment {
 export const SEGMENTS: Segment[] = [
   {
     href: "/",
-    label: "Dashboard",
-    icon: "M3 12 12 4l9 8M5 10v10h5v-6h4v6h5V10",
+    label: "Today",
+    icon: "M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M3 12h2M19 12h2M5.6 18.4 7 17M17 7l1.4-1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
   },
   {
     href: "/itinerary",
-    label: "Itinerary",
+    label: "Plan",
     icon: "M8 3v4M16 3v4M4 9h16M5 7h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z",
   },
   {
@@ -28,6 +28,16 @@ export const SEGMENTS: Segment[] = [
     href: "/money",
     label: "Money",
     icon: "M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6",
+  },
+  {
+    href: "/transit",
+    label: "Getting around",
+    icon: "M6 16V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v10M6 16h12M6 16l-2 4M18 16l2 4M6 11h12M9 13.5h.01M15 13.5h.01",
+  },
+  {
+    href: "/bookings",
+    label: "Bookings",
+    icon: "M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V7ZM14 5v12",
   },
   {
     href: "/group",
@@ -61,7 +71,7 @@ export const PRIMARY_COUNT = 4;
 /** First four segments: the bottom-bar primaries. */
 export const PRIMARY_SEGMENTS: Segment[] = SEGMENTS.slice(0, PRIMARY_COUNT);
 
-/** The rest: Group, Logistics, Gallery, Moments — shown under the More sheet. */
+/** The rest: Getting around, Bookings, Group, Logistics, Gallery, Moments — under More. */
 export const MORE_SEGMENTS: Segment[] = SEGMENTS.slice(PRIMARY_COUNT);
 
 /** Icon for the More tab (three dots). */

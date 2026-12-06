@@ -23,10 +23,13 @@ export function useEntityList<K extends EntityName>(
   const [loading, setLoading] = useState(true);
 
   const refresh = useCallback(() => {
-    void list(entity).then((next) => {
-      setItems(next);
-      setLoading(false);
-    });
+    void list(entity)
+      .then((next) => {
+        setItems(next);
+        setLoading(false);
+      })
+      // Backend unreachable or table not migrated yet: keep the seed on screen.
+      .catch(() => setLoading(false));
   }, [entity]);
 
   useEffect(() => {

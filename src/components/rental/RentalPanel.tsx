@@ -236,7 +236,7 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-xs uppercase tracking-wide text-muted">{label}</span>
+      <span className="text-xs text-muted">{label}</span>
       <div className="text-ink-900">{children}</div>
     </div>
   );

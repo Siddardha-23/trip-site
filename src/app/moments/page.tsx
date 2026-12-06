@@ -4,11 +4,10 @@ import { MomentsHero } from "@/components/moments/MomentsHero";
 import { MomentsRoute } from "@/components/moments/MomentsRoute";
 import { MomentsDays } from "@/components/moments/MomentsDays";
 import { MomentsGallery } from "@/components/moments/MomentsGallery";
-import { Scene3D } from "@/components/three/Scene3D";
 import { trip, photos } from "@/lib/seed/trip-seed";
 
 const DESCRIPTION =
-  "Seven friends, one road, and five nights from the Arizona desert down to San Diego, up the Pacific Coast Highway through LA, and on to San Francisco for New Year's Eve.";
+  "Seven friends, one van, six nights: Phoenix to San Diego, two nights in LA with a day at Universal, the Big Sur coast, and New Year's Eve in San Francisco.";
 
 // Open Graph + Twitter card so the shared link previews well on social apps.
 export const metadata: Metadata = {
@@ -36,9 +35,6 @@ export default function MomentsPage() {
   return (
     <main className="flex min-h-dvh flex-col bg-background">
       <MomentsHero trip={trip} />
-      <div className="mx-auto w-full max-w-3xl px-6 pt-8">
-        <Scene3D type="globe" color="#dd6b35" className="h-56 sm:h-64" />
-      </div>
       <MomentsRoute trip={trip} />
       <MomentsDays days={trip.days} />
       <MomentsGallery photos={photos} />
@@ -46,12 +42,12 @@ export default function MomentsPage() {
       <footer className="mx-auto w-full max-w-3xl px-6 pb-16 pt-6 text-center">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-xl bg-ember-500 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-ember-600"
+          className="inline-flex min-h-11 items-center rounded-lg bg-ember-500 px-5 text-sm font-bold text-white transition-colors hover:bg-ember-600"
         >
-          Open the full trip plan →
+          Open the trip plan
         </Link>
         <p className="mt-6 text-xs text-muted">
-          A planning draft. Nothing is booked yet.
+          {trip.bookingStatus}
         </p>
       </footer>
     </main>

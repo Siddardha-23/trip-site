@@ -14,6 +14,7 @@ import {
 } from "@/lib/maps/presence";
 import { supabaseAvailable } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
+import { people } from "@/lib/seed/trip-seed";
 
 /** A car-shaped marker icon drawn as an SVG data URL. */
 const CAR_ICON =
@@ -86,6 +87,8 @@ export function RouteMap() {
   );
   const [sharing, setSharing] = useState(false);
   const [locError, setLocError] = useState<string | null>(null);
+  const [myName, setMyName] = useState("");
+  const peerSeenRef = useRef<Map<string, number>>(new Map());
 
   // Mutable refs for imperative Maps objects / animation handles.
   const mapRef = useRef<google.maps.Map | null>(null);
@@ -251,6 +254,7 @@ export function RouteMap() {
   const upsertPeer = useCallback((pos: LivePosition) => {
     const map = mapRef.current;
     if (!map || typeof google === "undefined") return;
+    peerSeenRef.current.set(pos.id, pos.at);
     const existing = peerMarkersRef.current.get(pos.id);
     if (existing) {
       existing.setPosition(pos);
@@ -259,11 +263,14 @@ export function RouteMap() {
     const marker = new google.maps.Marker({
       position: pos,
       map,
-      title: "A traveler",
+      title: pos.name ?? "A traveler",
+      label: pos.name
+        ? { text: pos.name.slice(0, 1).toUpperCase(), color: "#ffffff", fontWeight: "700", fontSize: "11px" }
+        : undefined,
       icon: {
         path: google.maps.SymbolPath.CIRCLE,
-        scale: 7,
-        fillColor: "#2563eb",
+        scale: 10,
+        fillColor: "#1f5f8b",
         fillOpacity: 1,
         strokeColor: "#ffffff",
         strokeWeight: 2,
@@ -290,7 +297,7 @@ export function RouteMap() {
       setLocError("This device cannot share location.");
       return;
     }
-    const handle = joinLiveLocation(selfIdRef.current, upsertPeer);
+    const handle = joinLiveLocation(selfIdRef.current, upsertPeer, myName || undefined);
     if (!handle) {
       setLocError("Live location needs the shared backend to be configured.");
       return;
@@ -302,14 +309,36 @@ export function RouteMap() {
         handle.publish(pos);
         mapRef.current?.panTo(pos);
       },
-      () => {
-        setLocError("Location permission denied.");
-        stopSharing();
+      (err) => {
+        // Only a real "no" stops sharing. Timeouts and lost fixes are normal in
+        // the desert and Big Sur; keep the watch alive and say so.
+        if (err.code === err.PERMISSION_DENIED) {
+          setLocError("Location is blocked for this site. Allow it in your browser settings to share.");
+          stopSharing();
+        } else {
+          setLocError("No GPS fix right now. Still trying.");
+        }
       },
-      { enableHighAccuracy: true, maximumAge: 10_000 },
+      { enableHighAccuracy: true, maximumAge: 10_000, timeout: 20_000 },
     );
     setSharing(true);
-  }, [stopSharing, upsertPeer]);
+  }, [stopSharing, upsertPeer, myName]);
+
+  // Drop peers that haven't sent a position for 10 minutes.
+  useEffect(() => {
+    if (!sharing) return;
+    const id = window.setInterval(() => {
+      const cutoff = Date.now() - 10 * 60_000;
+      for (const [peerId, at] of peerSeenRef.current) {
+        if (at < cutoff) {
+          peerMarkersRef.current.get(peerId)?.setMap(null);
+          peerMarkersRef.current.delete(peerId);
+          peerSeenRef.current.delete(peerId);
+        }
+      }
+    }, 60_000);
+    return () => window.clearInterval(id);
+  }, [sharing]);
 
   // Tear down live-location on unmount.
   useEffect(() => () => stopSharing(), [stopSharing]);
@@ -342,7 +371,7 @@ export function RouteMap() {
         aria-label="Trip stops in order"
         className="lg:w-64 lg:shrink-0"
       >
-        <h3 className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted">
+        <h3 className="mb-2 text-xs font-semibold text-muted">
           The route · 7 stops
         </h3>
         <ol className="flex flex-col gap-1.5">
@@ -353,7 +382,7 @@ export function RouteMap() {
             >
               <span
                 aria-hidden
-                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-ember-400 to-ember-600 text-xs font-bold text-white"
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ember-500 text-xs font-bold text-white"
               >
                 {index + 1}
               </span>
@@ -368,6 +397,23 @@ export function RouteMap() {
 
       {supabaseAvailable ? (
         <div className="flex flex-wrap items-center gap-3">
+          {!sharing ? (
+            <label className="flex items-center gap-2 text-sm font-bold text-ink-800">
+              I am
+              <select
+                value={myName}
+                onChange={(e) => setMyName(e.target.value)}
+                className="min-h-11 rounded-lg border border-sand-300 bg-surface px-2 text-base"
+              >
+                <option value="">Pick your name</option>
+                {people.map((p) => (
+                  <option key={p.id} value={p.name}>
+                    {p.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
           <Button
             variant={sharing ? "outline" : "primary"}
             size="sm"
@@ -381,7 +427,7 @@ export function RouteMap() {
             </span>
           ) : (
             <span className="text-sm text-muted">
-              Opt in to show your position to the group.
+              Opt in to show your position to the group. Google Maps location sharing is the backup that keeps working in the background.
             </span>
           )}
           {locError ? (
