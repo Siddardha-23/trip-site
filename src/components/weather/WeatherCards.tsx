@@ -6,7 +6,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import type { WeatherCard } from "@/lib/types";
 
 /**
- * Weather / road-check reminder cards from the seed: the Day 1 I-8 desert-drive
+ * Weather / road-check reminder cards from the seed: the Day 1 desert-drive
  * check and the New Year's Eve note. These are informational reminders, not a
  * live forecast feed.
  */

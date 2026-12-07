@@ -30,6 +30,11 @@ export const SEGMENTS: Segment[] = [
     icon: "M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6",
   },
   {
+    href: "/places",
+    label: "Places",
+    icon: "M9 11l2 2 4-4M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z",
+  },
+  {
     href: "/transit",
     label: "Getting around",
     icon: "M6 16V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v10M6 16h12M6 16l-2 4M18 16l2 4M6 11h12M9 13.5h.01M15 13.5h.01",
@@ -71,7 +76,7 @@ export const PRIMARY_COUNT = 4;
 /** First four segments: the bottom-bar primaries. */
 export const PRIMARY_SEGMENTS: Segment[] = SEGMENTS.slice(0, PRIMARY_COUNT);
 
-/** The rest: Getting around, Bookings, Group, Logistics, Gallery, Moments — under More. */
+/** The rest: Places, Getting around, Bookings, Group, Logistics, Gallery, Moments — under More. */
 export const MORE_SEGMENTS: Segment[] = SEGMENTS.slice(PRIMARY_COUNT);
 
 /** Icon for the More tab (three dots). */

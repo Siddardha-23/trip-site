@@ -5,7 +5,7 @@
 //  * Stay in the US and as far from the Mexico border as the route allows
 //    (the map shows each stop's straight-line distance to the border).
 //  * Dunes: Osborne Overlook, ~20 mi north of the border, not the I-8 exit that
-//    sits under a mile from it. Route Phoenix -> Blythe -> CA-78, not I-8.
+//    sits under a mile from it. Route Phoenix -> I-10 -> CA-78, not I-8 (no stop in Blythe).
 //  * Few stops per day, with room to linger. Drive times are filled in by the build.
 //  * Times are California time (Arizona is 1 hour ahead of California in winter).
 //
@@ -25,53 +25,47 @@ export const draft = {
       n: 1, date: "2026-12-26", weekday: "Saturday",
       title: "Tempe → Osborne Overlook dunes → Borrego badlands & palm oasis → San Diego",
       summary:
-        "Out on I-10 (not I-8, which hugs the border), the dunes from Osborne Overlook around lunch, the badlands from the paved S22 road, then the Borrego Palm Canyon oasis walk in the late afternoon. After dark, across the mountains on CA-78 to La Jolla for dinner and the night, so Day 2 starts in San Diego.",
-      overnight: "La Jolla / Pacific Beach", lodging: "La Jolla / Pacific Beach", sunset: "16:47",
+        "Straight out on I-10 and CA-78 (not I-8, which hugs the border) on a tank filled the night before: the dunes from Osborne Overlook with a picnic lunch, the badlands from the paved S22 road, then the Borrego Palm Canyon oasis walk in the late afternoon. After dark, over the mountains to San Diego for dinner in Old Town and the night in Point Loma / Old Town, so Day 2 starts at Sunset Cliffs.",
+      overnight: "San Diego (Point Loma / Old Town)", lodging: "Point Loma / Old Town", sunset: "16:47",
       planB: {
         title: "Running late, or snow on the mountain road",
         trigger: "Off-road traffic arrives for New Year's from Dec 26, so the CA-78 corridor can be slow. After the oasis walk the drive over the mountains (about 2 hours) is in the dark; check Caltrans QuickMap before you leave Borrego Springs.",
         steps: [
           "Behind schedule: shorten the badlands stop to the paved overlook (no walk) so the oasis walk still starts by 3:00.",
           "Snow or ice on CA-78/CA-79: go Borrego Springs → Ramona → I-15 south instead.",
-          "Still too late or tired: sleep in Borrego Springs and shift everything a day; Day 2 then starts with a longer drive.",
+          "Still too late or tired: sleep in Borrego Springs; Day 2 then starts with the 2-hour drive to San Diego and skips Sunset Cliffs.",
         ],
       },
       stops: [
         stop({
           id: "d1-home", placeId: "home", name: "Leave home (Tempe)", place: "Home · Tempe, AZ", city: "Tempe, AZ",
           lat: 33.4096, lng: -111.9194, time: "7:00am AZ (6:00am CA)", kind: "departure",
-          description: "Arizona is one hour ahead of California. Fuel up the night before; drivers swap at Blythe.",
-        }),
-        stop({
-          id: "d1-blythe", placeId: "blythe", name: "Fuel + quick breakfast in Blythe", place: "Blythe", city: "Blythe, CA",
-          lat: 33.6135, lng: -114.5938, time: "~9:00–9:30am", kind: "meal",
-          description: "First California town on I-10. Last easy fuel and food before the dunes. Fill the tank here: the next 75 miles have little. Keep it to 30 minutes; the day is long.",
-          verify: true,
+          description: "Arizona is one hour ahead of California. Fill the tank the night before: no stop in Blythe, straight on I-10 and CA-78 to Osborne Overlook (about 4 hours). Eat breakfast before leaving and bring snacks and the picnic lunch. Drivers swap at the overlook; use a highway rest area only if someone needs one.",
         }),
         stop({
           id: "d1-osborne", placeId: "osborne", name: "Imperial Sand Dunes from Osborne Overlook", place: "Osborne Overlook", city: "Imperial County, CA",
-          lat: 32.9831, lng: -115.1330, time: "~11:00am–12:15pm", kind: "sightseeing", cost: "Free to look; check BLM for any day-use fee", verify: true,
+          lat: 32.9831, lng: -115.1330, time: "~10:30am–12:00pm", kind: "sightseeing", cost: "Free to look; check BLM for any day-use fee", verify: true,
           description:
-            "The best place to see the dunes: a raised lookout over a huge sea of sand, with signs and picnic spots. About 20 miles north of the border, unlike the I-8 exit. Stay on the marked paths and walk onto the sand away from the buggy trails. Eat the picnic lunch here; you need to leave by 12:15 to keep the rest of the day.",
+            "The best place to see the dunes: a raised lookout over a huge sea of sand, with signs and picnic spots. About 20 miles north of the border, unlike the I-8 exit. Stay on the marked paths and walk onto the sand away from the buggy trails. Eat the picnic lunch here; leave by 12:00 to keep the rest of the day (about 1½ hours on to the badlands).",
           source: "https://www.blm.gov/visit/imperial-sand-dunes/rules-and-regulations",
         }),
         stop({
           id: "d1-badlands", placeId: "badlands", name: "Borrego Badlands: paved overlook + a short walk", place: "Thimble Trail trailhead, S22", city: "Borrego Springs, CA",
-          lat: 33.3026, lng: -116.1981, time: "~1:45–2:30pm", kind: "sightseeing", cost: "Free", verify: true,
+          lat: 33.3026, lng: -116.1981, time: "~1:30–2:15pm", kind: "sightseeing", cost: "Free", verify: true,
           description:
             "Instead of the 4-mile sandy road to Font's Point, view the badlands from the paved County Road S22 (the Borrego Badlands Overlook is a paved pullout on S22 a few miles east of Borrego Springs; sources disagree on the exact mile marker, so watch for the sign). If time allows, stretch your legs from the small paved parking area at the Thimble Trail trailhead: walk about half a mile to a mile out along the sandy track and back. The first badlands overlook on that trail is about 2 miles out, so this short version only gets you to the edge of the badlands. Don't drive the track in the van.",
         }),
         stop({
           id: "d1-palm", placeId: "palm-canyon", name: "Borrego Palm Canyon oasis walk", place: "Borrego Palm Canyon trailhead", city: "Anza-Borrego Desert State Park, CA",
-          lat: 33.2685, lng: -116.4159, time: "~3:00–4:45pm", kind: "sightseeing", cost: "State-park day-use fee (check)", verify: true,
+          lat: 33.2685, lng: -116.4159, time: "~2:45–4:45pm", kind: "sightseeing", cost: "State-park day-use fee (check)", verify: true,
           description:
             "About 3 miles round trip up a boulder-strewn canyon to a real palm oasis, with a trickle of water. Easy walking, and the light is lovely in the late afternoon. Sunset is 4:47: be back at the car by dusk, and carry a phone light in case. Fill water bottles and use the restrooms here; the mountain drive after it has little.",
         }),
         stop({
-          id: "d1-sd", placeId: "la-jolla-night", name: "Dinner + night in La Jolla", place: "The Taco Stand", city: "La Jolla, CA",
-          lat: 32.8487, lng: -117.2730, time: "~7:30pm", kind: "meal", verify: true,
+          id: "d1-oldtown", placeId: "old-town", name: "Dinner in Old Town + night in Point Loma / Old Town", place: "Old Town San Diego State Historic Park", city: "San Diego, CA",
+          lat: 32.7543, lng: -117.1976, time: "~7:00pm", kind: "meal",
           description:
-            "About a 2-hour drive after dark (CA-78 over the mountains, then I-15 and I-5; check Caltrans QuickMap before you go). Dinner at The Taco Stand's La Jolla branch, a San Diego favourite for California burritos and fish tacos (check the hours; if it's closed, eat in the village). Sleep in La Jolla or Pacific Beach so Day 2 starts with Torrey Pines minutes away.",
+            "About a 2-hour drive after dark (CA-78 over the mountains, then down to San Diego; check Caltrans QuickMap before you leave Borrego). Dinner in Old Town: Mexican food in the historic district, a few minutes from the hotel. If the group still has energy, the Gaslamp Quarter is about 10 minutes away. Sleep in Point Loma or Old Town so Day 2 starts at Sunset Cliffs, 5 minutes from the hotel.",
         }),
       ],
     },
@@ -93,10 +87,16 @@ export const draft = {
       },
       stops: [
         stop({
-          id: "d2-cove", placeId: "la-jolla-cove", name: "La Jolla Cove sea lions + coastal walk", place: "La Jolla Cove", city: "La Jolla, CA",
-          lat: 32.8505, lng: -117.2730, time: "~8:30–10:00am", kind: "sightseeing", cost: "Free",
+          id: "d2-sunset-cliffs", placeId: "sunset-cliffs", name: "Sunset Cliffs morning walk", place: "Sunset Cliffs Natural Park", city: "San Diego, CA",
+          lat: 32.7195, lng: -117.2561, time: "~7:45–8:15am", kind: "sightseeing", cost: "Free",
           description:
-            "Sea lions and seals sit on the rocks, and the coastal path at Ellen Browning Scripps Park next door is a good walk. Coffee and breakfast in the village (Girard Ave and Prospect St have plenty), before the crowds. You are a few minutes from the hotel.",
+            "Five minutes from the Point Loma hotel: sandstone cliffs, arches and surfers, quiet before the crowds. Stay back from the crumbly edges. Then 20 minutes north to La Jolla.",
+        }),
+        stop({
+          id: "d2-cove", placeId: "la-jolla-cove", name: "La Jolla Cove sea lions + coastal walk", place: "La Jolla Cove", city: "La Jolla, CA",
+          lat: 32.8505, lng: -117.2730, time: "~8:45–10:00am", kind: "sightseeing", cost: "Free",
+          description:
+            "Sea lions and seals sit on the rocks, and the coastal path at Ellen Browning Scripps Park next door is a good walk. Coffee and breakfast in the village (Girard Ave and Prospect St have plenty), before the crowds.",
         }),
         stop({
           id: "d2-sunny", placeId: "sunny-jim", name: "Sunny Jim Cave", place: "Sunny Jim Cave", city: "La Jolla, CA",

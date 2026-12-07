@@ -470,3 +470,98 @@ h3,
     animation: none;
   }
 }
+
+/* Route-by-day map (src/components/map/DayRouteMap.tsx) and the places map:
+   Leaflet pins and popups, ported from trip-plan-artifact/index.html. */
+.rm-pin {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  background: var(--c);
+  color: #fff;
+  font: 800 12px/23px var(--font-sans), system-ui, sans-serif;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.2s;
+}
+.rm-pin.dim {
+  opacity: 0.3;
+}
+.rm-dot {
+  width: 14px;
+  height: 14px;
+  margin: 7px;
+  border-radius: 50%;
+  background: #8a9099;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.rm-dot.on {
+  background: var(--color-ember-500);
+}
+.rm-dot.plan {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--color-ember-500);
+}
+.rm-legend {
+  background: #fff;
+  color: #16181b;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font: 12.5px/1.6 var(--font-sans), system-ui, sans-serif;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+.rm-legend i {
+  display: inline-block;
+  width: 26px;
+  height: 0;
+  border-top: 3px solid #16181b;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.rm-legend i.d {
+  border-top-style: dashed;
+}
+.rm-legend i.b {
+  border-top: 2px dashed #c1121f;
+}
+.leaflet-popup-content .rm-pop {
+  font: 14px/1.45 var(--font-sans), system-ui, sans-serif;
+  min-width: 220px;
+}
+.rm-pop h3 {
+  margin: 0 0 2px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.rm-pop .t {
+  color: #56656a;
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+.rm-pop p {
+  margin: 6px 0;
+}
+.rm-pop .go {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.rm-pop .go a,
+.rm-pop .go button {
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--color-ink-900);
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+}
+.rm-pop .go a.ghost {
+  background: var(--color-sand-100);
+  color: var(--color-ink-900);
+}

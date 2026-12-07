@@ -8,7 +8,7 @@ import type { Person } from "@/lib/types";
 
 /**
  * Driver-rotation tracker. Lists the travelers marked as able to drive (set in
- * the Group section) as car-icon avatar chips, and tucks the long Day 1 I-8
+ * the Group section) as car-icon avatar chips, and tucks the long Day 1 desert
  * driving note behind a details expander so the surface stays clean.
  */
 export function DriverRotationPanel({ seedPeople }: { seedPeople: Person[] }) {
@@ -34,9 +34,9 @@ export function DriverRotationPanel({ seedPeople }: { seedPeople: Person[] }) {
           Rotate only between listed, rested drivers.
         </summary>
         <p className="mt-2 text-sm text-muted">
-          Day 1 (Phoenix → San Diego) is the longest leg: about 356 miles and
-          6h40m of driving on I-8 before stops. Fuel in Phoenix, break at Dateland
-          and Desert View Tower, and swap drivers at each stop. Day 5 (Cambria →
+          Day 1 (Tempe → San Diego) is the longest leg: about 400 miles and
+          8h15m of driving on I-10 and CA-78, no I-8. Fill the tank the night
+          before, and swap drivers at the dunes, the badlands and Palm Canyon. Day 5 (Cambria →
           Big Sur → San Francisco) is the second long one.
         </p>
       </details>

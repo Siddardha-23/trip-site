@@ -5,7 +5,7 @@
 // The page is self-contained (no network, works from disk). Ticks are saved in
 // the browser's localStorage, so they stay between visits on the same machine.
 
-import { writeFileSync } from "node:fs";
+import { writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { draft } from "./draft-plan.mjs";
@@ -41,7 +41,7 @@ const items = ITEMS.map((it) => {
   let border = null;
   if (lat != null) { const m = Math.round(borderMiles(lat, lng)); if (m < 70) border = m; }
   return {
-    id, sec: it.sec, grp: it.grp || "", name: it.name, note: it.note || "",
+    id, sec: it.sec, grp: it.grp || "", name: it.name, note: it.note || "", cur: it.c || "",
     inDraft: d.length > 0, opt: !d.length && da.length > 0,
     draft: first ? `Day ${first.day} · ${first.weekday} ${first.date.slice(5).replace("-", "/")}${first.time ? " · " + first.time : ""}` : "",
     list: !!it.l, food: !!it.food, book: !!it.book, hrs: it.hrs || "", border,
@@ -388,6 +388,9 @@ render();
 `;
 
 writeFileSync(join(here, "places-checklist.html"), html);
+// The website's Places page (src/app/(app)/places) reads the same list.
+mkdirSync(join(here, "..", "src", "data"), { recursive: true });
+writeFileSync(join(here, "..", "src", "data", "places-checklist.json"), data);
 console.log(`places-checklist.html: ${items.length} places, ${nDraft} in the draft, ${SECTIONS.length} sections`);
 const bySec = SECTIONS.map((s, n) => `${s.title}: ${items.filter((i) => i.sec === n).length}`);
 console.log(bySec.join("\n"));

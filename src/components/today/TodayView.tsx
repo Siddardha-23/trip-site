@@ -58,7 +58,7 @@ function BeforeTrip({ daysToGo, today }: { daysToGo: number; today: string | nul
       >
         <span className="text-sm font-bold opacity-90">Day 1 · first stop</span>
         <span className="font-display text-xl font-extrabold">Phoenix → San Diego</span>
-        <span className="text-sm font-bold opacity-90">Dateland, Imperial Sand Dunes, Desert View Tower, Ocean Beach, Cabrillo, Sunset Cliffs</span>
+        <span className="text-sm font-bold opacity-90">Osborne Overlook dunes, Borrego Badlands, Palm Canyon oasis, dinner in Old Town</span>
       </Link>
       <TripGlance today={today} />
       <BookByStrip today={today} />

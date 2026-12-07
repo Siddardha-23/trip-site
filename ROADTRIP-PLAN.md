@@ -38,20 +38,19 @@ Total ≈ 956 intercity miles, ≈ 20 hours of free-flow driving.
 | **Dec 29 eve + Dec 30 6:30am** | Hwy 1 go/no-go on Caltrans QuickMap and @CaltransD5. |
 | **Within 48 h of Dec 31** | Golden Gate toll: bayareafastrak.org → One-Time Payment, $10.50. |
 
-## Day 1 · Sat Dec 26 · Phoenix → San Diego
+## Day 1 · Sat Dec 26 · Tempe → desert → San Diego
+
+No I-8 (it runs within a mile of the Mexico border by the dunes) and no Blythe stop: fill the tank the night before.
 
 | Time (CA) | Stop |
 |---|---|
-| 6:00 (7:00 AZ) | Leave Phoenix on I-8 |
-| ~7:45 | Dateland date shake, Exit 67 (20 min; hours *verify*) |
-| ~9:30 | Imperial Sand Dunes walk at Old Plank Road, Grays Well Rd exit off I-8 (45 min, free; BLM: no permit for day use) |
-| ~11:30 | Desert View Tower & Boulder Park, Jacumba (45 min, cash; *verify*, it was reported for sale) |
-| ~1:45 | Lunch and a beach walk in Ocean Beach (the OB pier is closed for good) |
-| 3:00–4:30 | Cabrillo tidepools ($20/car). Low tide −1.33 ft at 5:22pm. Pools close 4:30. No cell service. |
-| 4:30–5:15 | Sunset Cliffs, sunset 4:49 |
-| ~6:00–9:00 | Gaslamp Quarter night: dinner on Fifth Ave (park once in a garage, back by ~9 for the 7:30 Coronado start) |
+| 6:00 (7:00 AZ) | Leave home in Tempe; I-10 west, then CA-78 (about 4h10m) |
+| ~10:30–12:00 | Imperial Sand Dunes from Osborne Overlook, picnic lunch (about 20 mi from the border; BLM fee *verify*) |
+| ~1:30–2:15 | Borrego Badlands: paved S22 overlook + short Thimble Trail walk (*verify* the pullout) |
+| ~2:45–4:45 | Borrego Palm Canyon oasis walk, about 3 mi round trip (state-park fee *verify*). Sunset 4:47. |
+| ~7:00 | About 2h10m over the mountains after dark (check Caltrans QuickMap), dinner in Old Town; sleep Point Loma / Old Town |
 
-Osborne Overlook on CA-78 has a bigger dune view but adds over an hour.
+Dropped: Dateland, the Grays Well Rd dunes, Desert View Tower (all on I-8 by the border). Ocean Beach and Cabrillo are unplaced; Sunset Cliffs moves to 7:00am on Day 2.
 
 ## Day 2 · Sun Dec 27 · San Diego beaches → LA
 
@@ -145,7 +144,7 @@ Quieter view: Telegraph Hill (Alta St / Calhoun Terrace). Ina Coolbrith Park is 
 
 | Day | Drivers (in order) |
 |---|---|
-| 1 | Sathwick → Madhav → Eswar (swap at Dateland and Desert View Tower) |
+| 1 | Sathwick → Madhav → Eswar (swap at Osborne Overlook and Borrego Palm Canyon) |
 | 2 | Eswar → Sathwick |
 | 3 | Madhav (short hop, or Metro) |
 | 4 | Sathwick → Madhav |

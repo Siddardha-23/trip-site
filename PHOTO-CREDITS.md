@@ -11,8 +11,10 @@ are credited anyway. The same credit string is stored in each `Photo.source` and
 
 | Day | Where | Use | Author | License | Commons file page |
 |---|---|---|---|---|---|
-| 1 | Imperial Sand Dunes | photo | mypubliclands (BLM) | Public domain | https://commons.wikimedia.org/wiki/File:Imperial_Sand_Dunes_in_California_(30525834501).jpg |
-| 1 | Sunset Cliffs | photo + **day hero** | Tuxyso | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Sunset_Cliffs_San_Diego_2013.jpg |
+| 1 | Imperial Sand Dunes near Glamis (Osborne Overlook) | photo + **day hero** | John D. from Pasadena, USA | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Imperial_sand_dunes,_Glamis,_CA_(52772986609).jpg |
+| 1 | Anza-Borrego badlands | photo | Alan Schmierer | CC0 | https://commons.wikimedia.org/wiki/File:Ansicht_der_Carrizo_Badlands.jpg |
+| 1 | Borrego Palm Canyon oasis | photo | Alan Vernon | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Borrego_Palms_Oasis_-_Californian_desert.jpg |
+| 1 | Sunset Cliffs (now a Day 2 stop) | photo | Tuxyso | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Sunset_Cliffs_San_Diego_2013.jpg |
 | 2 | La Jolla Cove | photo | Kosigrim | Public domain | https://commons.wikimedia.org/wiki/File:La_Jolla_Cove.jpg |
 | 2 | Griffith Observatory | photo + **day hero** | Jeremye77 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Griffith_Observatory_-_Dusk.jpg |
 | 4 | Santa Monica Pier | photo | Boqiang Liao | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Santa_Monica_pier,_dusk.jpg |
@@ -32,8 +34,10 @@ Day 7 (checkout) has no hero image; its day card borrows the first stop photo (S
 All from Wikimedia Commons under free licences (CC0, public domain, CC BY, CC BY-SA). Where Commons had no photo of the exact place, the caption says what is shown instead.
 
 - **phoenix**: Downtown Phoenix from the air, looking northeast. DPPed / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Downtown_Phoenix_Aerial_Looking_Northeast.jpg
-- **dateland**: Date palm rows behind the Dateland Travel Center. Unknown author (transferred from English Wikipedia) / Wikimedia Commons / CC0 · https://commons.wikimedia.org/wiki/File:Rows_of_date_palms_behind_the_Dateland_Travel_Center,_Arizona.jpg
-- **desert-view-tower**: The 1922 stone Desert View Tower above the desert. Cucapah / Wikimedia Commons / CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Desert_View_Tower.JPG
+- **osborne-overlook** (also the Day 1 hero): Imperial Sand Dunes near Glamis, the dune field Osborne Overlook looks over. John D. from Pasadena, USA / Wikimedia Commons / CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Imperial_sand_dunes,_Glamis,_CA_(52772986609).jpg
+- **borrego-badlands**: Badlands in Anza-Borrego Desert State Park (Carrizo Badlands, same park). Alan Schmierer / Wikimedia Commons / CC0 · https://commons.wikimedia.org/wiki/File:Ansicht_der_Carrizo_Badlands.jpg
+- **borrego-palm-canyon**: The fan-palm oasis in Borrego Palm Canyon. Alan Vernon / Wikimedia Commons / CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Borrego_Palms_Oasis_-_Californian_desert.jpg
+- **old-town-sd**: An adobe house with a bell tower in Old Town San Diego. Dietmar Rabich / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:San_Diego_(California,_USA),_Old_Town_--_2012_--_5528.jpg
 - **cabrillo-national-monument**: Old Point Loma Lighthouse at Cabrillo National Monument. Ygbsm / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Old_Point_Loma_Lighthouse,_3-quarter_view,_February_2018.jpg
 - **little-italy-sd**: The Little Italy sign over India Street, San Diego (neighbourhood, not a single restaurant). Unknown author / Wikimedia Commons / Public domain · https://commons.wikimedia.org/wiki/File:Little_Italy_Sign_in_San_Diego.jpg
 - **coronado-centennial-park**: Downtown San Diego at night from the Coronado Ferry Landing. GB11111 / Wikimedia Commons / CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:View_Of_Downtown_San_Diego_From_Coronado_CA.jpg
