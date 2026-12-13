@@ -565,3 +565,49 @@ h3,
   background: var(--color-sand-100);
   color: var(--color-ink-900);
 }
+
+/* Pointer hand on everything clickable. Tailwind v4's preflight gives buttons
+   the default arrow, which makes names and chips look inert on a laptop. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select,
+  label:has(> input[type="file"]),
+  label:has(> input[type="checkbox"]),
+  label:has(> input[type="radio"]),
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+/* Hover feedback for mouse and trackpad only: phones get no sticky hover. */
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled),
+  summary,
+  a[href] {
+    transition: filter 120ms ease, background-color 120ms ease, color 120ms ease;
+  }
+  button:not(:disabled):hover,
+  summary:hover,
+  label:has(> input[type="file"]):hover,
+  a[href][class*="bg-"]:hover,
+  a[href][class*="ring-"]:hover,
+  a[href][class*="rounded"]:hover {
+    filter: brightness(0.94);
+  }
+  a[href]:not([class*="bg-"]):not([class*="ring-"]):not([class*="rounded"]):hover {
+    text-decoration: underline;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button, summary, a[href] {
+    transition: none;
+  }
+}

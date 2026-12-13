@@ -63,7 +63,7 @@ export function StopCard({ stop, emphasis = "normal", previous }: StopCardProps)
           <div className="flex flex-wrap items-baseline justify-between gap-x-2">
             <h3 className="min-w-0 flex-1 basis-40 text-base font-extrabold leading-snug text-ink-900"><SplitTitle title={stop.name} detailClassName="text-[0.85em] text-muted" /></h3>
             {stop.time ? (
-              <time className="shrink-0 text-sm font-bold text-ember-600">{stop.time}</time>
+              <time className="min-w-0 text-sm font-bold text-ember-600">{stop.time}</time>
             ) : null}
           </div>
           <ul className="flex flex-wrap gap-1.5 text-sm font-bold">
@@ -107,7 +107,7 @@ export function StopCard({ stop, emphasis = "normal", previous }: StopCardProps)
           <div className="flex flex-col gap-2 pb-1 pl-5 leading-relaxed text-ink-800">
             {stop.description ? <p>{stop.description}</p> : null}
             {stop.source ? (
-              <a href={stop.source} target="_blank" rel="noopener noreferrer" className="w-fit text-pacific-500 underline">
+              <a href={stop.source} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 w-fit items-center text-pacific-500 underline">
                 Source
               </a>
             ) : null}

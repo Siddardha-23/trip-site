@@ -59,7 +59,7 @@ export function Checklist({ seed }: { seed: ChecklistItem[] }) {
               {list.map((item) => (
                 <li key={item.id}>
                   <label
-                    className={`flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors ${
+                    className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors ${
                       item.checked
                         ? "border-transparent bg-ember-500/15 text-clay-700"
                         : "border-[color:var(--border)] text-ink-900 hover:bg-sand-100"
@@ -69,7 +69,7 @@ export function Checklist({ seed }: { seed: ChecklistItem[] }) {
                       type="checkbox"
                       checked={item.checked}
                       onChange={() => void toggle(item)}
-                      className="h-4 w-4"
+                      className="h-5 w-5 accent-ember-500"
                     />
                     <span className={item.checked ? "line-through" : ""}>
                       {item.label}

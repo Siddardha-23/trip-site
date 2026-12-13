@@ -231,7 +231,10 @@ export const ITEMS = [
   I(6, "Volkswagen bus city tour", "Local-guided tour.", { grp: "Getting around", l: true, book: true }),
   I(6, "Waymo", "Driverless robotaxi, often a little cheaper than Uber.", { grp: "Getting around", l: true }),
   I(6, "Muir Woods", "Redwood forest just north of the city. Needs a parking reservation.", { grp: "Day trips", l: true, book: true }),
-  I(6, "Return the van at SFO Rental Car Center", "Be there 2½–3 hours before a domestic flight.", { grp: "Leaving", d: "d7-sfo", c: "D7" }),
+  I(6, "Return the van at SFO Rental Car Center", "Dropped: the van is a Tempe-to-Tempe rental now, so it drives back on Jan 1.", { grp: "Leaving", d: "d7-sfo" }),
+  I(6, "SFO Departures (four fly home)", "Surya, Harika, Ram Kumar and Eswar, dropped around 11am on Jan 1 on the way out of town.", { grp: "Leaving", c: "D7", lat: 37.6152, lng: -122.39 }),
+  I(6, "Drive back to Tempe on I-5 and I-10", "Madhav, Sathwick and Harshith, about 750 miles. Stops on the way are not decided yet.", { grp: "Leaving", c: "D7" }),
+  I(6, "Kettleman City (I-5) fuel and food", "About 3 hours into the drive back; swap drivers here.", { grp: "Leaving", c: "D7", lat: 36.0083, lng: -119.9618 }),
 
   // ---------------------------------------------------------------- 7 Off the route
   I(7, "Napa and Sonoma valleys (Beringer Vineyards)", "Wine country, about an hour from San Francisco.", { l: true }),

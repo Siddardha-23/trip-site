@@ -18,7 +18,7 @@ export function DriverRotationPanel({ seedPeople }: { seedPeople: Person[] }) {
   return (
     <div className="flex flex-col gap-4">
       <details className="group rounded-2xl border border-ember-400/60 bg-ember-500/10 p-4">
-        <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-medium text-clay-700">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-medium text-clay-700">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -60,6 +60,7 @@ export function DriverRotationPanel({ seedPeople }: { seedPeople: Person[] }) {
                   <span
                     className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white"
                     style={{ backgroundColor: person.avatarColor ?? "#64748b" }}
+                    title={person.name}
                     aria-hidden
                   >
                     {person.name.trim().charAt(0).toUpperCase() || "?"}

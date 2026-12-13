@@ -50,7 +50,7 @@ export function TransitCard({ guide, open = false }: { guide: TransitGuide; open
         {guide.sources.length > 0 ? (
           <p className="flex flex-wrap gap-x-3 text-sm text-muted">
             {guide.sources.map((src, i) => (
-              <a key={src} href={src} target="_blank" rel="noopener noreferrer" className="underline">
+              <a key={src} href={src} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline">
                 Source {i + 1}
               </a>
             ))}

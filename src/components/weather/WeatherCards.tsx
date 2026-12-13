@@ -52,7 +52,7 @@ export function WeatherCards({ seed }: { seed: WeatherCard[] }) {
             </ul>
           ) : null}
           <details className="group">
-            <summary className="flex cursor-pointer list-none items-center gap-1 text-xs font-medium text-muted hover:text-ink-800">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 text-xs font-medium text-muted hover:text-ink-800">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"

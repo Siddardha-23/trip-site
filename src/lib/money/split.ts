@@ -126,6 +126,11 @@ export function splitProblem(amount: number, participantIds: string[], split: Ex
  * payer is credited the full amount; each sharer is charged their share.
  * People with no activity still appear with zeros.
  */
+/** Booked but nobody has paid yet (payer left blank): kept out of balances. */
+export function isUnpaid(expense: Pick<Expense, "payerId">): boolean {
+  return expense.payerId === "";
+}
+
 export function computeBalances(expenses: Expense[], personIds: string[]): Balance[] {
   const paid = new Map<string, number>();
   const owes = new Map<string, number>();
@@ -138,6 +143,7 @@ export function computeBalances(expenses: Expense[], personIds: string[]): Balan
   }
 
   for (const expense of expenses) {
+    if (isUnpaid(expense)) continue;
     const shares = sharesOf(expense);
     if (shares.size === 0) continue;
     if (expense.category === "settlement") {
@@ -180,6 +186,7 @@ export function pairwiseDebts(expenses: Expense[]): Transfer[] {
     cents.set(key, (cents.get(key) ?? 0) + sign * c);
   };
   for (const expense of expenses) {
+    if (isUnpaid(expense)) continue;
     for (const [personId, share] of sharesOf(expense)) {
       // Spending: the sharer owes the payer. A settle-up payment from the
       // payer to the recipient means the recipient now owes the payer that

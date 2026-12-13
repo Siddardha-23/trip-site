@@ -289,11 +289,11 @@ export default function DayRouteMap() {
                 {d.lodging && ` · sleep: ${d.lodging}`}
                 {Number.isFinite(closest) && ` · closest stop to the border: ${closest} mi`}
               </p>
-              <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold">
-                <a href={gdir(d.stops)} target="_blank" rel="noopener" className="underline underline-offset-2" style={{ color: color(d.n) }}>
+              <div className="mt-1 flex flex-wrap gap-x-4 text-sm font-bold">
+                <a href={gdir(d.stops)} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center underline underline-offset-2" style={{ color: color(d.n) }}>
                   Open the day in Google Maps
                 </a>
-                <a href={adir(d.stops)} target="_blank" rel="noopener" className="underline underline-offset-2" style={{ color: color(d.n) }}>
+                <a href={adir(d.stops)} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center underline underline-offset-2" style={{ color: color(d.n) }}>
                   Apple Maps
                 </a>
               </div>

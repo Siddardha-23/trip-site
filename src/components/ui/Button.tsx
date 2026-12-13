@@ -17,8 +17,8 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const SIZES: Record<Size, string> = {
-  sm: "text-sm px-3 py-1.5",
-  md: "text-sm px-4 py-2",
+  sm: "min-h-11 text-sm px-3 py-1.5",
+  md: "min-h-11 text-sm px-4 py-2",
 };
 
 /** Themed button with a few variants. */

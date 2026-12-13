@@ -64,7 +64,8 @@ const days = trip.days.map((d) => {
       id: s.id,
       alt: /^Or:/i.test(s.name),
       placeId: p.id,
-      name: LABEL[p.id]?.name ?? s.name,
+      // The label renames only the Day 1 departure; Jan 1's "Home in Tempe" keeps its own name.
+      name: s.kind === "departure" && s.id.startsWith("stop-1-") ? LABEL[p.id]?.name ?? s.name : s.name,
       place: LABEL[p.id]?.place ?? p.name,
       city: LABEL[p.id]?.city ?? p.city,
       address: LABEL[p.id]?.address ?? p.address ?? "",

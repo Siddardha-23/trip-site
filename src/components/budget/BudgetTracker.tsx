@@ -85,7 +85,7 @@ export function BudgetTracker({ seed }: { seed: BudgetItem[] }) {
             type="button"
             aria-pressed={filter === f.key}
             onClick={() => setFilter(f.key)}
-            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+            className={`min-h-11 rounded-full px-3 py-1 text-sm font-medium transition-colors ${
               filter === f.key
                 ? "bg-surface text-ink-900 shadow-sm"
                 : "text-muted hover:text-ink-800"

@@ -6,12 +6,18 @@ import { useEntityList } from "@/hooks/use-entity-list";
 import { useMe } from "@/hooks/use-me";
 import { usePacificNow } from "@/hooks/use-pacific-now";
 import { useReceipts } from "@/hooks/use-receipts";
-import { computeBalances, pairwiseDebts, settleUp, sharesOf } from "@/lib/money/split";
+import { computeBalances, isUnpaid, pairwiseDebts, settleUp, sharesOf } from "@/lib/money/split";
 import { deleteReceipt, dropMemoryReceipts, uploadReceipt } from "@/lib/money/receipts";
 import { cashbackAmount, parseCashback } from "@/lib/money/cashback";
-import { AddExpenseForm, EXPENSE_CATEGORIES, newExpenseId } from "@/components/expenses/AddExpenseForm";
+import { AddExpenseForm, EXPENSE_CATEGORIES } from "@/components/expenses/AddExpenseForm";
+import { PaymentForm, type PaymentDraft } from "@/components/expenses/PaymentForm";
 import type { Receipt } from "@/lib/money/receipt-paths";
 import type { Expense, Person } from "@/lib/types";
+
+/** Bring the add/edit form (section#add-expense) into view after it opens. */
+function scrollToForm() {
+  requestAnimationFrame(() => document.getElementById("add-expense")?.scrollIntoView({ block: "start", behavior: "smooth" }));
+}
 
 /** Fallback date before the Pacific clock is known (server render). */
 const FIRST_TRIP_DAY = "2026-12-26";
@@ -25,6 +31,7 @@ function Avatar({ person, size = "md" }: { person?: Person; size?: "md" | "lg" }
   return (
     <span
       aria-hidden
+      title={person?.name}
       className={`flex shrink-0 items-center justify-center rounded-full font-extrabold text-white ${cls}`}
       style={{ backgroundColor: person?.avatarColor ?? "#56656a" }}
     >
@@ -168,13 +175,13 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
   const now = usePacificNow();
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<Expense | null>(null);
+  const [paying, setPaying] = useState<{ draft: PaymentDraft; initial?: Expense } | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   // Splitwise's default: each person owes whoever paid for their share.
   // "Fewest payments" (simplified debts) is opt-in.
   const [simplify, setSimplify] = useState(false);
-  const formRef = useRef<HTMLElement | null>(null);
 
   const personOf = useCallback((id: string) => people.find((p) => p.id === id), [people]);
   const known = Boolean(me && personOf(me));
@@ -186,7 +193,13 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
   const transfers = simplify ? simplified : direct;
   const myBalance = balances.find((b) => b.personId === me);
   const myTransfers = transfers.filter((t) => t.fromId === me || t.toId === me);
-  const total = expenses.filter((e) => e.category !== "settlement").reduce((sum, e) => sum + e.amount, 0);
+  const owedNow = useCallback(
+    (fromId: string, toId: string) => direct.find((t) => t.fromId === fromId && t.toId === toId)?.amount ?? 0,
+    [direct],
+  );
+  const spending = expenses.filter((e) => e.category !== "settlement");
+  const total = spending.filter((e) => !isUnpaid(e)).reduce((sum, e) => sum + e.amount, 0);
+  const unpaidTotal = spending.filter(isUnpaid).reduce((sum, e) => sum + e.amount, 0);
   // Null only before hydration; the form and settle-up buttons are used after it.
   const today = now?.date ?? FIRST_TRIP_DAY;
 
@@ -203,9 +216,10 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
     const check = () => {
       if (window.location.hash === "#add") {
         setEditing(null);
+        setPaying(null);
         setAdding(true);
         history.replaceState(null, "", window.location.pathname + window.location.search);
-        requestAnimationFrame(() => formRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }));
+        scrollToForm();
       }
     };
     check();
@@ -217,6 +231,7 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
     await upsert("expenses", expense);
     setAdding(false);
     setEditing(null);
+    setPaying(null);
     setOpenId(expense.id);
     if (files.length === 0) return;
     const failed: string[] = [];
@@ -231,26 +246,14 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
     else setNotice(`Saved with ${files.length} receipt${files.length === 1 ? "" : "s"}.`);
   }, []);
 
-  async function recordPayment(fromId: string, toId: string, amount: number) {
-    const from = personOf(fromId)?.name ?? "Someone";
-    const to = personOf(toId)?.name ?? "someone";
-    if (!window.confirm(`Record that ${from} paid ${to} ${money(amount)}? Everyone will see it.`)) return;
+  /** Open the payment form, pre-filled (amount and people can be changed). */
+  function startPayment(draft: PaymentDraft, initial?: Expense) {
+    setAdding(false);
+    setEditing(null);
+    setNotice(null);
     setError(null);
-    try {
-      await upsert("expenses", {
-        id: newExpenseId(),
-        description: `${personOf(fromId)?.name ?? "Someone"} paid ${personOf(toId)?.name ?? "someone"}`,
-        amount: Math.round(amount * 100) / 100,
-        currency: "USD",
-        date: today,
-        payerId: fromId,
-        participantIds: [toId],
-        category: "settlement",
-        split: null,
-      });
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't save the payment.");
-    }
+    setPaying({ draft, initial });
+    scrollToForm();
   }
 
   async function deleteExpense(expense: Expense) {
@@ -267,14 +270,37 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
     }
   }
 
-  const formOpen = adding || editing !== null;
+  /** Edit an expense, or a payment in the payment form. */
+  function startEdit(e: Expense) {
+    if (e.category === "settlement") return startPayment({ fromId: e.payerId, toId: e.participantIds[0] ?? "" }, e);
+    setAdding(false);
+    setPaying(null);
+    setNotice(null);
+    setEditing(e);
+    scrollToForm();
+  }
+
+  const formOpen = adding || editing !== null || paying !== null;
 
   return (
     <div className="flex flex-col gap-6">
       {/* Add (or edit) */}
-      <section ref={formRef} id="add-expense" className="scroll-mt-20">
+      <section id="add-expense" className="scroll-mt-20">
         {formOpen ? (
           <div className="rounded-xl border-2 border-ember-500 bg-surface p-4">
+            {paying ? (
+              <PaymentForm
+                key={paying.initial?.id ?? `${paying.draft.fromId}-${paying.draft.toId}`}
+                people={people}
+                today={today}
+                draft={paying.draft}
+                initial={paying.initial}
+                owedNow={owedNow}
+                receiptsAvailable={receiptsAvailable}
+                onSave={save}
+                onCancel={() => setPaying(null)}
+              />
+            ) : (
             <AddExpenseForm
               key={editing?.id ?? "new"}
               people={people}
@@ -288,6 +314,7 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
                 setEditing(null);
               }}
             />
+            )}
           </div>
         ) : (
           <button
@@ -347,7 +374,7 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
                     </span>
                     <button
                       type="button"
-                      onClick={() => void recordPayment(t.fromId, t.toId, t.amount)}
+                      onClick={() => startPayment({ fromId: t.fromId, toId: t.toId, amount: t.amount })}
                       className="min-h-11 rounded-lg px-3 text-sm font-bold text-pacific-500 ring-1 ring-pacific-500/40"
                     >
                       {iPay ? "I paid this" : "Mark as paid"}
@@ -377,7 +404,10 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
       <section className="flex flex-col gap-2">
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="text-lg font-extrabold text-ink-900">Group balances</h3>
-          <span className="text-sm text-muted">Trip spend {money(total)}</span>
+          <span className="text-right text-sm text-muted">
+            Trip spend {money(total)}
+            {unpaidTotal > 0 ? <span className="block text-rose-500">+ {money(unpaidTotal)} booked, not paid yet</span> : null}
+          </span>
         </div>
         <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {balances.map((b) => (
@@ -438,13 +468,23 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
                   <b>{nameOf(t.fromId)}</b> {t.fromId === me && known ? "owe" : "owes"} <b>{nameOf(t.toId)}</b>
                 </span>
                 <span className="font-bold text-ink-900">{money(t.amount)}</span>
-                <button type="button" onClick={() => void recordPayment(t.fromId, t.toId, t.amount)} className="min-h-11 px-2 font-bold text-pacific-500 underline">
+                <button type="button" onClick={() => startPayment({ fromId: t.fromId, toId: t.toId, amount: t.amount })} className="min-h-11 px-2 font-bold text-pacific-500 underline">
                   Paid
                 </button>
               </li>
             ))}
           </ul>
         )}
+        <button
+          type="button"
+          onClick={() => startPayment({ fromId: known && me ? me : "", toId: "" })}
+          className="flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 font-bold text-pacific-500 ring-1 ring-pacific-500/40"
+        >
+          <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 12h14M13 7l5 5-5 5" />
+          </svg>
+          Record a payment
+        </button>
       </section>
 
       {/* History */}
@@ -466,14 +506,9 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
                   const mine = !known ? 0 : paidIt ? e.amount - myShare : -myShare;
                   const open = openId === e.id;
                   const settle = e.category === "settlement";
+                  const unpaid = !settle && isUnpaid(e);
                   const receipts = byExpense.get(e.id) ?? [];
                   const { text: title, cashback } = parseCashback(e.description);
-                  const startEdit = () => {
-                    setAdding(false);
-                    setNotice(null);
-                    setEditing(e);
-                    requestAnimationFrame(() => formRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }));
-                  };
                   return (
                     <li key={e.id}>
                       <div className="flex items-center">
@@ -489,12 +524,20 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
                             ) : null}
                           </span>
                           <span className="text-sm text-muted">
-                            {settle ? "Payment" : `${nameOf(e.payerId)} paid ${money(e.amount)}${cashback ? " after cashback" : ""}`}
+                            {settle ? "Payment" : unpaid ? (
+                              <span className="font-bold text-rose-500">Not paid yet · {money(e.amount)}</span>
+                            ) : `${nameOf(e.payerId)} paid ${money(e.amount)}${cashback ? " after cashback" : ""}`}
                           </span>
                         </span>
                         <span className="shrink-0 text-right text-sm">
                           {settle ? (
                             <span className="font-bold text-pacific-500">{money(e.amount)}</span>
+                          ) : unpaid ? (
+                            known && myShare > 0 ? (
+                              <><span className="block text-muted">your share</span><b className="text-ink-900">{money(myShare)}</b></>
+                            ) : (
+                              <span className="font-bold text-ink-900">{money(e.amount)}</span>
+                            )
                           ) : !known ? (
                             <span className="font-bold text-ink-900">{money(e.amount)}</span>
                           ) : mine > 0.005 ? (
@@ -506,10 +549,10 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
                           )}
                         </span>
                       </button>
-                      {!settle ? (
+                      {(
                         <button
                           type="button"
-                          onClick={startEdit}
+                          onClick={() => startEdit(e)}
                           aria-label={`Edit ${title}`}
                           className="mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-pacific-500"
                         >
@@ -517,10 +560,15 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
                             <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4ZM13.5 6.5l4 4" />
                           </svg>
                         </button>
-                      ) : null}
+                      )}
                       </div>
                       {open ? (
                         <div className="flex flex-col gap-4 bg-sand-50 px-4 py-3 text-sm text-ink-800">
+                          {unpaid ? (
+                            <p className="text-ink-900">
+                              <b>Booked, not paid yet.</b> It isn&apos;t in who owes whom until someone pays: then tap Edit and pick who paid.
+                            </p>
+                          ) : null}
                           {cashback ? (
                             <p className="text-ink-900">
                               Charged {money(cashback.original)} · {cashback.kind === "percent" ? `${cashback.value}% cashback` : "discount"} −{money(cashbackAmount(cashback))} ·{" "}
@@ -547,19 +595,19 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
                             </div>
                           ) : null}
                           <p className="text-muted">{EXPENSE_CATEGORIES.find((c) => c.key === e.category)?.label ?? (settle ? "Settle-up payment" : e.category)}</p>
-                          {!settle && (receiptsAvailable || receipts.length > 0) ? (
+                          {receiptsAvailable || receipts.length > 0 ? (
                             <ReceiptStrip expenseId={e.id} receipts={receipts} canAttach={receiptsAvailable} />
                           ) : null}
                           <div className="flex flex-wrap gap-3">
-                            {!settle ? (
+                            {(
                               <button
                                 type="button"
-                                onClick={startEdit}
+                                onClick={() => startEdit(e)}
                                 className="min-h-11 rounded-lg px-3 font-bold text-pacific-500 ring-1 ring-pacific-500/40"
                               >
-                                Edit or change the price
+                                {settle ? "Edit payment" : unpaid ? "Set who paid" : "Edit or change the price"}
                               </button>
-                            ) : null}
+                            )}
                             <button type="button" onClick={() => void deleteExpense(e)} className="min-h-11 rounded-lg px-3 font-bold text-rose-500 ring-1 ring-rose-400">
                               Delete
                             </button>

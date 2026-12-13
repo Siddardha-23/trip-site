@@ -54,6 +54,7 @@ export function PersonRow({ person, canEdit, onChange, onRemove }: PersonRowProp
       <span
         className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-xl font-semibold text-white"
         style={{ backgroundColor: person.avatarColor ?? "#64748b" }}
+        title={person.name}
         aria-hidden
       >
         {person.name.trim().charAt(0).toUpperCase() || "?"}

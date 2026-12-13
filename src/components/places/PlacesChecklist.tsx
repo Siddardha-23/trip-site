@@ -82,7 +82,7 @@ function load(): { ticked: string[]; custom: ChecklistItem[] } {
 const dayOf = (cur: string) => cur.replace(/^D/, "Day ");
 
 export function Chips({ i }: { i: ChecklistItem }) {
-  const chip = "whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-semibold";
+  const chip = "max-w-full break-words rounded-full border px-2 py-0.5 text-xs font-semibold";
   return (
     <div className="mt-1 flex flex-wrap gap-1.5">
       {i.cur && <span className={`${chip} border-ember-500 bg-ember-500 text-white`}>✓ Our plan · {dayOf(i.cur)}</span>}
@@ -201,7 +201,7 @@ export default function PlacesChecklist() {
                 role="tab"
                 aria-selected={view === v}
                 onClick={() => setView(v)}
-                className={`min-h-9 rounded-lg px-4 text-sm font-bold ${view === v ? "bg-surface text-ink-900 shadow-sm" : "text-ink-800"}`}
+                className={`min-h-11 rounded-lg px-4 text-sm font-bold ${view === v ? "bg-surface text-ink-900 shadow-sm" : "text-ink-800"}`}
               >
                 {v === "list" ? "List" : "Map"}
               </button>
@@ -223,7 +223,7 @@ export default function PlacesChecklist() {
               type="button"
               aria-pressed={filter === f.key}
               onClick={() => setFilter(f.key)}
-              className={`min-h-9 rounded-full border px-3 text-sm font-bold ${
+              className={`min-h-11 rounded-full border px-3 text-sm font-bold ${
                 filter === f.key ? "border-ember-500 bg-ember-500 text-white" : "border-sand-200 bg-surface text-ink-900"
               }`}
             >
@@ -276,19 +276,19 @@ export default function PlacesChecklist() {
                           onChange={() => toggle(i.id)}
                           className="mt-1 h-5 w-5 flex-none accent-ember-500"
                         />
-                        <label htmlFor={`c-${i.id}`} className="flex-1 cursor-pointer">
+                        <label htmlFor={`c-${i.id}`} className="min-w-0 flex-1 cursor-pointer">
                           <span className={`block text-base font-bold ${t ? "text-ember-600" : "text-ink-900"}`}>{i.name}</span>
                           {i.note && <span className="block text-sm text-muted">{i.note}</span>}
                           <Chips i={i} />
                         </label>
                         <div className="flex flex-none flex-col items-end gap-1">
                           {i.q && (
-                            <a href={gurl(i.q)} target="_blank" rel="noopener" className="text-sm font-bold text-pacific-500 underline underline-offset-2">
+                            <a href={gurl(i.q)} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-sm font-bold text-pacific-500 underline underline-offset-2">
                               Google Maps
                             </a>
                           )}
                           {i.custom && (
-                            <button type="button" onClick={() => removeCustom(i.id)} className="text-sm text-muted underline" aria-label={`Remove ${i.name}`}>
+                            <button type="button" onClick={() => removeCustom(i.id)} className="min-h-11 text-sm text-muted underline" aria-label={`Remove ${i.name}`}>
                               Remove
                             </button>
                           )}

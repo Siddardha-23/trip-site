@@ -84,6 +84,9 @@ export function AddExpenseForm({ people, me, today, initial, onSave, onCancel, r
   // No default payer unless this phone picked "Which one is you?": a guess
   // would quietly book the expense to whoever is first in the list.
   const [payerId, setPayerId] = useState(initial?.payerId ?? me ?? "");
+  // "Not paid yet" (booked, nobody has paid) is saved as a blank payer; it
+  // must be picked on purpose, so a new expense can't skip "Paid by".
+  const [unpaid, setUnpaid] = useState(initial !== undefined && initial.payerId === "");
   const [mode, setMode] = useState<SplitMode>(initialMode);
   const [selected, setSelected] = useState<string[]>(initial && initialMode === "equal" ? initial.participantIds : everyone);
   const [exact, setExact] = useState<Record<string, string>>(
@@ -135,7 +138,7 @@ export function AddExpenseForm({ people, me, today, initial, onSave, onCancel, r
     description.trim().length > 0 &&
     numericAmount > 0 &&
     numericAmount <= 50000 &&
-    payerId !== "" &&
+    (payerId !== "" || unpaid) &&
     draft.participantIds.length > 0 &&
     !splitIssue &&
     !cashbackIssue;
@@ -217,7 +220,7 @@ export function AddExpenseForm({ people, me, today, initial, onSave, onCancel, r
             enterKeyHint="next"
             placeholder="0.00"
             aria-label="Amount in dollars"
-            className="min-h-16 w-full bg-transparent font-display text-3xl font-extrabold text-ink-900 outline-none"
+            className="min-h-16 w-full bg-transparent font-display text-3xl font-extrabold text-ink-900 outline-none focus-visible:outline-none"
           />
         </span>
       </label>
@@ -304,14 +307,18 @@ export function AddExpenseForm({ people, me, today, initial, onSave, onCancel, r
       </fieldset>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-1 text-sm font-bold text-ink-800">Paid by{payerId === "" ? <span className="font-normal text-rose-500"> · pick who paid</span> : null}</legend>
+        <legend className="mb-1 text-sm font-bold text-ink-800">Paid by{payerId === "" && !unpaid ? <span className="font-normal text-rose-500"> · pick who paid</span> : null}</legend>
         <div className="flex flex-wrap gap-2">
           {people.map((p) => (
-            <button key={p.id} type="button" aria-pressed={payerId === p.id} onClick={() => setPayerId(p.id)} className={chip(payerId === p.id)}>
+            <button key={p.id} type="button" aria-pressed={payerId === p.id} onClick={() => { setPayerId(p.id); setUnpaid(false); }} className={chip(payerId === p.id)}>
               {nameOf(p)}
             </button>
           ))}
+          <button type="button" aria-pressed={unpaid} onClick={() => { setPayerId(""); setUnpaid(true); }} className={chip(unpaid)}>
+            Not paid yet
+          </button>
         </div>
+        {unpaid ? <p className="text-sm text-muted">Booked but nobody has paid. It stays out of who owes whom until you pick who paid.</p> : null}
       </fieldset>
 
       <fieldset className="flex flex-col gap-3">
@@ -490,7 +497,7 @@ export function AddExpenseForm({ people, me, today, initial, onSave, onCancel, r
       {error ? <p className="text-sm font-bold text-rose-500" role="alert">{error}</p> : null}
 
       <div className="flex flex-wrap gap-3">
-        <button type="submit" disabled={busy || !valid} className="min-h-12 flex-1 rounded-xl bg-ember-500 px-5 text-base font-extrabold text-white disabled:opacity-50">
+        <button type="submit" disabled={busy || !valid} className="min-h-12 flex-1 whitespace-nowrap rounded-xl bg-ember-500 px-4 text-base font-extrabold text-white disabled:opacity-50">
           {busy ? (files.length > 0 ? "Saving and uploading…" : "Saving…") : initial ? "Save changes" : numericAmount > 0 ? `Add ${money(numericAmount)}` : "Add expense"}
         </button>
         <button type="button" onClick={onCancel} className="min-h-12 rounded-xl px-5 text-base font-bold text-ink-800 ring-1 ring-sand-300">

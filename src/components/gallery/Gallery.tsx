@@ -76,7 +76,7 @@ export function Gallery({ days, seed }: { days: Day[]; seed: Photo[] }) {
         </p>
         <Link
           href="/moments"
-          className="shrink-0 text-sm font-medium text-clay-700 hover:underline"
+          className="inline-flex min-h-11 shrink-0 items-center text-sm font-medium text-clay-700 hover:underline"
         >
           View the public recap →
         </Link>
