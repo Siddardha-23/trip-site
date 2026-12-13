@@ -8,6 +8,7 @@ import { usePacificNow } from "@/hooks/use-pacific-now";
 import { useReceipts } from "@/hooks/use-receipts";
 import { computeBalances, pairwiseDebts, settleUp, sharesOf } from "@/lib/money/split";
 import { deleteReceipt, dropMemoryReceipts, uploadReceipt } from "@/lib/money/receipts";
+import { cashbackAmount, parseCashback } from "@/lib/money/cashback";
 import { AddExpenseForm, EXPENSE_CATEGORIES, newExpenseId } from "@/components/expenses/AddExpenseForm";
 import type { Receipt } from "@/lib/money/receipt-paths";
 import type { Expense, Person } from "@/lib/types";
@@ -466,13 +467,21 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
                   const open = openId === e.id;
                   const settle = e.category === "settlement";
                   const receipts = byExpense.get(e.id) ?? [];
+                  const { text: title, cashback } = parseCashback(e.description);
+                  const startEdit = () => {
+                    setAdding(false);
+                    setNotice(null);
+                    setEditing(e);
+                    requestAnimationFrame(() => formRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }));
+                  };
                   return (
                     <li key={e.id}>
-                      <button type="button" onClick={() => setOpenId(open ? null : e.id)} aria-expanded={open} className="flex min-h-16 w-full items-center gap-3 px-3 py-2 text-left">
+                      <div className="flex items-center">
+                      <button type="button" onClick={() => setOpenId(open ? null : e.id)} aria-expanded={open} className="flex min-h-16 min-w-0 flex-1 items-center gap-3 py-2 pl-3 pr-1 text-left">
                         <CategoryTile category={e.category} />
                         <span className="flex min-w-0 flex-1 flex-col">
                           <span className="flex items-center gap-1.5 font-bold text-ink-900">
-                            <span className="truncate">{e.description}</span>
+                            <span className="truncate">{title}</span>
                             {receipts.length > 0 ? (
                               <svg role="img" aria-label={`${receipts.length} receipt${receipts.length === 1 ? "" : "s"}`} viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-muted" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                                 <path d={CLIP} />
@@ -480,7 +489,7 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
                             ) : null}
                           </span>
                           <span className="text-sm text-muted">
-                            {settle ? "Payment" : `${nameOf(e.payerId)} paid ${money(e.amount)}`}
+                            {settle ? "Payment" : `${nameOf(e.payerId)} paid ${money(e.amount)}${cashback ? " after cashback" : ""}`}
                           </span>
                         </span>
                         <span className="shrink-0 text-right text-sm">
@@ -497,8 +506,27 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
                           )}
                         </span>
                       </button>
+                      {!settle ? (
+                        <button
+                          type="button"
+                          onClick={startEdit}
+                          aria-label={`Edit ${title}`}
+                          className="mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-pacific-500"
+                        >
+                          <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4ZM13.5 6.5l4 4" />
+                          </svg>
+                        </button>
+                      ) : null}
+                      </div>
                       {open ? (
                         <div className="flex flex-col gap-4 bg-sand-50 px-4 py-3 text-sm text-ink-800">
+                          {cashback ? (
+                            <p className="text-ink-900">
+                              Charged {money(cashback.original)} · {cashback.kind === "percent" ? `${cashback.value}% cashback` : "discount"} −{money(cashbackAmount(cashback))} ·{" "}
+                              <b>split {money(e.amount)}</b>
+                            </p>
+                          ) : null}
                           {!settle ? (
                             <div className="flex flex-col gap-1">
                               <p className="font-bold text-ink-900">
@@ -526,14 +554,10 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
                             {!settle ? (
                               <button
                                 type="button"
-                                onClick={() => {
-                                  setAdding(false);
-                                  setEditing(e);
-                                  requestAnimationFrame(() => formRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }));
-                                }}
+                                onClick={startEdit}
                                 className="min-h-11 rounded-lg px-3 font-bold text-pacific-500 ring-1 ring-pacific-500/40"
                               >
-                                Edit
+                                Edit or change the price
                               </button>
                             ) : null}
                             <button type="button" onClick={() => void deleteExpense(e)} className="min-h-11 rounded-lg px-3 font-bold text-rose-500 ring-1 ring-rose-400">

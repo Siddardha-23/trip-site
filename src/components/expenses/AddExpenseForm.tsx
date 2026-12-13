@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import { trip } from "@/lib/seed/trip-seed";
 import { round2, sharesOf, splitProblem, type SplitMode } from "@/lib/money/split";
+import { afterCashback, cashbackAmount, cashbackProblem, parseCashback, withCashback, type Cashback } from "@/lib/money/cashback";
 import type { Expense, ExpenseSplit, Person } from "@/lib/types";
 
 export const EXPENSE_CATEGORIES = [
@@ -72,8 +73,13 @@ export function AddExpenseForm({ people, me, today, initial, onSave, onCancel, r
   const initialMode: SplitMode = initial?.split?.mode ?? "equal";
   const parts = initial?.split?.parts ?? {};
 
-  const [amount, setAmount] = useState(initial ? String(initial.amount) : "");
-  const [description, setDescription] = useState(initial?.description ?? "");
+  // An expense saved with cashback keeps the card price in its description.
+  const saved = parseCashback(initial?.description ?? "");
+  const [amount, setAmount] = useState(initial ? String(saved.cashback?.original ?? initial.amount) : "");
+  const [description, setDescription] = useState(saved.text);
+  const [cbOn, setCbOn] = useState(saved.cashback !== null);
+  const [cbKind, setCbKind] = useState<Cashback["kind"]>(saved.cashback?.kind ?? "percent");
+  const [cbValue, setCbValue] = useState(saved.cashback ? String(saved.cashback.value) : "10");
   const [category, setCategory] = useState<string>(initial?.category ?? "food");
   // No default payer unless this phone picked "Which one is you?": a guess
   // would quietly book the expense to whoever is first in the list.
@@ -95,7 +101,11 @@ export function AddExpenseForm({ people, me, today, initial, onSave, onCancel, r
   const [error, setError] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement | null>(null);
 
-  const numericAmount = num(amount);
+  // "How much?" is the price charged; with cashback on, the group splits what's left.
+  const price = num(amount);
+  const cashback: Cashback | null = cbOn ? { kind: cbKind, value: num(cbValue), original: price } : null;
+  const cashbackIssue = cashback ? cashbackProblem(cashback) : null;
+  const numericAmount = cashback && !cashbackIssue ? afterCashback(cashback) : price;
 
   // The split as it would be saved, plus who is in it.
   const draft = useMemo((): { split: ExpenseSplit | null; participantIds: string[] } => {
@@ -112,10 +122,7 @@ export function AddExpenseForm({ people, me, today, initial, onSave, onCancel, r
   }, [mode, selected, exact, percent, shares, people]);
 
   const splitIssue = numericAmount > 0 ? splitProblem(numericAmount, draft.participantIds, draft.split) : null;
-  const preview = useMemo(
-    () => (numericAmount > 0 && !splitIssue ? sharesOf({ amount: numericAmount, participantIds: draft.participantIds, split: draft.split }) : null),
-    [numericAmount, splitIssue, draft],
-  );
+  const preview = numericAmount > 0 && !splitIssue ? sharesOf({ amount: numericAmount, participantIds: draft.participantIds, split: draft.split }) : null;
 
   const assigned =
     mode === "exact"
@@ -130,7 +137,8 @@ export function AddExpenseForm({ people, me, today, initial, onSave, onCancel, r
     numericAmount <= 50000 &&
     payerId !== "" &&
     draft.participantIds.length > 0 &&
-    !splitIssue;
+    !splitIssue &&
+    !cashbackIssue;
 
   function toggle(id: string) {
     setSelected((prev) => (prev.includes(id) ? prev.filter((p) => p !== id) : [...prev, id]));
@@ -169,7 +177,7 @@ export function AddExpenseForm({ people, me, today, initial, onSave, onCancel, r
       await onSave(
         {
           id: initial?.id ?? newExpenseId(),
-          description: description.trim().slice(0, 120),
+          description: withCashback(description, cashback),
           amount: round2(numericAmount),
           currency: "USD",
           date,
@@ -198,7 +206,7 @@ export function AddExpenseForm({ people, me, today, initial, onSave, onCancel, r
       <h3 className="font-display text-lg font-extrabold text-ink-900">{initial ? "Edit expense" : "Add an expense"}</h3>
 
       <label className="flex flex-col gap-1">
-        <span className="text-sm font-bold text-ink-800">How much?</span>
+        <span className="text-sm font-bold text-ink-800">{cbOn ? "Price charged on the card" : "How much?"}</span>
         <span className="flex items-center gap-2 rounded-xl border-2 border-sand-300 bg-surface px-4 focus-within:border-ember-500">
           <span className="font-display text-3xl font-extrabold text-muted">$</span>
           <input
@@ -214,13 +222,71 @@ export function AddExpenseForm({ people, me, today, initial, onSave, onCancel, r
         </span>
       </label>
 
+      <div className="-mt-3 flex flex-col gap-2">
+        <button type="button" aria-expanded={cbOn} onClick={() => setCbOn((on) => !on)} className="min-h-11 w-fit text-sm font-bold text-pacific-500 underline">
+          {cbOn ? "Remove cashback" : "Card cashback or discount?"}
+        </button>
+        {cbOn ? (
+          <div className="flex flex-col gap-3 rounded-xl bg-sand-50 p-3 ring-1 ring-sand-200">
+            <div className="flex flex-wrap items-center gap-2">
+              {[5, 10].map((pct) => (
+                <button
+                  key={pct}
+                  type="button"
+                  aria-pressed={cbKind === "percent" && num(cbValue) === pct}
+                  onClick={() => {
+                    setCbKind("percent");
+                    setCbValue(String(pct));
+                  }}
+                  className={chip(cbKind === "percent" && num(cbValue) === pct)}
+                >
+                  {pct}%
+                </button>
+              ))}
+              <label className="flex items-center gap-1">
+                <span className="sr-only">{cbKind === "percent" ? "Cashback percent" : "Cashback in dollars"}</span>
+                {cbKind === "dollars" ? <span className="text-muted">$</span> : null}
+                <input
+                  value={cbValue}
+                  onChange={(e) => setCbValue(e.target.value)}
+                  inputMode="decimal"
+                  placeholder="0"
+                  className={inputCls}
+                />
+                {cbKind === "percent" ? <span className="text-muted">%</span> : null}
+              </label>
+              <div role="group" aria-label="Cashback as" className="ml-auto flex gap-1 rounded-lg bg-sand-100 p-1">
+                {(["percent", "dollars"] as const).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-pressed={cbKind === k}
+                    onClick={() => setCbKind(k)}
+                    className={`min-h-11 min-w-11 rounded-md px-2 text-sm font-bold ${cbKind === k ? "bg-surface text-ink-900 ring-1 ring-sand-300" : "text-ink-800"}`}
+                  >
+                    {k === "percent" ? "%" : "$"}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {cashbackIssue ? (
+              <p className="text-sm font-bold text-rose-500">{cashbackIssue}</p>
+            ) : cashback ? (
+              <p className="text-sm font-bold text-ink-900">
+                {money(price)} − {money(cashbackAmount(cashback))} {cashback.kind === "percent" ? `(${cashback.value}% cashback)` : "off"} = <span className="text-ember-600">{money(numericAmount)} to split</span>
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+
       <label className="flex flex-col gap-1">
         <span className="text-sm font-bold text-ink-800">What for?</span>
         <input
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Tacos at Ocean Beach"
-          maxLength={120}
+          maxLength={80}
           enterKeyHint="done"
           className="min-h-12 rounded-xl border-2 border-sand-300 bg-surface px-4 text-ink-900 outline-none focus:border-ember-500"
         />
