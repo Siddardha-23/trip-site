@@ -75,7 +75,9 @@ export function AddExpenseForm({ people, me, today, initial, onSave, onCancel, r
   const [amount, setAmount] = useState(initial ? String(initial.amount) : "");
   const [description, setDescription] = useState(initial?.description ?? "");
   const [category, setCategory] = useState<string>(initial?.category ?? "food");
-  const [payerId, setPayerId] = useState(initial?.payerId ?? me ?? people[0]?.id ?? "");
+  // No default payer unless this phone picked "Which one is you?": a guess
+  // would quietly book the expense to whoever is first in the list.
+  const [payerId, setPayerId] = useState(initial?.payerId ?? me ?? "");
   const [mode, setMode] = useState<SplitMode>(initialMode);
   const [selected, setSelected] = useState<string[]>(initial && initialMode === "equal" ? initial.participantIds : everyone);
   const [exact, setExact] = useState<Record<string, string>>(
@@ -236,7 +238,7 @@ export function AddExpenseForm({ people, me, today, initial, onSave, onCancel, r
       </fieldset>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-1 text-sm font-bold text-ink-800">Paid by</legend>
+        <legend className="mb-1 text-sm font-bold text-ink-800">Paid by{payerId === "" ? <span className="font-normal text-rose-500"> · pick who paid</span> : null}</legend>
         <div className="flex flex-wrap gap-2">
           {people.map((p) => (
             <button key={p.id} type="button" aria-pressed={payerId === p.id} onClick={() => setPayerId(p.id)} className={chip(payerId === p.id)}>

@@ -8,11 +8,13 @@ import type { Expense, ExpenseSplit } from "@/lib/types";
 /** A person's net position across all expenses, in USD. */
 export interface Balance {
   personId: string;
-  /** Total this person paid out. */
+  /** Total this person paid for shared costs (settle-up payments not included). */
   paid: number;
-  /** Total of this person's shares. */
+  /** Total of this person's shares of shared costs. */
   owes: number;
-  /** paid - owes. Positive: others owe them; negative: they owe others. */
+  /** Settle-up payments this person sent, minus those they received. */
+  settled: number;
+  /** paid - owes + settled. Positive: others owe them; negative: they owe others. */
   net: number;
 }
 
@@ -127,34 +129,76 @@ export function splitProblem(amount: number, participantIds: string[], split: Ex
 export function computeBalances(expenses: Expense[], personIds: string[]): Balance[] {
   const paid = new Map<string, number>();
   const owes = new Map<string, number>();
+  const settled = new Map<string, number>();
+  const add = (m: Map<string, number>, id: string, v: number) => m.set(id, (m.get(id) ?? 0) + v);
   for (const id of personIds) {
     paid.set(id, 0);
     owes.set(id, 0);
+    settled.set(id, 0);
   }
 
   for (const expense of expenses) {
     const shares = sharesOf(expense);
     if (shares.size === 0) continue;
-    paid.set(expense.payerId, (paid.get(expense.payerId) ?? 0) + expense.amount);
-    for (const [personId, share] of shares) {
-      owes.set(personId, (owes.get(personId) ?? 0) + share);
+    if (expense.category === "settlement") {
+      // A payment from the payer to the recipient(s): it moves balances but
+      // isn't spending, so it stays out of "paid" and "share".
+      add(settled, expense.payerId, expense.amount);
+      for (const [personId, share] of shares) add(settled, personId, -share);
+      continue;
     }
+    add(paid, expense.payerId, expense.amount);
+    for (const [personId, share] of shares) add(owes, personId, share);
   }
 
   // Include any ids that appear only in expenses (payer/participant not in list).
   const allIds = new Set<string>(personIds);
-  for (const id of paid.keys()) allIds.add(id);
-  for (const id of owes.keys()) allIds.add(id);
+  for (const m of [paid, owes, settled]) for (const id of m.keys()) allIds.add(id);
 
   return Array.from(allIds).map((personId) => {
     const p = round2(paid.get(personId) ?? 0);
     const o = round2(owes.get(personId) ?? 0);
-    return { personId, paid: p, owes: o, net: round2(p - o) };
+    const s = round2(settled.get(personId) ?? 0);
+    return { personId, paid: p, owes: o, settled: s, net: round2(p - o + s) };
   });
 }
 
 /**
- * Suggest a small set of transfers that settle the balances. Greedy matching:
+ * Who owes whom directly, the way Splitwise shows it by default: for every
+ * expense each sharer owes the payer their share, and settle-up payments pay
+ * that back. Debts between the same two people net out, so each pair appears
+ * at most once. Sorted by debtor, then largest first.
+ */
+export function pairwiseDebts(expenses: Expense[]): Transfer[] {
+  // cents[a|b] > 0 means a owes b; keys always have a < b.
+  const cents = new Map<string, number>();
+  const owe = (from: string, to: string, dollars: number) => {
+    if (from === to || dollars === 0) return;
+    const c = Math.round(dollars * 100);
+    const [a, b, sign] = from < to ? [from, to, 1] : [to, from, -1];
+    const key = `${a}|${b}`;
+    cents.set(key, (cents.get(key) ?? 0) + sign * c);
+  };
+  for (const expense of expenses) {
+    for (const [personId, share] of sharesOf(expense)) {
+      // Spending: the sharer owes the payer. A settle-up payment from the
+      // payer to the recipient means the recipient now owes the payer that
+      // much back, which cancels the old debt. Same direction either way.
+      owe(personId, expense.payerId, share);
+    }
+  }
+  const out: Transfer[] = [];
+  for (const [key, c] of cents) {
+    if (c === 0) continue;
+    const [a, b] = key.split("|");
+    out.push(c > 0 ? { fromId: a, toId: b, amount: c / 100 } : { fromId: b, toId: a, amount: -c / 100 });
+  }
+  return out.sort((x, y) => x.fromId.localeCompare(y.fromId) || y.amount - x.amount);
+}
+
+/**
+ * "Simplify debts": suggest a small set of transfers that settle the balances.
+ * People may end up paying someone they never shared a cost with. Greedy matching:
  * repeatedly pay the largest debtor toward the largest creditor. Amounts below
  * one cent are treated as settled. The result is not guaranteed to be the
  * theoretical minimum number of transfers but is small and correct.

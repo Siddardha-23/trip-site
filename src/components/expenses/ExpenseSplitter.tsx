@@ -6,7 +6,7 @@ import { useEntityList } from "@/hooks/use-entity-list";
 import { useMe } from "@/hooks/use-me";
 import { usePacificNow } from "@/hooks/use-pacific-now";
 import { useReceipts } from "@/hooks/use-receipts";
-import { computeBalances, settleUp, sharesOf } from "@/lib/money/split";
+import { computeBalances, pairwiseDebts, settleUp, sharesOf } from "@/lib/money/split";
 import { deleteReceipt, dropMemoryReceipts, uploadReceipt } from "@/lib/money/receipts";
 import { AddExpenseForm, EXPENSE_CATEGORIES, newExpenseId } from "@/components/expenses/AddExpenseForm";
 import type { Receipt } from "@/lib/money/receipt-paths";
@@ -170,6 +170,9 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
   const [openId, setOpenId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  // Splitwise's default: each person owes whoever paid for their share.
+  // "Fewest payments" (simplified debts) is opt-in.
+  const [simplify, setSimplify] = useState(false);
   const formRef = useRef<HTMLElement | null>(null);
 
   const personOf = useCallback((id: string) => people.find((p) => p.id === id), [people]);
@@ -177,7 +180,9 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
   const nameOf = useCallback((id: string) => (id === me && known ? "You" : personOf(id)?.name ?? "Someone"), [me, known, personOf]);
 
   const balances = useMemo(() => computeBalances(expenses, people.map((p) => p.id)), [expenses, people]);
-  const transfers = useMemo(() => settleUp(balances), [balances]);
+  const direct = useMemo(() => pairwiseDebts(expenses), [expenses]);
+  const simplified = useMemo(() => settleUp(balances), [balances]);
+  const transfers = simplify ? simplified : direct;
   const myBalance = balances.find((b) => b.personId === me);
   const myTransfers = transfers.filter((t) => t.fromId === me || t.toId === me);
   const total = expenses.filter((e) => e.category !== "settlement").reduce((sum, e) => sum + e.amount, 0);
@@ -226,6 +231,9 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
   }, []);
 
   async function recordPayment(fromId: string, toId: string, amount: number) {
+    const from = personOf(fromId)?.name ?? "Someone";
+    const to = personOf(toId)?.name ?? "someone";
+    if (!window.confirm(`Record that ${from} paid ${to} ${money(amount)}? Everyone will see it.`)) return;
     setError(null);
     try {
       await upsert("expenses", {
@@ -322,7 +330,7 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
             </div>
           </div>
           {myTransfers.length > 0 ? (
-            <ul className="flex flex-col divide-y divide-sand-200 border-t border-sand-200">
+            <ul className="flex flex-col divide-y divide-sand-200 border-t border-sand-200" aria-label={simplify ? "Your payments, fewest-payments plan" : "Who you owe and who owes you"}>
               {myTransfers.map((t) => {
                 const iPay = t.fromId === me;
                 const other = iPay ? t.toId : t.fromId;
@@ -376,7 +384,10 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
               <Avatar person={personOf(b.personId)} />
               <span className="min-w-0 flex-1">
                 <span className="block font-bold text-ink-900">{personOf(b.personId)?.name}</span>
-                <span className="block text-sm text-muted">paid {money(b.paid)} · share {money(b.owes)}</span>
+                <span className="block text-sm text-muted">
+                  paid {money(b.paid)} · share {money(b.owes)}
+                  {b.settled > 0.005 ? ` · paid back ${money(b.settled)}` : b.settled < -0.005 ? ` · got back ${money(b.settled)}` : ""}
+                </span>
               </span>
               {b.net > 0.005 ? (
                 <span className="text-sm font-bold text-ember-600">gets back {money(b.net)}</span>
@@ -388,24 +399,51 @@ export function ExpenseSplitter({ seedExpenses, seedPeople }: { seedExpenses: Ex
             </li>
           ))}
         </ul>
-        {transfers.length > 0 ? (
-          <details className="rounded-xl bg-surface ring-1 ring-sand-200">
-            <summary className="flex min-h-12 cursor-pointer items-center px-4 text-sm font-bold text-ink-800">
-              Simplest way to settle everyone ({transfers.length} {transfers.length === 1 ? "payment" : "payments"})
-            </summary>
-            <ul className="flex flex-col gap-2 border-t border-sand-200 p-4 text-sm">
-              {transfers.map((t) => (
-                <li key={`${t.fromId}-${t.toId}`} className="flex flex-wrap items-center gap-2">
-                  <b>{personOf(t.fromId)?.name}</b> pays <b>{personOf(t.toId)?.name}</b>
-                  <span className="ml-auto font-bold text-ink-900">{money(t.amount)}</span>
-                  <button type="button" onClick={() => void recordPayment(t.fromId, t.toId, t.amount)} className="min-h-11 px-2 font-bold text-pacific-500 underline">
-                    Paid
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </details>
-        ) : null}
+      </section>
+
+      {/* Who owes whom */}
+      <section className="flex flex-col gap-2">
+        <h3 className="text-lg font-extrabold text-ink-900">Who owes whom</h3>
+        <div role="group" aria-label="How to settle up" className="grid grid-cols-2 gap-1 rounded-xl bg-sand-100 p-1">
+          {[
+            { on: false, label: "Pay who paid", hint: `${direct.length} ${direct.length === 1 ? "payment" : "payments"}` },
+            { on: true, label: "Fewest payments", hint: `${simplified.length} ${simplified.length === 1 ? "payment" : "payments"}` },
+          ].map((o) => (
+            <button
+              key={o.label}
+              type="button"
+              aria-pressed={simplify === o.on}
+              onClick={() => setSimplify(o.on)}
+              className={`flex min-h-12 flex-col items-center justify-center rounded-lg px-2 text-sm font-bold ${simplify === o.on ? "bg-surface text-ink-900 shadow-sm ring-1 ring-sand-300" : "text-ink-800"}`}
+            >
+              {o.label}
+              <span className="text-xs font-normal text-muted">{o.hint}</span>
+            </button>
+          ))}
+        </div>
+        <p className="text-sm text-muted">
+          {simplify
+            ? "Same totals, fewer payments: some people pay someone other than the person who paid for them."
+            : "Everyone pays back the person who paid for their share, like Splitwise."}
+        </p>
+        {transfers.length === 0 ? (
+          <p className="rounded-xl bg-surface p-4 text-base text-ink-800 ring-1 ring-sand-200">Everyone is settled up.</p>
+        ) : (
+          <ul className="flex flex-col divide-y divide-sand-200 rounded-xl bg-surface ring-1 ring-sand-200">
+            {transfers.map((t) => (
+              <li key={`${t.fromId}-${t.toId}`} className="flex min-h-14 flex-wrap items-center gap-2 px-3 py-1 text-sm">
+                <Avatar person={personOf(t.fromId)} />
+                <span className="min-w-0 flex-1 text-base text-ink-900">
+                  <b>{nameOf(t.fromId)}</b> {t.fromId === me && known ? "owe" : "owes"} <b>{nameOf(t.toId)}</b>
+                </span>
+                <span className="font-bold text-ink-900">{money(t.amount)}</span>
+                <button type="button" onClick={() => void recordPayment(t.fromId, t.toId, t.amount)} className="min-h-11 px-2 font-bold text-pacific-500 underline">
+                  Paid
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       {/* History */}

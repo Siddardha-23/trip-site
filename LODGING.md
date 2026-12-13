@@ -9,9 +9,9 @@ Record *where* a confirmation lives instead (e.g. "Harshith's Hotels.com email")
 | 1 | Sat Dec 26 | La Quinta Inn by Wyndham San Diego - Miramar, 10185 Paseo Montril, San Diego 92129 | 3pm (until midnight) / 11am | Harshith, $248.83 | Off I-15 in north SD. Free breakfast and parking. Ask for a room away from the freeway. |
 | 2–3 | Sun Dec 27 – Mon Dec 28 | Rosemead Motel, 2619 San Gabriel Blvd, Rosemead 91770 | 3pm / 11am Tue | Harshith, $412.88 | San Gabriel Valley, east LA. Free parking, no breakfast. |
 | 4 | Tue Dec 29 | Fairfield by Marriott Inn & Suites Atascadero Paso Robles, 3600 El Camino Real, Atascadero 93422 | 4pm (until midnight) / 11am | Sathwick, $244.60 | Non-refundable. 45–60 min inland from Cambria (CA-46 east, then US-101). Free breakfast and parking. |
-| 5–6 | Wed Dec 30 – Thu Dec 31 (NYE) | Hotel Aluxor SFO, 500 El Camino Real, San Bruno 94066 | 3pm / 11am Fri | Eswar, $488.00 | By SFO, 13 mi south of downtown. Free parking (limited), free airport shuttle, no breakfast, $150 card deposit. |
+| 5–6 | Wed Dec 30 – Thu Dec 31 (NYE) | Hotel Aluxor SFO, 500 El Camino Real, San Bruno 94066 | 3:30pm (no cut-off) / 11am Fri | Eswar, $487.62 | 2 Standard Double rooms. By SFO, 13 mi south of downtown. Free parking (limited), free airport shuttle, no breakfast, $150 card deposit. Quiet hours 10pm–5am. |
 
-Total **$1,394.31**, about **$199.19 each**. All four are in Money (Expenses), split equally between the 7, so the app shows who owes whom.
+Total **$1,393.93**, about **$199.13 each**. All four are in Money (Expenses), split equally between the 7. Money shows who owes whom: by default everyone pays back whoever paid for their share.
 
 ## San Francisco, NYE
 

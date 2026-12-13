@@ -1727,7 +1727,7 @@ export const trip: Trip = {
       notes: [
         "Go/no-go #2 at about 6:15am on Caltrans QuickMap and @CaltransD5, then leave by 6:45. Download offline maps for Big Sur-SF before leaving.",
         "Hwy 1 has been open end to end since Jan 14 2026, but Caltrans now closes Fernwood to Regent's Vista ahead of heavy rain because of the August 2026 burn scars (it did Nov 18-20).",
-        "Tonight: Hotel Aluxor SFO in San Bruno for 2 nights. Free parking and a free airport shuttle, no breakfast. Eswar paid $488; it's split in Money.",
+        "Tonight: Hotel Aluxor SFO in San Bruno for 2 nights. Free parking and a free airport shuttle, no breakfast. Eswar paid $487.62; it's split in Money.",
         "Sunrise is about 7:10. Big Sur stays in full daylight on this schedule.",
       ],
       sunset: "17:00",
@@ -1736,10 +1736,10 @@ export const trip: Trip = {
         area: "San Bruno, by SFO (about 13 mi south of downtown SF)",
         name: "Hotel Aluxor SFO",
         address: "500 El Camino Real, San Bruno, CA 94066",
-        checkIn: "3:00pm",
+        checkIn: "3:30pm (no cut-off)",
         checkOut: "11:00am (Fri Jan 1)",
         paidById: "person-7",
-        notes: "Booked for both nights (Dec 30-31), $488 total. Free parking (limited), free airport shuttle, no breakfast. $150 card deposit at check-in.",
+        notes: "Booked for both nights (Dec 30-31): 2 Standard Double rooms (4 + 3), nonsmoking, $487.62 total. Free parking (limited), free airport shuttle, no breakfast. $150 card deposit at check-in. Quiet hours 10pm-5am.",
       },
       planB: {
         title: "Hwy 1 closed: inland on US-101",
@@ -1966,7 +1966,7 @@ export const trip: Trip = {
         address: "500 El Camino Real, San Bruno, CA 94066",
         checkOut: "11:00am (Fri Jan 1)",
         paidById: "person-7",
-        notes: "Second night, same hotel. Drive back after the fireworks.",
+        notes: "Second night, same hotel. Drive back after the fireworks; quiet hours run 10pm-5am, so come in quietly.",
       },
       transitGuideIds: ["golden-gate-toll", "sf-cable-car", "sf-muni-tap", "sf-nye-free-muni", "sf-nye-home", "group-of-7-rides"],
       heroImage: {
@@ -2253,7 +2253,7 @@ export const budgetItems: BudgetItem[] = [
     category: "lodging",
     priced: true,
     amount: 200,
-    notes: "$1,394.31 in total: La Quinta Miramar $248.83, Rosemead Motel $412.88 (2 nights), Fairfield Atascadero $244.60, Hotel Aluxor SFO $488.00 (2 nights). About $199.19 each; Harshith, Sathwick and Eswar paid, so settle up in Expenses.",
+    notes: "$1,393.93 in total: La Quinta Miramar $248.83, Rosemead Motel $412.88 (2 nights), Fairfield Atascadero $244.60, Hotel Aluxor SFO $487.62 (2 nights). About $199.13 each; Harshith, Sathwick and Eswar paid, so settle up in Expenses.",
   },
   {
     id: "budget-rental",
@@ -2429,10 +2429,10 @@ export const bookings: Booking[] = [
     status: "booked",
     optional: false,
     dayId: "day-5-bigsur",
-    cost: "$488 for 2 nights · paid by Eswar",
+    cost: "$487.62 for 2 nights · paid by Eswar",
     ownerId: "person-7",
     confirmationAt: "Eswar's email",
-    notes: "500 El Camino Real, San Bruno, near SFO. Check-in 3pm, check-out 11am Jan 1. Free parking and airport shuttle, no breakfast, $150 card deposit.",
+    notes: "500 El Camino Real, San Bruno, near SFO. 2 Standard Double rooms (4 + 3). Check-in from 3:30pm (no cut-off), check-out 11am Jan 1. Free parking and airport shuttle, no breakfast, $150 card deposit. Quiet hours 10pm-5am.",
   },
   {
     id: "booking-rental",
