@@ -119,6 +119,10 @@ export interface DayLodging {
   address?: string;
   /** e.g. "4:00pm". */
   checkIn?: string;
+  /** e.g. "11:00am". */
+  checkOut?: string;
+  /** Who paid for the stay (person id). The amount lives in Expenses. */
+  paidById?: string;
   notes?: string;
 }
 
@@ -152,6 +156,7 @@ export type StopKind =
   | "activity"
   | "checkin"
   | "departure"
+  | "parking"
   | "flex";
 
 /** A scheduled point or activity within a day. */
@@ -275,6 +280,18 @@ export interface Person {
   avatarColor?: string;
 }
 
+/**
+ * How an expense is divided when it isn't split equally (Splitwise-style).
+ * `parts` is keyed by person id:
+ *  - exact:   dollars each person owes (sums to the amount)
+ *  - shares:  relative shares, e.g. 2 for someone who had two meals
+ *  - percent: percentages (sums to 100)
+ */
+export interface ExpenseSplit {
+  mode: "exact" | "shares" | "percent";
+  parts: Record<string, number>;
+}
+
 /** A shared expense split among participants. */
 export interface Expense {
   id: string;
@@ -288,6 +305,8 @@ export interface Expense {
   /** Person ids sharing the cost. */
   participantIds: string[];
   category: string;
+  /** Unequal split; null/absent means equal shares between participantIds. */
+  split?: ExpenseSplit | null;
 }
 
 /** A planned budget line item (may or may not be priced yet). */

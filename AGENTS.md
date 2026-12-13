@@ -11,7 +11,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Trip plan artifact (`trip-plan-artifact/`)
 
 - The Next.js site is live again (user, Dec 6): plan changes go into the website, keeping its existing features. `trip-plan-artifact/` is the planning workshop that feeds it: `build-data.mjs` also writes `src/data/route-map.json` (the site's Map → Route by day) and `build-checklist.mjs` writes `src/data/places-checklist.json` (the site's /places page). After a seed change: rerun both, then `npm run sync-seed -- --dry-run` and `npm run sync-seed`.
-- Merging the draft into the site goes day by day. Day 1 is merged (I-10/CA-78 desert day, no Blythe, no Dateland, night in Point Loma / Old Town). In `checklist-data.mjs`, `c` marks the site plan's day; keep it in step with the seed.
+- Merging the draft into the site goes day by day. Day 1 is merged (I-10/CA-78 desert day, no Blythe, no Dateland). Since Dec 12 all hotels are booked (LODGING.md) and the site plan sleeps at them: Miramar (SD), Rosemead (LA), Atascadero, San Bruno (SFO). The draft still uses its own hotel areas. In `checklist-data.mjs`, `c` marks the site plan's day; keep it in step with the seed.
 - Publish to Claude artifacts only when the user asks.
 - The plan data comes from `src/lib/seed/trip-seed.ts`. After the plan changes, rebuild the map data with `node trip-plan-artifact/build-data.mjs` (it writes `trip-data.js`; road paths come from the public OSRM server and are cached in `route-cache.json`).
 - No local servers: the pages must work opened straight from disk (`file://`). Use map tiles that load without a referrer (Esri, not tile.openstreetmap.org).

@@ -39,6 +39,11 @@ export const STOP_KIND_ICONS: Record<StopKind, StopKindIcon> = {
     path: "M4 12h12M12 8l4 4-4 4M4 4v16",
     label: "Depart",
   },
+  // "P" sign (where the van is parked).
+  parking: {
+    path: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM9 17V7h4a3 3 0 0 1 0 6H9",
+    label: "Parking",
+  },
   // Sparkle / star (flexible / optional).
   flex: {
     path: "M12 3v4M12 17v4M3 12h4M17 12h4M6.5 6.5l2.5 2.5M15 15l2.5 2.5M17.5 6.5 15 9M9 15l-2.5 2.5",

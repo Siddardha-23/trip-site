@@ -1,26 +1,28 @@
 # Lodging
 
-Nothing is booked. Rooms every night: **2 rooms, 2 queen beds each** (7 people, split 4 + 3).
+All six nights are booked (as of Dec 12). Rooms every night: **2 rooms, 2 queen beds or 2 doubles each** (7 people, split 4 + 3).
 Don't put confirmation numbers or door codes in the site's data — the tables are public-read.
-Record *where* a confirmation lives instead (e.g. "Harika's email").
+Record *where* a confirmation lives instead (e.g. "Harshith's Hotels.com email").
 
-| Night | Date | Area | Book by | Notes |
-|---|---|---|---|---|
-| 1 | Sat Dec 26 | San Diego (Point Loma / Old Town side) | Mon Dec 7 | Budget motel, free parking. Close to Cabrillo and Sunset Cliffs. |
-| 2–3 | Sun Dec 27 – Mon Dec 28 | Studio City / Sherman Oaks, near Ventura Blvd | Mon Dec 7 | Same hotel both nights, free parking if possible. Easy to Griffith, the beaches via the 405, and the Getty on Day 4. |
-| 4 | Tue Dec 29 | Cambria / San Simeon, Moonstone Beach strip | Mon Dec 7 | Cheaper fallback: Pismo Beach or SLO (adds about an hour on Dec 30). |
-| 5–6 | Wed Dec 30 – Thu Dec 31 (NYE) | San Francisco: Embarcadero, Financial District, North Beach or Union Square | **Today, Sat Dec 5** | Walk to the Embarcadero or on a direct Muni line. Confirm garage height clearance for a 7-seater. |
+| Night | Date | Hotel | Check-in / out | Paid by | Notes |
+|---|---|---|---|---|---|
+| 1 | Sat Dec 26 | La Quinta Inn by Wyndham San Diego - Miramar, 10185 Paseo Montril, San Diego 92129 | 3pm (until midnight) / 11am | Harshith, $248.83 | Off I-15 in north SD. Free breakfast and parking. Ask for a room away from the freeway. |
+| 2–3 | Sun Dec 27 – Mon Dec 28 | Rosemead Motel, 2619 San Gabriel Blvd, Rosemead 91770 | 3pm / 11am Tue | Harshith, $412.88 | San Gabriel Valley, east LA. Free parking, no breakfast. |
+| 4 | Tue Dec 29 | Fairfield by Marriott Inn & Suites Atascadero Paso Robles, 3600 El Camino Real, Atascadero 93422 | 4pm (until midnight) / 11am | Sathwick, $244.60 | Non-refundable. 45–60 min inland from Cambria (CA-46 east, then US-101). Free breakfast and parking. |
+| 5–6 | Wed Dec 30 – Thu Dec 31 (NYE) | Hotel Aluxor SFO, 500 El Camino Real, San Bruno 94066 | 3pm / 11am Fri | Eswar, $488.00 | By SFO, 13 mi south of downtown. Free parking (limited), free airport shuttle, no breakfast, $150 card deposit. |
+
+Total **$1,394.31**, about **$199.19 each**. All four are in Money (Expenses), split equally between the 7, so the app shows who owes whom.
 
 ## San Francisco, NYE
 
-- One survey found SF hotels raise NYE rates about **125%** on average, with only about **20%** showing vacancies (undated; rough indicator). Normal SF average is about **$165/night**.
-- If the hotel has no garage: book **Sutter-Stockton "24-hour hotel parking"** online, **$46 per 24 h** with in-and-out. Drive-up doesn't get that rate. **Clearance 6'5"** — check the van's height.
-- Car is parked from Dec 30 evening (or Dec 31 noon) until Jan 1. Leave nothing inside.
+- The hotel is in San Bruno, so on Dec 31 the van goes downtown empty and parks at the **Fifth & Mission garage** (833 Mission St) by noon: open 24/7, **clearance 6'8"**, $5/hr 6pm–midnight, $38 12-hour max (a special-event rate up to about $58 may apply).
+- After the fireworks: wait 30–45 min, walk back to the garage (about 25 min from Pier 14), and a driver who stayed sober drives about 25 min to the hotel.
+- Backup: Caltrain from 4th & King (free with extra late trains in 2025) or BART to San Bruno ($5.70). Neither had announced 2026 NYE service by Dec 12; check around Dec 28.
 
-Sources: [PR Newswire](https://www.prnewswire.com/news-releases/hotels-in-san-francisco-rise-strongly-for-new-years-eve-survey-shows-185046121.html) · [Engine](https://engine.com/data/hotel-prices/san-francisco-ca) · [SFMTA Sutter-Stockton](https://www.sfmta.com/getting-around/parking/parking-garages/sutter-stockton-garages)
+Sources: [SFMTA Fifth & Mission](https://www.sfmta.com/garages-lots/fifth-mission-yerba-buena-garage) · [Caltrain NYE 2025](https://www.caltrain.com/news/kick-new-year-caltrain)
 
 ## Getting home
 
-- Fri Jan 1: return the van at the **SFO Rental Car Center** (780 N McDonnell Rd), AirTrain **Blue Line** to the terminal.
+- Fri Jan 1: check out by 11, return the van at the **SFO Rental Car Center** (780 N McDonnell Rd, about 5 min from the hotel), AirTrain **Blue Line** to the terminal. The hotel's free airport shuttle suits anyone on a different flight.
 - Be at the Rental Car Center **2.5–3 hr before a domestic flight**, about **4 hr before international**.
 - Flights are booked individually. Pick departures no earlier than midday after NYE.

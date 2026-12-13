@@ -9,6 +9,7 @@ const KIND_LABEL: Record<Stop["kind"], string> = {
   activity: "Activity",
   checkin: "Check-in",
   departure: "Departure",
+  parking: "Parking",
   flex: "Flexible",
 };
 

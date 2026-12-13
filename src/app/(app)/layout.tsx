@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Sidebar } from "@/components/nav/Sidebar";
 import { BottomTabs } from "@/components/nav/BottomTabs";
 import { AppHeader } from "@/components/nav/AppHeader";
+import { AddExpenseFab } from "@/components/expenses/AddExpenseFab";
 
 /**
  * App shell for the segmented experience: a desktop sidebar + a mobile bottom
@@ -14,9 +15,10 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <AppHeader />
-        <main className="mx-auto w-full max-w-4xl flex-1 px-5 pb-24 pt-6 md:pb-10">
+        <main className="mx-auto w-full max-w-4xl flex-1 px-5 pb-40 pt-6 md:pb-24">
           {children}
         </main>
+        <AddExpenseFab />
         <BottomTabs />
       </div>
     </div>

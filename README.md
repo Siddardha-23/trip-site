@@ -2,7 +2,7 @@
 
 A mobile- and desktop-friendly web app for planning and sharing one road trip:
 Phoenix to San Francisco over six nights (Dec 26 – Jan 1, seven travelers):
-San Diego, two nights in LA, Cambria, and two nights in San Francisco. It keeps the whole plan in one place — route, day-by-day itinerary,
+San Diego, two nights in LA, the Central Coast (Atascadero), and two nights by San Francisco (San Bruno). It keeps the whole plan in one place — route, day-by-day itinerary,
 map, group, money, logistics and a photo gallery — instead of scattered across a
 group chat, plus a public "Moments" recap page to share the trip.
 

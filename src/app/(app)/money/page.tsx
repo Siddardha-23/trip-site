@@ -11,7 +11,7 @@ export default function MoneyPage() {
       <section>
         <SectionHeader
           title="Expenses"
-          subtitle="Anyone can add one. Split equally, see who owes whom, settle up. Updates live on everyone's phone."
+          subtitle="Anyone with the link can add one: split it equally, by exact amounts, shares or percent, and attach the receipt. Updates live on everyone's phone."
         />
         <ExpenseSplitter seedExpenses={[]} seedPeople={people} />
       </section>

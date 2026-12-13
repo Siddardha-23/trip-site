@@ -34,10 +34,12 @@ export function DriverRotationPanel({ seedPeople }: { seedPeople: Person[] }) {
           Rotate only between listed, rested drivers.
         </summary>
         <p className="mt-2 text-sm text-muted">
-          Day 1 (Tempe → San Diego) is the longest leg: about 400 miles and
-          8h15m of driving on I-10 and CA-78, no I-8. Fill the tank the night
-          before, and swap drivers at the dunes, the badlands and Palm Canyon. Day 5 (Cambria →
-          Big Sur → San Francisco) is the second long one.
+          Day 1 (Tempe → San Diego) is the longest leg: about 390 miles and
+          8 hours of driving on I-10 and CA-78, no I-8, ending with the dark
+          mountain road to Miramar. Fill the tank the night before, and swap
+          drivers at the dunes, the badlands and Palm Canyon. Day 5 (Atascadero →
+          Big Sur → San Bruno) is the second long one, about 6h20m. On New
+          Year&apos;s Eve one driver stays sober for the 1am drive back to San Bruno.
         </p>
       </details>
 

@@ -22,18 +22,18 @@ const PAD = 34;
 /** Which route-point ids are overnight bases (get a bigger dot + a label). */
 const BASE_IDS = new Set([
   "phoenix",
-  "san-diego",
-  "los-angeles",
-  "cambria",
-  "san-francisco",
+  "la-quinta-miramar",
+  "rosemead-motel",
+  "fairfield-atascadero",
+  "hotel-aluxor-sfo",
 ]);
 
 /** Day number for the base route points, for deep-linking into the itinerary. */
 const BASE_DAY: Record<string, number> = {
-  "san-diego": 1,
-  "los-angeles": 2,
-  "cambria": 4,
-  "san-francisco": 5,
+  "la-quinta-miramar": 1,
+  "rosemead-motel": 2,
+  "fairfield-atascadero": 4,
+  "hotel-aluxor-sfo": 5,
 };
 
 interface Projected {

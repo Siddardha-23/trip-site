@@ -1,7 +1,7 @@
 // Route geometry for the map. The coordinates below are fixed geographic
-// locations of the overnight bases on the Dec 26 2026 plan: Phoenix (start),
-// San Diego (night 1), Los Angeles / Studio City (nights 2-3), Cambria (night 4)
-// and San Francisco (nights 5-6). They are public place coordinates used only
+// locations of the overnight bases on the Dec 26 2026 plan (all booked):
+// Phoenix (start), San Diego / Miramar (night 1), Rosemead in LA (nights 2-3),
+// Atascadero (night 4) and San Bruno by SFO (nights 5-6). They are public place coordinates used only
 // to draw the overview polyline and position the car marker; they are NOT trip
 // figures (mileage / drive-time) — those stay in the seed.
 
@@ -19,15 +19,15 @@ export interface RoutePoint extends LatLng {
 
 /**
  * Ordered anchor points of the route, one per overnight base. The straight
- * Cambria -> San Francisco segment stands in for the Big Sur / Hwy 1 day (or
+ * Atascadero -> San Bruno segment stands in for the Big Sur / Hwy 1 day (or
  * the US-101 fallback); it is an overview line, not a road path.
  */
 export const ROUTE_POINTS: RoutePoint[] = [
   { id: "phoenix", label: "Phoenix", lat: 33.4484, lng: -112.074 },
-  { id: "san-diego", label: "San Diego", lat: 32.7157, lng: -117.1611 },
-  { id: "los-angeles", label: "Los Angeles · Studio City", lat: 34.1392, lng: -118.3544 },
-  { id: "cambria", label: "Cambria", lat: 35.5642, lng: -121.0808 },
-  { id: "san-francisco", label: "San Francisco", lat: 37.7749, lng: -122.4194 },
+  { id: "la-quinta-miramar", label: "San Diego · Miramar", lat: 32.9504, lng: -117.1064 },
+  { id: "rosemead-motel", label: "Los Angeles · Rosemead", lat: 34.0594, lng: -118.0907 },
+  { id: "fairfield-atascadero", label: "Atascadero", lat: 35.5011, lng: -120.6867 },
+  { id: "hotel-aluxor-sfo", label: "San Francisco · San Bruno", lat: 37.6234, lng: -122.4125 },
 ];
 
 /** Geographic center used to frame the default map view. */

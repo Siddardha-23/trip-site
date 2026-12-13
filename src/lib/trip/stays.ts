@@ -19,8 +19,8 @@ export interface Stay {
 const PHOTO_DAY: Record<string, number> = {
   "San Diego": 1,
   "Los Angeles": 2,
-  Cambria: 4,
-  "San Francisco": 6,
+  Atascadero: 4,
+  "San Bruno": 6,
 };
 
 /** Group consecutive nights in the same city. */

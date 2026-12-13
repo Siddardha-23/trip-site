@@ -166,7 +166,7 @@ export function RouteMap() {
       // Numbered, labeled pins in travel order (1..7). Each pin is a warm-theme
       // SVG with a legible number, plus a label chip anchored below it so an
       // unknown visitor reads the sequence at a glance. ROUTE_POINTS is a fixed
-      // 7-element array, so index + 1 is always a valid stop number.
+      // array, so index + 1 is always a valid stop number.
       ROUTE_POINTS.forEach((point, index) => {
         bounds.extend(point);
         new g.Marker({
@@ -372,7 +372,7 @@ export function RouteMap() {
         className="lg:w-64 lg:shrink-0"
       >
         <h3 className="mb-2 text-xs font-semibold text-muted">
-          The route · 7 stops
+          The route · {ROUTE_POINTS.length} stops
         </h3>
         <ol className="flex flex-col gap-1.5">
           {ROUTE_POINTS.map((point, index) => (
